@@ -15,8 +15,12 @@ and avatar customization. Bots, warmup, team kills and repeated farming are
 excluded from progression. A graphical lifetime-kill leaderboard is part of
 the 2.5.1 draft, not yet integrated into main.
 
-The full planned 2.5.0 scope is not complete yet. Achievements and medals still
-need implementation and validation before the version can be considered done.
+The remaining 2.5.0 profile pages and five lifetime progression medals are
+proposed in [pull request #14](https://github.com/gavrila/PARAZIT-Mod/pull/14).
+The medals are derived from eligible progression kills at thresholds of 1, 25,
+100, 500 and 1,000, so they persist with the existing authenticated SQLite
+counter without a second reward ledger. The PR is a draft; its full platform
+build and package validation are pending before merge.
 
 ## PARAZIT-Mod 2.5.1 Combat Experience
 
@@ -26,10 +30,10 @@ a match MVP announcement, a snapshot-limited private post-death camera, a
 PARAZIT camera settings menu, authenticated leaderboard UI, and protection
 against kicking armed dynamite. These features remain under review.
 
-The latest branch changes still require successful Actions checks, a rebuilt
-and inspected versioned client PK3, and an in-game runtime check before merge.
-Do not treat successful compilation alone as proof that the menus or gameplay
-work correctly.
+The latest branch's quick builds, documentation build, full platform builds,
+and versioned client PK3 inspection passed. Menu and gameplay verification in
+ET: Legacy is still required before merge. Do not treat successful compilation
+alone as proof that the menus or gameplay work correctly.
 
 ## PARAZIT-Mod 2.5.2 Fun Game Modes
 

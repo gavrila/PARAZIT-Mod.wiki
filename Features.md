@@ -43,10 +43,13 @@ and scheduler. Server and client packages should be upgraded together.
 The development branch adds a graphical Player Profile backed by authenticated
 SQLite identity. It displays lifetime combat and objective totals, permanent
 PARAZIT rank and level progress, daily and weekly eligible-kill challenges,
-custom titles and selectable avatars. Progress points exclude bots, team kills,
-warmup kills and repeated farming against the same opponent. Profile customization
-is restricted to the authenticated player. These changes are under review and
-are not part of a stable release yet.
+custom titles and selectable avatars. The open [2.5.0 profile progression
+pull request](https://github.com/gavrila/PARAZIT-Mod/pull/14) adds separate
+rank, challenge, achievement and medal pages. Five lifetime medals unlock at
+1, 25, 100, 500 and 1,000 credited progression kills. Progress points exclude
+bots, team kills, warmup kills and repeated farming against the same opponent.
+Profile customization is restricted to the authenticated player. These changes
+are under review and are not part of a stable release yet.
 
 ## 2.5.1 Combat Experience (draft)
 
@@ -61,5 +64,6 @@ controls the existing missile camera.
 The profile's Leaders page displays the same top-ten lifetime-kill leaderboard
 as `!stats --top`. The existing projectile kick option can move loose, unarmed
 dynamite, while armed objective charges remain fixed. These changes are still
-under review. Multi-platform builds, package contents, and in-game behavior
-must be validated before merge; this draft is not a stable release.
+under review. The latest full platform build and PK3 inspection passed, but menu
+and gameplay verification in ET: Legacy remains outstanding; this draft is not
+a stable release.
