@@ -6,9 +6,12 @@ PARAZIT-Mod adds gameplay, administration, and client features to Wolfenstein: E
 - [Server configuration and cvars](Server-Configuration)
 - [Administration and commands](Administration)
 - [Gameplay and integrity features](Features)
+- [Development status](Development-Status)
 - [Troubleshooting](Troubleshooting)
 
 [Source repository](https://github.com/gavrila/PARAZIT-Mod) · [Downloads and release notes](https://github.com/gavrila/PARAZIT-Mod/releases) · [Changelog](https://github.com/gavrila/PARAZIT-Mod/blob/main/CHANGELOG.md)
+
+Latest stable release: [PARAZIT-Mod 2.4.5](https://github.com/gavrila/PARAZIT-Mod/releases/tag/v2.4.5).
 
 ## Current development
 

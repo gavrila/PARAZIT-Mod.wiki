@@ -14,8 +14,8 @@ Keep private configuration local. Bind client display and sound preferences to t
 | --- | --- | --- |
 | `g_admin` | See the configuration for your version | Enables the native administration system when set to `1`. |
 | `g_autoShoutcaster`, `g_autoReferee` | Empty | Up to three authorized `GUID:KEY` pairs per role. Changes apply on reconnect. |
-| `g_parazitPersistentStats` | `0` | Set to `1` to collect authenticated human lifetime totals in 2.4.3 development builds. |
-| `g_parazitReconnectWindow` | `0` | Set to `1`–`300` seconds for authenticated team cooldown restoration in 2.4.3 development builds. |
+| `g_parazitPersistentStats` | `0` | Set to `1` to collect authenticated human lifetime totals. Available in 2.4.5 and later. |
+| `g_parazitReconnectWindow` | `0` | Set to `1`–`300` seconds for authenticated team cooldown restoration. Available in 2.4.5 and later. |
 
 For the complete registered defaults and command reference, build the Sphinx documentation from the same commit as the mod. [Documentation build instructions](https://github.com/gavrila/PARAZIT-Mod/blob/main/docs/README.md)
 

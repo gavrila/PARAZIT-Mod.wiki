@@ -1,11 +1,13 @@
 # Client HUD and scoreboard
 
 These settings are archived locally by the client. Each accepts `0` for off or
-`1` for on and defaults to `0`.
+`1` for on. `cg_parazitKillCam` defaults to `1`; the other settings in this
+table default to `0`.
 
 | Setting | Effect |
 | --- | --- |
 | `cg_parazitKillDetails` | Adds lethal headshots, streaks of at least three, and qualifying multikills to the existing kill message. Enable `cg_drawKillNotifications` to see the text. |
+| `cg_parazitKillCam` | Draws the optional private post-death camera when the server also enables `g_parazitKillCam`. It uses only entities already present in the victim's ordinary snapshot and is not a replay. |
 | `cg_parazitHeadshotSound` | Plays the packaged headshot sound for a lethal headshot. |
 | `cg_parazitScoreboardRank` | Shows team rank in the scoreboard's current XP or kills order. |
 | `cg_parazitScoreboardRoles` | Shows `R` for referees and `SC` for shoutcasters. |

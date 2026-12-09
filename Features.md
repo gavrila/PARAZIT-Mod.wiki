@@ -47,3 +47,19 @@ custom titles and selectable avatars. Progress points exclude bots, team kills,
 warmup kills and repeated farming against the same opponent. Profile customization
 is restricted to the authenticated player. These changes are under review and
 are not part of a stable release yet.
+
+## 2.5.1 Combat Experience (draft)
+
+The open development pull request adds optional human-only bounty and nemesis
+announcements, first-blood controls, and a match MVP announcement. Its private
+post-death camera uses only the attacker's entity when that entity is already
+present in the victim's normal client snapshot. It does not request spectator
+state or record a replay. Clients can toggle it from **PARAZIT Options →
+Cameras**; server setting `g_parazitKillCam` must also be enabled. The same menu
+controls the existing missile camera.
+
+The profile's Leaders page displays the same top-ten lifetime-kill leaderboard
+as `!stats --top`. The existing projectile kick option can move loose, unarmed
+dynamite, while armed objective charges remain fixed. These changes are still
+under review. Multi-platform builds, package contents, and in-game behavior
+must be validated before merge; this draft is not a stable release.

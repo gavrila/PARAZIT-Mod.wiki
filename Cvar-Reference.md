@@ -17,10 +17,10 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `g_alliedwins` | `0` | `CVAR_ROM` |  |
 | `g_allowDropWeapon` | `0` | `CVAR_ARCHIVE` | allow players to drop their primary weapon. |
 | `g_altStopwatchMode` | `0` | `CVAR_ARCHIVE` | enable/disable alternative stopwatch gametype. |
-| `g_ammoFireDelayNudge` | `0` | `CVAR_PARAZIT-ModINFO` | adjusts the fire delay for weapons in milliseconds. |
-| `g_ammoNextDelayNudge` | `0` | `CVAR_PARAZIT-ModINFO` | adjusts the next-shot delay for weapons in milliseconds. |
+| `g_ammoFireDelayNudge` | `0` | `CVAR_PARAZITINFO` | adjusts the fire delay for weapons in milliseconds. |
+| `g_ammoNextDelayNudge` | `0` | `CVAR_PARAZITINFO` | adjusts the next-shot delay for weapons in milliseconds. |
 | `g_ammoRechargeTime` | `60000` | `CVAR_ARCHIVE` | set time interval between ammo-pack cabinet respawns. |
-| `g_ammoUnlimited` | `0` | `CVAR_PARAZIT-ModINFO` | enables unlimited ammunition for all weapons. |
+| `g_ammoUnlimited` | `0` | `CVAR_PARAZITINFO` | enables unlimited ammunition for all weapons. |
 | `g_antilag` | `1` | `CVAR_ROM \| CVAR_SERVERINFO` |  |
 | `g_antirush` | `0` | `CVAR_ARCHIVE` | 0 = off; 1 = legacy name rules; 2 = native Antirush. See ANTIRUSH.md. |
 | `g_antirushTime` | `30` | `CVAR_ARCHIVE` | Protection seconds for legacy mode 1 only. Mode 2 uses antirush/antirush.cfg. |
@@ -38,21 +38,21 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `g_banners` | `0` | `CVAR_ARCHIVE` | set number of banners to display. |
 | `g_bannerTime` | `5` | `CVAR_ARCHIVE` | set the duration of display for each banner. |
 | `g_bluelimbotime` | `30000` | `CVAR_SERVERINFO \| CVAR_LATCH` | the amount of time between Allied team respawns. |
-| `g_bulletmode` | `0` | `CVAR_PARAZIT-ModINFO` | set active bulletmode. |
+| `g_bulletmode` | `0` | `CVAR_PARAZITINFO` | set active bulletmode. |
 | `g_bulletmodeDebug` | `0` | `0` | set bitflags for bulletmode debugging. |
 | `g_bulletmodeReference` | `1` | `0` | set reference bulletmode for comparison. |
 | `g_bulletmodeTrail` | `0` | `0` | set maximum number of bullet trails to render. |
 | `g_campaignFile` | `empty` | `0` | set campaign filename. |
-| `g_canisterKick` | `0` | `CVAR_ARCHIVE` | enables kicking of canisters (health and ammo packs). |
-| `g_canisterKickDistance` | `250` | `CVAR_ARCHIVE` | sets the kick distance for canisters. |
-| `g_canisterKickOwner` | `0` | `CVAR_ARCHIVE` | restricts canister kicking to the pack owner only. |
+| `g_canisterKick` | `0` | `CVAR_ARCHIVE` | Enables kicking eligible grenades, loose unarmed dynamite, smoke and gas canisters, and bombs. Armed dynamite stays fixed. |
+| `g_canisterKickDistance` | `250` | `CVAR_ARCHIVE` | Sets horizontal kick speed; values are clamped to 50-1000. |
+| `g_canisterKickOwner` | `0` | `CVAR_ARCHIVE` | Transfers eligible projectile ownership to the player who kicked it; dynamite armed state is preserved. |
 | `g_censor` | `0` | `0` | enable/disable word-censor feature. |
 | `g_censorPenalty` | `0` | `0` | set bitflags for censorship penalties. |
 | `g_classChange` | `0` | `CVAR_ARCHIVE` | enables/disables friendly corpse class tealing. |
 | `g_classesMaxHP` | `0 0 0 0 0` | `CVAR_ARCHIVE` | override maximum HP per player class. |
 | `g_complaintlimit` | `6` | `CVAR_ARCHIVE` | sets the maximum number of complaints a player can receive per map. |
 | `g_countryflags` | `1` | `CVAR_ARCHIVE` | enables country flag display next to player names. |
-| `g_covertops` | `0` | `CVAR_ARCHIVE \| CVAR_PARAZIT-ModINFO` | set bitflags for covertops behavior. |
+| `g_covertops` | `0` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` | set bitflags for covertops behavior. |
 | `g_covertopsChargeTime` | `30000` | `CVAR_LATCH` | set amount of time for covertops to recharge. |
 | `g_currentCampaign` | `empty` | `CVAR_WOLFINFO \| CVAR_ROM` |  |
 | `g_currentCampaignMap` | `0` | `CVAR_WOLFINFO \| CVAR_ROM` |  |
@@ -66,15 +66,15 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `g_debugSkills` | `0` | `0` | enables debugging of the skills system. |
 | `g_defaultSkills` | `empty` | `CVAR_ARCHIVE` | Optional starting skill levels; leave empty for the built-in defaults. |
 | `g_disableComplaints` | `0` | `CVAR_ARCHIVE` | disables fiendly death complaints for certain weapons. |
-| `g_djHeight` | `1.4` | `CVAR_PARAZIT-ModINFO` | set double jump height multiplier. |
-| `g_doubleJump` | `0` | `CVAR_PARAZIT-ModINFO` | toggle double jump. |
+| `g_djHeight` | `1.4` | `CVAR_PARAZITINFO` | set double jump height multiplier. |
+| `g_doubleJump` | `0` | `CVAR_PARAZITINFO` | toggle double jump. |
 | `g_doWarmup` | `0` | `CVAR_ARCHIVE` |  |
 | `g_dragCorpse` | `0` | `CVAR_ARCHIVE` | enables corpse dragging. |
 | `g_dropAmmo` | `0` | `CVAR_ARCHIVE` | enables ammo crate drops on field ops death. |
 | `g_dropHealth` | `0` | `CVAR_ARCHIVE` | enables heath pack drops on medic death. |
 | `g_dropObj` | `0` | `CVAR_ARCHIVE` | set how many times per life a player can drop an objective. |
 | `g_dualSMG` | `0` | `CVAR_ARCHIVE` | enables dual SMG akimbo weapons. |
-| `g_dynamiteTime` | `30` | `CVAR_PARAZIT-ModINFO` | sets the timer for dynamite in seconds. |
+| `g_dynamiteTime` | `30` | `CVAR_PARAZITINFO` | sets the timer for dynamite in seconds. |
 | `g_enforcemaxlives` | `1` | `CVAR_ARCHIVE` | enables player tracking to enforce max lives between connects. |
 | `g_engineerChargeTime` | `30000` | `CVAR_LATCH` | set amount of time for engineer to recharge. |
 | `g_engineers` | `0` | `CVAR_ARCHIVE` | set bitflags for engineer behavior. |
@@ -82,18 +82,18 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `g_fear` | `0` | `CVAR_ARCHIVE` | awards a kill to on attacker if their victim suicides. |
 | `g_filterBan` | `1` | `CVAR_ARCHIVE` | filters players joining the server. |
 | `g_filtercams` | `0` | `CVAR_ARCHIVE` | removes players from camera views. |
-| `g_fixedphysics` | `1` | `CVAR_PARAZIT-ModINFO` | enable/disable physics corrections. |
-| `g_fixedphysicsfps` | `125` | `CVAR_PARAZIT-ModINFO` | sets the emulated FPS used for fixed physics. |
+| `g_fixedphysics` | `1` | `CVAR_PARAZITINFO` | enable/disable physics corrections. |
+| `g_fixedphysicsfps` | `125` | `CVAR_PARAZITINFO` | sets the emulated FPS used for fixed physics. |
 | `g_forcerespawn` | `0` | `0` | forces a player to go into limbo after a specified amount of time. |
 | `g_friendlyFire` | `1` | `CVAR_SERVERINFO \| CVAR_ARCHIVE` | set bitflags for friendly fire behavior. |
 | `g_gametype` | `4` | `CVAR_SERVERINFO \| CVAR_LATCH` | set general mode of gameplay. |
-| `g_glow` | `0` | `CVAR_PARAZIT-ModINFO` | makes all players emit a colored glow. |
+| `g_glow` | `0` | `CVAR_PARAZITINFO` | makes all players emit a colored glow. |
 | `g_goomba` | `0` | `CVAR_ARCHIVE` | enables damage from above. |
 | `g_gravity` | `800` | `0` | sets the amount of gravity. |
 | `g_headshot` | `0` | `CVAR_ARCHIVE` | set bitflags for headshot beahvior. |
 | `g_healthRechargeTime` | `10000` | `CVAR_ARCHIVE` | set time interval between ammo-pack cabinet respawns. |
 | `g_heavyWeaponRestriction` | `100` | `CVAR_ARCHIVE\|CVAR_SERVERINFO` | sets a limit of heavy weapons that can be used at once per team. |
-| `g_hitmode` | `0` | `CVAR_PARAZIT-ModINFO` | set active hitmode. |
+| `g_hitmode` | `0` | `CVAR_PARAZITINFO` | set active hitmode. |
 | `g_hitmodeAntilag` | `800` | `0` | set maximum amount of antilag in milliseconds. |
 | `g_hitmodeAntilagLerp` | `1` | `0` | enable/disable antilag lerping. |
 | `g_hitmodeDebug` | `0` | `0` | set bitflags for hitmode debugging. |
@@ -109,7 +109,7 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `g_intermissionTime` | `60` | `0` | sets the intermission duration. |
 | `g_ipcomplaintlimit` | `3` | `CVAR_ARCHIVE` | set maximum number of unique complaints allowed for a player. |
 | `g_kickMessage` | `You have been kicked for ^G$TIME^*.` | `0` | set kick message. |
-| `g_kickTime` | `2m` | `CVAR_PARAZIT-ModCB_INIT` | set duration to ban kicked players. |
+| `g_kickTime` | `2m` | `CVAR_PARAZITCB_INIT` | set duration to ban kicked players. |
 | `g_killAssistances` | `1` | `CVAR_ARCHIVE` | enables kill assistance tracking and announcements. |
 | `g_killingSpree` | `0` | `CVAR_LATCH` | set killing spree mode. |
 | `g_killSpreeLevels` | `empty` | `0` | Space-separated kill counts; empty uses built-in spree thresholds. |
@@ -144,8 +144,8 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `g_medics` | `0` | `CVAR_ARCHIVE` | set bitflags for medic behavior. |
 | `g_medicSelfHealDelay` | `0` | `CVAR_ARCHIVE` | set self-healing delay for medic in milliseconds. |
 | `g_minGameClients` | `8` | `CVAR_SERVERINFO` |  |
-| `g_misc` | `0` | `CVAR_PARAZIT-ModINFO` | set various bitflags. |
-| `g_missileCams` | `0` | `CVAR_ARCHIVE \| CVAR_PARAZIT-ModINFO` | enable picture-in-picture missile cameras for projectile weapons. |
+| `g_misc` | `0` | `CVAR_PARAZITINFO` | set various bitflags. |
+| `g_missileCams` | `0` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` | enable picture-in-picture missile cameras for projectile weapons. |
 | `g_moverScale` | `1.0` | `CVAR_ARCHIVE` | adjusts the speed of movers. |
 | `g_movespeed` | `76` | `CVAR_CHEAT` | sets the movement speed of players. |
 | `g_multiReviveTime` | `2000` | `CVAR_ARCHIVE` | sets the time window in milliseconds for counting consecutive revives as a multi-revive. |
@@ -153,19 +153,19 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `g_needpass` | `0` | `CVAR_SERVERINFO \| CVAR_ROM` |  |
 | `g_nextTimeLimit` | `0` | `CVAR_WOLFINFO` |  |
 | `g_noAttackInvul` | `0` | `CVAR_ARCHIVE` | prevents players from attacking while spawn-invulnerable. |
-| `g_noCharge` | `0` | `CVAR_ARCHIVE \| CVAR_PARAZIT-ModINFO \| CVAR_PARAZIT-ModINFO` | disables class ability charge bars, giving unlimited ability usage. |
-| `g_noReload` | `0` | `CVAR_ARCHIVE \| CVAR_PARAZIT-ModINFO \| CVAR_PARAZIT-ModINFO` | disables weapon reloading, giving unlimited clip ammunition. |
+| `g_noCharge` | `0` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` | disables class ability charge bars, giving unlimited ability usage. |
+| `g_noReload` | `0` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` | disables weapon reloading, giving unlimited clip ammunition. |
 | `g_noTeamSwitching` | `0` | `CVAR_ARCHIVE` | disables team switching during a match. |
 | `g_oldCampaign` | `empty` | `CVAR_ROM` |  |
 | `g_oss` | `2047` | `CVAR_SERVERINFO` | Supported-client OS/architecture bitmask advertised to the server browser. |
 | `g_packDistance` | `1` | `CVAR_ARCHIVE` | sets the multiplier of throw distance for ammo and health packs. |
-| `g_panzerWar` | `0` | `CVAR_PARAZIT-ModINFO` | enable/disable panzer-war game mode. |
+| `g_panzerWar` | `0` | `CVAR_PARAZITINFO` | enable/disable panzer-war game mode. |
 | `g_password` | `empty` | `CVAR_TEMP` | set password for connecting clients. |
 | `g_pickAnyWeapon` | `0` | `CVAR_ARCHIVE` | allow players to pick up any weapon regardless of class. |
 | `g_playDead` | `0` | `CVAR_ARCHIVE` | enables players to play dead. |
-| `g_poisonSyringes` | `0` | `CVAR_PARAZIT-ModINFO` | enables the use of poison syringes. |
+| `g_poisonSyringes` | `0` | `CVAR_PARAZITINFO` | enables the use of poison syringes. |
 | `g_privateMessages` | `0` | `CVAR_ARCHIVE` | enables private messaging. |
-| `g_proneDelay` | `0` | `CVAR_PARAZIT-ModINFO` | enable/disable extended prone dela. |
+| `g_proneDelay` | `0` | `CVAR_PARAZITINFO` | enable/disable extended prone dela. |
 | `g_protestMessage` | `Visit ^/www.myserver.com^* to file a protest` | `0` | sets a short footer message for players disconnected as punishment. |
 | `g_redlimbotime` | `30000` | `CVAR_SERVERINFO \| CVAR_LATCH` | the amount of time between Axis team respawns. |
 | `g_reflectFriendlyFire` | `100` | `CVAR_ARCHIVE` | sets the percentage of friendly fire to reflect to the attacker. |
@@ -181,22 +181,22 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `g_shove` | `0` | `CVAR_ARCHIVE` | set player shoving distance. |
 | `g_shoveNoZ` | `0` | `CVAR_ARCHIVE` | enable/disable supression of Z-axis shoving. |
 | `g_shutdownExit` | `0` | `0` |  |
-| `g_sk5_battle` | `1` | `CVAR_PARAZIT-ModINFO` | set bitflags for 5th-level battle-sense skill. |
-| `g_sk5_cvops` | `7` | `CVAR_PARAZIT-ModINFO` | set bitflags for 5th-level covertops skill. |
-| `g_sk5_eng` | `127` | `CVAR_PARAZIT-ModINFO` | set bitflags for 5th-level engineer skill. |
-| `g_sk5_fdops` | `3` | `CVAR_PARAZIT-ModINFO` | set bitflags for 5th-level fieldops skill. |
-| `g_sk5_lightweap` | `1` | `CVAR_PARAZIT-ModINFO` | set bitflags for 5th-level light-weapons skill. |
-| `g_sk5_medic` | `243` | `CVAR_PARAZIT-ModINFO` | set bitflags for 5th-level medic skill. |
-| `g_sk5_soldier` | `7` | `CVAR_PARAZIT-ModINFO` | set bitflags for 5th-level soldier skill. |
-| `g_skills` | `0` | `CVAR_PARAZIT-ModINFO` | set bitflags for skills related behavior. |
+| `g_sk5_battle` | `1` | `CVAR_PARAZITINFO` | set bitflags for 5th-level battle-sense skill. |
+| `g_sk5_cvops` | `7` | `CVAR_PARAZITINFO` | set bitflags for 5th-level covertops skill. |
+| `g_sk5_eng` | `127` | `CVAR_PARAZITINFO` | set bitflags for 5th-level engineer skill. |
+| `g_sk5_fdops` | `3` | `CVAR_PARAZITINFO` | set bitflags for 5th-level fieldops skill. |
+| `g_sk5_lightweap` | `1` | `CVAR_PARAZITINFO` | set bitflags for 5th-level light-weapons skill. |
+| `g_sk5_medic` | `243` | `CVAR_PARAZITINFO` | set bitflags for 5th-level medic skill. |
+| `g_sk5_soldier` | `7` | `CVAR_PARAZITINFO` | set bitflags for 5th-level soldier skill. |
+| `g_skills` | `0` | `CVAR_PARAZITINFO` | set bitflags for skills related behavior. |
 | `g_slashKill` | `0` | `CVAR_ARCHIVE` | set client /kill behavior mode. |
 | `g_smoothClients` | `1` | `0` | enable/disable missed client frames smoothing. |
 | `g_snap` | `7` | `0` | set bitflags for server floating point value snapping. |
-| `g_sniperWar` | `0` | `CVAR_PARAZIT-ModINFO` | enable/disable sniper-war game mode. |
+| `g_sniperWar` | `0` | `CVAR_PARAZITINFO` | enable/disable sniper-war game mode. |
 | `g_soldierChargeTime` | `20000` | `CVAR_LATCH` | set amount of time for soldier to recharge. |
 | `g_soldiers` | `0` | `CVAR_ARCHIVE` | set bitflags for soldier behavior. |
 | `g_spawnInvul` | `3` | `CVAR_ARCHIVE` | sets spawn invulnerability period for players. |
-| `g_spawnInvulNoClip` | `0` | `CVAR_ARCHIVE \| CVAR_PARAZIT-ModINFO` | enables noclip during spawn invulnerability, allowing players to pass through teammates. |
+| `g_spawnInvulNoClip` | `0` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` | enables noclip during spawn invulnerability, allowing players to pass through teammates. |
 | `g_spectator` | `0` | `CVAR_ARCHIVE` | set bitflags for spectator actions. |
 | `g_spectatorInactivity` | `0` | `0` | set spectator inactivity limit. |
 | `g_spectatorNames` | `1` | `CVAR_ARCHIVE \| CVAR_SERVERINFO` | controls whether spectator names are visible to other players. |
@@ -227,10 +227,10 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `g_watermark` | `PARAZIT-Mod` | `CVAR_ARCHIVE` | set server watermark used for client display. |
 | `g_watermarkFadeAfter` | `60` | `CVAR_ARCHIVE` | set amount of time before watermark begins to fade. |
 | `g_watermarkFadeTime` | `60` | `CVAR_ARCHIVE` | set amount of time to fade watermark. |
-| `g_weapons` | `0` | `CVAR_PARAZIT-ModINFO` | set bitflags for various weapons behavior. |
+| `g_weapons` | `0` | `CVAR_PARAZITINFO` | set bitflags for various weapons behavior. |
 | `g_weaponScriptsDir` | `empty` | `CVAR_ARCHIVE \| CVAR_SERVERINFO \| CVAR_LATCH` | Custom weapon script directory. Must be distributed to clients; restart the map after changing. |
-| `g_weaponsenable` | `0` | `CVAR_PARAZIT-ModINFO` | enable/disable special weapons. |
-| `g_wolfrof` | `0` | `CVAR_PARAZIT-ModINFO` | enable/disable &rtcw:name; rate of fire. |
+| `g_weaponsenable` | `0` | `CVAR_PARAZITINFO` | enable/disable special weapons. |
+| `g_wolfrof` | `0` | `CVAR_PARAZITINFO` | enable/disable &rtcw:name; rate of fire. |
 | `g_xpCap` | `0` | `CVAR_ARCHIVE` | set XP-limit action. |
 | `g_xpMax` | `0` | `CVAR_ARCHIVE` | set XP-limit amount. |
 | `g_xpSave` | `0` | `CVAR_ARCHIVE \| CVAR_LATCH` | enable/disable XP-save feature. |
@@ -258,7 +258,7 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `P` | `empty` | `CVAR_SERVERINFO_NOUPDATE` |  |
 | `pmove_fixed` | `0` | `CVAR_SYSTEMINFO` |  |
 | `pmove_msec` | `8` | `CVAR_SYSTEMINFO` |  |
-| `przac_antiTamper` | `1` | `CVAR_ARCHIVE \| CVAR_PARAZIT-ModINFO` |  |
+| `przac_antiTamper` | `1` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` |  |
 | `przac_autoBan` | `0` | `CVAR_ARCHIVE` | Permanent SQLite admin ban after cheat screenshot completes or fails. 0: GAMEHACK still kicks; 1: ban. Requires authenticated identity and writable database. |
 | `przac_autoKick` | `1` | `CVAR_ARCHIVE` |  |
 | `przac_cheatCvarFile` | `przac/przac_cvarscan.cfg` | `CVAR_ARCHIVE` |  |
@@ -266,19 +266,19 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `przac_cheatFile` | `przac/przac_cheats.cfg` | `CVAR_ARCHIVE` |  |
 | `przac_checkCvars` | `1` | `CVAR_ARCHIVE` |  |
 | `przac_checkSpeedhack` | `0` | `CVAR_ARCHIVE` |  |
-| `przac_checkWallhack` | `1` | `CVAR_ARCHIVE \| CVAR_PARAZIT-ModINFO` |  |
+| `przac_checkWallhack` | `1` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` |  |
 | `przac_cvarFile` | `przac/przac_cvars.cfg` | `CVAR_ARCHIVE` | Optional legacy PRZAC cvar-list file. See PRZAC.md for current rule files. |
 | `przac_cvarScan` | `0` | `CVAR_ARCHIVE` |  |
 | `przac_cvarScanDelay` | `750` | `CVAR_ARCHIVE` |  |
 | `przac_cvarScanInterval` | `300000` | `CVAR_ARCHIVE` |  |
 | `przac_cvarScanMaxWarnings` | `1` | `CVAR_ARCHIVE` |  |
 | `przac_cvarScanWait` | `10000` | `CVAR_ARCHIVE` |  |
-| `przac_enable` | `1` | `CVAR_ARCHIVE \| CVAR_PARAZIT-ModINFO` |  |
+| `przac_enable` | `1` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` |  |
 | `przac_forceCvarFile` | `przac/przac_forcecvar.cfg` | `CVAR_ARCHIVE` | Forced client cvars; reload with !przac_reload after editing. |
 | `przac_heartbeatTimeout` | `60000` | `CVAR_ARCHIVE` |  |
 | `przac_logFile` | `przac/przac.log` | `CVAR_ARCHIVE` |  |
 | `przac_md5File` | `przac/przac_md5.cfg` | `CVAR_ARCHIVE` | Local MD5 denylist; GAMEHACK screenshot then kick or przac_autoBan, no masterserver. Reload: !przac_reload. |
-| `przac_moduleScan` | `1` | `CVAR_ARCHIVE \| CVAR_PARAZIT-ModINFO` | Loaded-module hashes and Windows memory fingerprints. !przac_status shows reported scan coverage; see PRZAC.md. |
+| `przac_moduleScan` | `1` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` | Loaded-module hashes and Windows memory fingerprints. !przac_status shows reported scan coverage; see PRZAC.md. |
 | `przac_screenshotPath` | `przac/screenshots/` | `CVAR_ARCHIVE` |  |
 | `przac_screenshotQuality` | `85` | `CVAR_ARCHIVE` |  |
 | `refereePassword` | `empty` | `0` | set password for client referee promotion. |
@@ -299,20 +299,20 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `sv_tempBanMessage` | `empty` | `CVAR_ROM` |  |
 | `sv_uptime` | `empty` | `CVAR_ROM` |  |
 | `sv_uptimeStamp` | `-1` | `CVAR_ROM` |  |
-| `team_maxArtillery` | `6` | `CVAR_ARCHIVE \| CVAR_PARAZIT-ModINFO` | sets the maximum number of artillery or airstrikes per minute. |
-| `team_maxCovertOps` | `-1` | `CVAR_PARAZIT-ModINFO` | sets the maximum number of covert-ops per team. |
-| `team_maxEngineers` | `-1` | `CVAR_PARAZIT-ModINFO` | sets the maximum number of engineers per team. |
-| `team_maxFieldOps` | `-1` | `CVAR_PARAZIT-ModINFO` | sets the maximum number of field-ops per team. |
-| `team_maxFlamers` | `-1` | `CVAR_PARAZIT-ModINFO` | sets the maximum number of flamethrowers per team. |
-| `team_maxGrenLaunchers` | `-1` | `CVAR_PARAZIT-ModINFO` | sets the maximum number of grenade launchers per team. |
+| `team_maxArtillery` | `6` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` | sets the maximum number of artillery or airstrikes per minute. |
+| `team_maxCovertOps` | `-1` | `CVAR_PARAZITINFO` | sets the maximum number of covert-ops per team. |
+| `team_maxEngineers` | `-1` | `CVAR_PARAZITINFO` | sets the maximum number of engineers per team. |
+| `team_maxFieldOps` | `-1` | `CVAR_PARAZITINFO` | sets the maximum number of field-ops per team. |
+| `team_maxFlamers` | `-1` | `CVAR_PARAZITINFO` | sets the maximum number of flamethrowers per team. |
+| `team_maxGrenLaunchers` | `-1` | `CVAR_PARAZITINFO` | sets the maximum number of grenade launchers per team. |
 | `team_maxLandmines` | `10` | `0` | sets the maximum number of landmines per team. |
-| `team_maxM97s` | `-1` | `CVAR_PARAZIT-ModINFO` | sets the maximum number of M97s per team. |
-| `team_maxMedics` | `-1` | `CVAR_PARAZIT-ModINFO` | sets the maximum number of medics per team. |
-| `team_maxMG42s` | `-1` | `CVAR_PARAZIT-ModINFO` | sets the maximum number of MG42s per team. |
-| `team_maxMortars` | `-1` | `CVAR_PARAZIT-ModINFO` | sets the maximum number of mortars per team. |
-| `team_maxPanzers` | `-1` | `CVAR_PARAZIT-ModINFO` | sets maximum number of panzerfausts per team. |
+| `team_maxM97s` | `-1` | `CVAR_PARAZITINFO` | sets the maximum number of M97s per team. |
+| `team_maxMedics` | `-1` | `CVAR_PARAZITINFO` | sets the maximum number of medics per team. |
+| `team_maxMG42s` | `-1` | `CVAR_PARAZITINFO` | sets the maximum number of MG42s per team. |
+| `team_maxMortars` | `-1` | `CVAR_PARAZITINFO` | sets the maximum number of mortars per team. |
+| `team_maxPanzers` | `-1` | `CVAR_PARAZITINFO` | sets maximum number of panzerfausts per team. |
 | `team_maxplayers` | `0` | `0` | sets maximum number of players per team. |
-| `team_maxPPSHs` | `-1` | `CVAR_PARAZIT-ModINFO` |  |
+| `team_maxPPSHs` | `-1` | `CVAR_PARAZITINFO` |  |
 | `team_maxTripmines` | `3` | `0` | sets the maximum number of tripmines per team. |
 | `team_nocontrols` | `1` | `0` | enable/disable arbitrary control of teams. |
 | `timelimit` | `0` | `CVAR_SERVERINFO \| CVAR_ARCHIVE \| CVAR_NORESTART` |  |
@@ -355,3 +355,24 @@ authenticated human statistics and profile progression.
 | `g_parazitRankStep` | `100` | `1`–`100000` | Eligible kills required per permanent profile level. |
 | `g_parazitDailyGoal` | `10` | `1`–`1000` | Eligible kills for the daily challenge. Progress resets at 00:00 UTC. |
 | `g_parazitWeeklyGoal` | `40` | `1`–`10000` | Eligible kills for the weekly challenge. Progress resets Monday at 00:00 UTC. |
+
+## PARAZIT-Mod 2.5.1 Combat Experience (draft)
+
+These optional settings are in the open development pull request. Keep them
+disabled unless the server is ready to test the feature.
+
+| Cvar | Default | Valid values | Description |
+| --- | --- | --- | --- |
+| `g_parazitBounty` | `0` | `0` or `1` | Announce and reward a human kill that ends the current highest eligible kill streak. |
+| `g_parazitBountyMinStreak` | `5` | `1`-`100` | Minimum streak required to become a bounty target. |
+| `g_parazitBountyXP` | `5` | `0`-`100` | Battle Sense points for claiming a bounty. |
+| `g_parazitFirstBlood` | `0` | `0` or `1` | Enable the first-blood announcement independently of the legacy kill-spree setting. |
+| `g_parazitKillCam` | `0` | `0` or `1` | Permit a 2.5-second private post-death camera from the attacker's entity only when it is present in the victim's normal client snapshot. |
+| `g_parazitMVP` | `0` | `0` or `1` | Announce the highest-scoring eligible human at live match end. |
+| `g_parazitNemesis` | `0` | `0` or `1` | Enable repeated-opponent nemesis announcements and rewards. |
+| `g_parazitNemesisKills` | `3` | `2`-`100` | Eligible human kills of the same opponent needed to trigger nemesis status. |
+| `g_parazitNemesisXP` | `2` | `0`-`100` | Battle Sense points for reaching the nemesis threshold. |
+
+Bounty and nemesis tracking exclude bots, team kills, suicides and warmup. The
+client can disable kill-camera display with `cg_parazitKillCam 0`; server
+permission remains required. These cvars are not part of a stable release.

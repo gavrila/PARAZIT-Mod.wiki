@@ -7,6 +7,7 @@
 - [Command reference](Command-Reference)
 - [Server cvar reference](Cvar-Reference)
 - [Gameplay and integrity features](Features)
+- [Development status](Development-Status)
 - [Troubleshooting](Troubleshooting)
 - [Downloads and release notes](https://github.com/gavrila/PARAZIT-Mod/releases)
 - [Backup and recovery](Backup-and-Recovery)
