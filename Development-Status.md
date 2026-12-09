@@ -20,7 +20,9 @@ proposed in [pull request #14](https://github.com/gavrila/PARAZIT-Mod/pull/14).
 The medals are derived from eligible progression kills at thresholds of 1, 25,
 100, 500 and 1,000, so they persist with the existing authenticated SQLite
 counter without a second reward ledger. The PR is a draft; its full platform
-build and package validation are pending before merge.
+build and package validation passed, and the PK3 includes the profile, rank,
+challenge and achievement menu definitions plus the original PARAZIT panel art.
+ET: Legacy runtime verification remains required before merge.
 
 ## PARAZIT-Mod 2.5.1 Combat Experience
 
