@@ -13,3 +13,5 @@ Enable `g_admin` and use native privileges to grant the smallest set of commands
 | `!stats --reset PLAYER` | Reset an online authenticated player's lifetime totals from the server console in 2.4.3 development builds. |
 
 For automatic roles, configure a confirmed 40-character PARAZIT GUID and unique 32-character hexadecimal key per player in the appropriate private allowlist. Give each key privately to its player, who sets `cg_parazitAutoRoleKey` before connecting. Players eligible for both roles use the same key in both lists. Password-based role login remains available. Leave both settings empty when automatic grants are unused.
+
+See the [command reference](Command-Reference) for the documented command list.

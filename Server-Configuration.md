@@ -18,3 +18,20 @@ Keep private configuration local. Bind client display and sound preferences to t
 | `g_parazitReconnectWindow` | `0` | Set to `1`–`300` seconds for authenticated team cooldown restoration in 2.4.3 development builds. |
 
 For the complete registered defaults and command reference, build the Sphinx documentation from the same commit as the mod. [Documentation build instructions](https://github.com/gavrila/PARAZIT-Mod/blob/main/docs/README.md)
+
+See [registered server cvars](Cvar-Reference) for the complete public registration table.
+
+## Objective rotation and team controls
+
+| Setting | Default | Values and behavior |
+| --- | --- | --- |
+| `g_parazitRotation` | `0` | Set to `1` to enable population-based objective rotation fallback. |
+| `g_parazitRotationThreshold` | `12` | Selects the large map pool at or above the threshold. Clamped to the supported client limit. |
+| `g_parazitRotationSmallMaps`, `g_parazitRotationLargeMaps` | Empty | Ordered lists of installed map names separated by spaces. |
+| `g_parazitRotationLimits` | Empty | Per-map inclusive ranges such as `oasis:0-16 goldrush:8-24`. |
+| `g_parazitRotationFilterVotes` | `0` | Set to `1` to apply population rules to the MapVote candidate pool. |
+| `g_parazitBotTarget` | `0` | Target number of playing clients in objective mode when Omni-Bot is available. |
+| `g_parazitBotReserve` | `2` | Number of connection slots the managed bot roster keeps free. |
+| `g_parazitTeamBalance` | `0` | `1` balances during warmup. `2` also considers players already in limbo in a live match. |
+
+The full [MapVote controls](https://github.com/gavrila/PARAZIT-Mod/blob/main/docs/MAP_VOTING_2.3.6.md) include candidate pools, exclusions, result time, and recent-map history.
