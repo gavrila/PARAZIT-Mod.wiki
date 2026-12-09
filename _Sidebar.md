@@ -9,3 +9,4 @@
 - [Gameplay and integrity features](Features)
 - [Troubleshooting](Troubleshooting)
 - [Downloads and release notes](https://github.com/gavrila/PARAZIT-Mod/releases)
+- [Backup and recovery](Backup-and-Recovery)
