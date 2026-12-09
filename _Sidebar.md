@@ -10,3 +10,5 @@
 - [Troubleshooting](Troubleshooting)
 - [Downloads and release notes](https://github.com/gavrila/PARAZIT-Mod/releases)
 - [Backup and recovery](Backup-and-Recovery)
+- [Rotation and roster](Rotation-and-Roster)
+- [Client HUD and scoreboard](Client-HUD)

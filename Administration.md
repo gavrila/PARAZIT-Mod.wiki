@@ -15,3 +15,12 @@ Enable `g_admin` and use native privileges to grant the smallest set of commands
 For automatic roles, configure a confirmed 40-character PARAZIT GUID and unique 32-character hexadecimal key per player in the appropriate private allowlist. Give each key privately to its player, who sets `cg_parazitAutoRoleKey` before connecting. Players eligible for both roles use the same key in both lists. Password-based role login remains available. Leave both settings empty when automatic grants are unused.
 
 See the [command reference](Command-Reference) for the documented command list.
+
+## Temporary moderation
+
+Use `!mute PLAYER -duration 30s REASON` for one temporary mute or
+`!mute PLAYER REASON` to apply the server's `g_muteTime`. Explicit durations
+accept a whole number followed by `s`, `m`, `h`, or `d`, up to 365 days.
+Temporary bans and mutes remain in SQLite across restarts and expire while a
+player is offline. Use the existing command and role permissions to restrict
+who can issue them.
