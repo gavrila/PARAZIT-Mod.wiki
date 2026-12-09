@@ -4,6 +4,11 @@ Use the matching build from the 2.5.2 draft only. Record the engine version,
 package SHA-256, map, resolution, and outcome. This checklist is separate from
 CI build and package validation.
 
+Run the matching dedicated server and client modules from the same package.
+Use at least two human clients for combat modes and three for infection and
+team-balance scenarios. `g_parazitGameMode` is latched; restart the server after
+changing it.
+
 ## Clean install and menus
 
 - [ ] Launch with a new writable homepath containing base ET data and only the
@@ -16,6 +21,33 @@ CI build and package validation.
   admin chat, and confirmations.
 - [ ] Confirm chat panels contain text and controls, omit the removed logo, and
   show no missing-asset or menu-script errors.
+- [ ] Check the profile's authenticated player name, avatar, title, country
+  flag when available, permanent rank, level progress, KD, headshots, accuracy,
+  wins/losses, playtime, and objective totals against SQLite.
+- [ ] Open rank, daily/weekly challenge, achievement, medal, customization, and
+  leaderboard pages. Check navigation and persistence after reconnect without
+  duplicate rewards.
+- [ ] Change avatar and title; reconnect with the same authenticated GUID and
+  then a second GUID. Confirm private profile data cannot be read or changed by
+  another identity.
+
+## Combat experience (2.5.1)
+
+- [ ] Verify First Blood, revenge, headshot, streak, and multikill notices with
+  client preferences enabled and disabled.
+- [ ] Enable the post-death camera. Confirm it only shows the killer already in
+  the victim's normal snapshot and never grants free spectator view, hidden
+  enemy locations, or historical positions. Check server-disabled behavior,
+  timeout, respawn, disconnect, and spectator transitions.
+- [ ] Trigger bounty and nemesis states between authenticated human players.
+  Check notices, reward/repeat limits, and confirm bots or unauthenticated
+  clients cannot farm permanent rewards.
+- [ ] Finish matches with multiple players. Verify one MVP announcement using
+  the documented contribution rules; cover ties, draws, disconnects, and no
+  eligible human players.
+- [ ] Test camera options and the lifetime leaderboard by mouse and keyboard;
+  ensure existing missile-camera behavior remains intact.
+- [ ] Test loose dynamite interaction; armed objective dynamite must stay fixed.
 
 ## Regular play and LMS
 
@@ -26,7 +58,7 @@ CI build and package validation.
 
 ## Gun Game
 
-- [ ] Set `g_parazitGameMode 1`, restart, and join with two clients and optional
+- [ ] Set `g_parazitGameMode 1`, restart the server, and join with two clients and optional
   Omni-Bots.
 - [ ] Check all ten weapon stages and `g_parazitGunGameKillsPerLevel` settings
   of 1 and 2.
@@ -38,7 +70,7 @@ CI build and package validation.
 
 ## Zombie Mode
 
-- [ ] Set `g_parazitGameMode 2`, restart, and connect two or more players.
+- [ ] Set `g_parazitGameMode 2`, restart the server, and connect two or more players.
 - [ ] Verify first zombie announcement, human-team assignment, role-locked team
   changes, and knife-only zombie spawns.
 - [ ] Verify infected players cannot pick up weapons or ammo.

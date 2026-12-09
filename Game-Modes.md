@@ -6,7 +6,7 @@ settings require matching server and client modules.
 
 | Cvar | Default | Values |
 | --- | --- | --- |
-| `g_parazitGameMode` | `0` | `0` Objective, `1` Gun Game, `2` Zombie Mode. Latched until map restart. |
+| `g_parazitGameMode` | `0` | `0` Objective, `1` Gun Game, `2` Zombie Mode. Latched; restart the server to apply reliably. |
 | `g_parazitGunGameKillsPerLevel` | `1` | `1`–`10` enemy kills required for each weapon-stage advance. |
 | `g_parazitZombieRespawnDelay` | `0` | `0`–`60` seconds before infected players join the zombie team. |
 | `g_parazitRandomEvents` | `0` | `0` disabled, `1` enabled. |
