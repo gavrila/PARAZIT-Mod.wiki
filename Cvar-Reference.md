@@ -376,3 +376,20 @@ disabled unless the server is ready to test the feature.
 Bounty and nemesis tracking exclude bots, team kills, suicides and warmup. The
 client can disable kill-camera display with `cg_parazitKillCam 0`; server
 permission remains required. These cvars are not part of a stable release.
+
+## PARAZIT-Mod 2.5.2 Game Modes (draft)
+
+These settings are in combined draft [PR #15](https://github.com/gavrila/PARAZIT-Mod/pull/15). Objective gameplay and random events remain unchanged by default. Restart the server after changing the latched mode selector.
+
+| Cvar | Default | Valid values | Description |
+| --- | --- | --- | --- |
+| `g_parazitGameMode` | `0` | `0` Objective, `1` Gun Game, `2` Zombie Mode | Select native game rules. Latched; restart the server to apply reliably. |
+| `g_parazitGunGameKillsPerLevel` | `1` | `1`–`10` | Eligible enemy kills needed to advance each weapon stage. |
+| `g_parazitZombieRespawnDelay` | `0` | `0`–`60` seconds | Delay before an infected human moves to the zombie team. |
+| `g_parazitRandomEvents` | `0` | `0` off, `1` on | Enable timed movement events independently of the selected mode. |
+| `g_parazitRandomEventInterval` | `180` | `60`–`3600` seconds | Time between random events; values outside the range are clamped. |
+| `g_parazitRandomEventDuration` | `30` | `5`–`300` seconds | Event duration; values outside the range are clamped. |
+| `g_parazitRandomEventTypes` | `7` | bitmask `0`–`7` | Bit `1` low gravity, bit `2` speed boost, bit `4` combined event. A zero mask selects no events. |
+
+Use the [Game Modes](Game-Modes) page for setup and behavior. These settings
+are still in draft and are not part of a stable release.
