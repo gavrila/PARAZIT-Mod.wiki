@@ -33,9 +33,9 @@ PARAZIT camera settings menu, authenticated leaderboard UI, and protection
 against kicking armed dynamite. These features remain under review.
 
 The latest branch's quick builds, documentation build, full platform builds,
-and versioned client PK3 inspection passed. Menu and gameplay verification in
-ET: Legacy is still required before merge. Do not treat successful compilation
-alone as proof that the menus or gameplay work correctly.
+and versioned client PK3 inspection passed. Menu and multiplayer gameplay
+verification in ET: Legacy is still required before merge. Do not treat
+successful compilation alone as proof that the menus or gameplay work correctly.
 
 ## PARAZIT-Mod 2.5.2 Game Modes
 
@@ -44,11 +44,15 @@ draft based on the 2.5.0 profile branch. It implements native, opt-in Gun Game,
 Zombie Mode, and timed random movement events; it reuses ET's built-in Last Man
 Standing support. Objective gameplay and random events remain unchanged by
 default. The pull request adds regression coverage, cvar documentation, and a
-manual visual/gameplay checklist. Linux server build and Windows x86 client
-builds passed; the remaining platform matrix and package checks are running.
-ET: Legacy GUI access is blocked by the approved Computer Use control, and the
-local dedicated server exited before loading a game module. No 2.5.2 gameplay
-runtime result is claimed, and the PR remains unmerged.
+manual visual/gameplay checklist. The latest candidate commit has a passing
+documentation build; Linux, Windows, macOS, Android, WebAssembly, and packaging
+checks are running after the checklist update. The preceding candidate passed
+all platform builds and produced a complete Full package whose SHA-256 manifest
+verified. ET: Legacy dedicated-server startup loaded the versioned PK3 and
+native qagame module, initialized the PARAZIT database, and ran Oasis headless.
+Multiplayer mode behavior and graphical menus still require manual validation;
+Omni-Bot was not installed in the local test environment. The PR remains a
+draft and no stable release is claimed.
 
 ## Validation policy
 
