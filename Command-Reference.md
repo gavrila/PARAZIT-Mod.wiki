@@ -97,3 +97,12 @@ Use `!help COMMAND` in the installed build for usage and required privileges.
 | `!vpn` | Manage the VPN blocker. |
 | `!vpn-check` | Check one public IPv4 address. |
 | `!whitelist` | Manage persistent IPv4 VPN exemptions. |
+
+## Client commands
+
+| Command | Purpose |
+| --- | --- |
+| `parazitprofile` | Open the Player Profile menu. The same menu is available from the Main Menu and in-game menu. |
+
+To bind a key, enter `bind F10 parazitprofile` in the client console or add it
+to the active profile's configuration.

@@ -342,3 +342,16 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `vote_voteBased` | `0` | `0` | enables vote-based voting where votes are counted based on the total number of voters rather than total eligible players. |
 | `voteFlags` | `0` | `CVAR_TEMP\|CVAR_ROM\|CVAR_SERVERINFO` |  |
 | `z_serverflags` | `0` | `0` |  |
+
+## PARAZIT-Mod 2.5.0 Player Evolution (development)
+
+These optional settings apply to the unreleased Player Profile and progression
+features. Set `g_parazitPersistentStats` to `1` on the server to enable saving
+authenticated human statistics and profile progression.
+
+| Cvar | Default | Valid values | Description |
+| --- | --- | --- | --- |
+| `g_parazitPersistentStats` | `0` | `0` or `1` | Enable persistent authenticated player totals and profile progression. |
+| `g_parazitRankStep` | `100` | `1`–`100000` | Eligible kills required per permanent profile level. |
+| `g_parazitDailyGoal` | `10` | `1`–`1000` | Eligible kills for the daily challenge. Progress resets at 00:00 UTC. |
+| `g_parazitWeeklyGoal` | `40` | `1`–`10000` | Eligible kills for the weekly challenge. Progress resets Monday at 00:00 UTC. |
