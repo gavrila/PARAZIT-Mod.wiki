@@ -27,32 +27,35 @@ ET: Legacy runtime verification remains required before merge.
 ## PARAZIT-Mod 2.5.1 Combat Experience
 
 [Pull request #13](https://github.com/gavrila/PARAZIT-Mod/pull/13) is an open
-draft. It currently contains bounty and nemesis tracking, first-blood controls,
-a match MVP announcement, a snapshot-limited private post-death camera, a
-PARAZIT camera settings menu, authenticated leaderboard UI, and protection
-against kicking armed dynamite. These features remain under review.
+draft containing bounty and nemesis tracking, first-blood controls, a match
+MVP announcement, a snapshot-limited private post-death camera, PARAZIT camera
+settings, authenticated leaderboard UI, and armed-dynamite protection. Its
+changes are also integrated in the combined draft [pull request
+#15](https://github.com/gavrila/PARAZIT-Mod/pull/15) for compatibility testing.
 
-The latest branch's quick builds, documentation build, full platform builds,
-and versioned client PK3 inspection passed. Menu and multiplayer gameplay
-verification in ET: Legacy is still required before merge. Do not treat
-successful compilation alone as proof that the menus or gameplay work correctly.
+The standalone 2.5.1 branch's quick builds, documentation build, full platform
+builds, and versioned client PK3 inspection passed. ET Legacy dedicated-server
+startup loaded its package and native qagame module on Oasis. Menu and
+multiplayer gameplay verification remains required before merge. Do not treat
+successful compilation or module loading alone as proof that the menus or
+gameplay work correctly.
 
 ## PARAZIT-Mod 2.5.2 Game Modes
 
 [Pull request #15](https://github.com/gavrila/PARAZIT-Mod/pull/15) is an open
-draft based on the 2.5.0 profile branch. It implements native, opt-in Gun Game,
+draft based on the 2.5.0 profile branch and integrates the 2.5.1 combat branch.
+It implements native, opt-in Gun Game,
 Zombie Mode, and timed random movement events; it reuses ET's built-in Last Man
 Standing support. Objective gameplay and random events remain unchanged by
 default. The pull request adds regression coverage, cvar documentation, and a
-manual visual/gameplay checklist. The latest candidate commit has a passing
-documentation build; Linux, Windows, macOS, Android, WebAssembly, and packaging
-checks are running after the checklist update. The preceding candidate passed
-all platform builds and produced a complete Full package whose SHA-256 manifest
-verified. ET: Legacy dedicated-server startup loaded the versioned PK3 and
-native qagame module, initialized the PARAZIT database, and ran Oasis headless.
-Multiplayer mode behavior and graphical menus still require manual validation;
-Omni-Bot was not installed in the local test environment. The PR remains a
-draft and no stable release is claimed.
+manual visual/gameplay checklist. Combined PR #15 commit `f12b223` has fresh
+Linux, Windows, macOS, Android, WebAssembly, documentation, and packaging checks
+in progress. The preceding 2.5.2 candidate passed all platform builds and
+produced a Full package whose SHA-256 manifest verified. ET: Legacy dedicated
+startup loaded the versioned PK3 and native qagame module, initialized the
+PARAZIT database, and ran Oasis headless. Multiplayer mode behavior and
+graphical menus remain for manual validation; Omni-Bot is not installed locally.
+The PR remains a draft and no stable release is claimed.
 
 ## Validation policy
 
