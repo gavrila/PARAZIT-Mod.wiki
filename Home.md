@@ -9,3 +9,11 @@ PARAZIT-Mod adds gameplay, administration, and client features to Wolfenstein: E
 - [Troubleshooting](Troubleshooting)
 
 [Source repository](https://github.com/gavrila/PARAZIT-Mod) · [Downloads and release notes](https://github.com/gavrila/PARAZIT-Mod/releases) · [Changelog](https://github.com/gavrila/PARAZIT-Mod/blob/main/CHANGELOG.md)
+
+## Current development
+
+The main branch contains unreleased PARAZIT-Mod 2.5.0 Player Evolution work.
+Its authenticated Player Profile, permanent ranks, SQLite progression, and
+daily and weekly challenges are documented in
+[Gameplay and integrity features](Features). Wait for a tagged stable release
+before using development packages on a public server.
