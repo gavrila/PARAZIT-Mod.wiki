@@ -67,3 +67,13 @@ dynamite, while armed objective charges remain fixed. These changes are still
 under review. The latest full platform build and PK3 inspection passed, but menu
 and gameplay verification in ET: Legacy remains outstanding; this draft is not
 a stable release.
+
+## 2.5.2 Game Modes (draft)
+
+The open [2.5.2 pull request](https://github.com/gavrila/PARAZIT-Mod/pull/15)
+adds native Gun Game, Zombie Mode, and timed movement events without Lua
+dependencies for these features. Objective gameplay remains the default.
+Last Man Standing reuses the engine's existing `g_gametype 5` implementation.
+See [game modes](Game-Modes) for setup and [manual validation](Manual-Validation)
+for the pending client-side checks. These features are still in review and are
+not part of a stable package.

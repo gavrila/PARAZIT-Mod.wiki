@@ -37,10 +37,18 @@ and versioned client PK3 inspection passed. Menu and gameplay verification in
 ET: Legacy is still required before merge. Do not treat successful compilation
 alone as proof that the menus or gameplay work correctly.
 
-## PARAZIT-Mod 2.5.2 Fun Game Modes
+## PARAZIT-Mod 2.5.2 Game Modes
 
-Last Man Standing, Gun Game, Zombie Mode and configurable random events remain
-planned work. Objective mode remains the default and must stay functional.
+[Pull request #15](https://github.com/gavrila/PARAZIT-Mod/pull/15) is an open
+draft based on the 2.5.0 profile branch. It implements native, opt-in Gun Game,
+Zombie Mode, and timed random movement events; it reuses ET's built-in Last Man
+Standing support. Objective gameplay and random events remain unchanged by
+default. The pull request adds regression coverage, cvar documentation, and a
+manual visual/gameplay checklist. Linux server build and Windows x86 client
+builds passed; the remaining platform matrix and package checks are running.
+ET: Legacy GUI access is blocked by the approved Computer Use control, and the
+local dedicated server exited before loading a game module. No 2.5.2 gameplay
+runtime result is claimed, and the PR remains unmerged.
 
 ## Validation policy
 

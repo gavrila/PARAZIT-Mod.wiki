@@ -13,3 +13,5 @@
 - [Backup and recovery](Backup-and-Recovery)
 - [Rotation and roster](Rotation-and-Roster)
 - [Client HUD and scoreboard](Client-HUD)
+- [Game modes](Game-Modes)
+- [Manual gameplay validation](Manual-Validation)

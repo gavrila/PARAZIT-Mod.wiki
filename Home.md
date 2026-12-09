@@ -15,8 +15,8 @@ Latest stable release: [PARAZIT-Mod 2.4.5](https://github.com/gavrila/PARAZIT-Mo
 
 ## Current development
 
-The main branch contains unreleased PARAZIT-Mod 2.5.0 Player Evolution work.
-Its authenticated Player Profile, permanent ranks, SQLite progression, and
-daily and weekly challenges are documented in
-[Gameplay and integrity features](Features). Wait for a tagged stable release
-before using development packages on a public server.
+The main branch contains PARAZIT-Mod 2.5.0 Player Evolution work. Draft pull
+requests propose the remaining profile pages, 2.5.1 Combat Experience, and
+2.5.2 native game modes. Read [development status](Development-Status) before
+testing a development package. Wait for a tagged stable release before using
+development packages on a public server.
