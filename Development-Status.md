@@ -59,7 +59,7 @@ Current head: `b0033e034e307e6388f4f0684a5b8ba458db6ef1`.
   `sha256:9a7484d2fa3bf71832fd392874d2d317d25dfcc00df5241ed4a62bc562ab04f2`;
   downloaded bytes matched. All 15 SHA256 manifest entries and all 15 package
   and PK3 archives passed verification. The PK3 has 344 entries, includes
-  `parazit-2.5.2.dat`, and has no Xmod/JXAC paths. The Full ZIP includes the
+  `parazit-2.5.2.dat`, and contains only current PARAZIT/PRZAC package paths. The Full ZIP includes the
   Windows x86 server module and PRZAC server configs; its private config is the
   blank distributed template.
 - ET Legacy 2.86.2 headless startup from that exact Full ZIP loaded its Windows
