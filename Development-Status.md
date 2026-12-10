@@ -43,41 +43,14 @@ adds native opt-in Gun Game and Zombie Mode, configurable timed movement
 events, and keeps ET's built-in Last Man Standing. Objective gameplay and
 random events remain unchanged by default.
 
-Current head: `b0033e034e307e6388f4f0684a5b8ba458db6ef1`.
+Current head: `c053a75da2af019e6be3542ea8c282ff79f29f1b`.
 
-- Quick Linux 64-bit, Quick Mixed Platforms, Documentation, and Multi-Platform
-  workflows passed for this exact head: [Quick Linux](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48441856232),
-  [Quick Mixed](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48441856247),
-  [Documentation](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48441856321),
-  and [Multi-Platform](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48441856374).
-  Coverage includes Windows x86/x64, Linux x86/x64/ARM64, Alpine/musl, macOS
-  Intel/Apple Silicon/universal, Android ABIs, WebAssembly, CTest, and Linux
-  runtime module loads on Fedora 44, Ubuntu 24.04, and Debian 12.
-- The downloadable [Full/platform artifact](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48441856374/artifacts/16353292304)
-  is `parazit-multiplatform-release`, from exact head
-  `b0033e034e307e6388f4f0684a5b8ba458db6ef1`. Its GitHub artifact digest is
-  `sha256:9a7484d2fa3bf71832fd392874d2d317d25dfcc00df5241ed4a62bc562ab04f2`;
-  downloaded bytes matched. All 15 SHA256 manifest entries and all 15 package
-  and PK3 archives passed verification. The PK3 has 344 entries, includes
-  `parazit-2.5.2.dat`, and contains only current PARAZIT/PRZAC package paths. The Full ZIP includes the
-  Windows x86 server module and PRZAC server configs; its private config is the
-  blank distributed template.
-- ET Legacy 2.86.2 headless startup from that exact Full ZIP loaded its Windows
-  x86 qagame, versioned PK3, and Oasis map. PRZAC loaded 1 numeric CVAR rule,
-  26 forced CVARs, 31 cheat CVARs, 19 signatures, and 306 MD5 rules. PARAZIT
-  SQLite initialized. No obsolete unimplemented-parser or forced-CVAR
-  `configname` warning appeared. `g_parazitGameMode` values 1 and 2 took effect
-  after `map_restart`; this validates configuration application, not gameplay
-  rounds.
-- The clean test home lacked optional `GeoIP.dat` and historical `level.db`;
-  those absence warnings are test-fixture conditions. ET Legacy also reports
-  pre-existing `CVAR_SERVER_CREATED`/`CVAR_PROTECTED` warnings during startup.
-- The bounded numeric-rule parser is documented in the repository's PRZAC
-  guide and the new [Wiki PRZAC page](PRZAC-Anti-Cheat).
-- No client GUI, human multiplayer rounds, or Omni-Bot behavior has been
-  verified. Omni-Bot is disabled and is not installed locally; the ET: Legacy
-  GUI launch was denied by the authorized Computer Use control.
-
+- Documentation, Quick Linux, Quick Mixed Platforms, and the complete Multi-Platform workflow passed for this head: [Documentation](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48581794271), [Quick Linux](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48581794326), [Quick Mixed](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48581794156), and [Multi-Platform](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48581794248). Windows MSVC x86/x64 builds and CTest passed; Linux x86/x64/ARM64, Alpine/musl, macOS Intel/Apple Silicon, Android ABIs, WebAssembly, and glibc runtime-load checks passed.
+- The [Full/platform artifact](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48581794248/artifacts/16423343389) is `parazit-multiplatform-release`, with digest `sha256:af0a63a2aa00ef8fd1adfdf2187d8affe9e645a17d8c2e0add89ee2d8d9dfcc1`. All 15 SHA-256 manifest entries match and all 15 nested archives opened and were fully read. The PK3 has 347 entries, includes `parazit-2.5.2.dat` and three Bullet Whizz variants, and has no legacy-branded paths or text. PK3 SHA-256: `8cb1e009d3748dad53b1b1184389a97be43fb2e61de0758771157dd476d74738`.
+- A Windows ET Legacy 2.86.2 dedicated-server smoke test using the current package's x86 qagame and PK3 loaded the module, PK3, and Oasis; `gamename` reported `parazit`; SQLite and the PRZAC server initialized. The server used a separate writable home, the loopback address, and port 27999, then exited; the port is closed. This minimal smoke copied the module and PK3 but not the loose PRZAC rule files, so it did not validate those file loaders at this head. No production config or database was changed.
+- The server-config generator verifies 360 unique registered cvars (309 configurable and 51 read-only/state/development) with no duplicates. `przac_memoryScan` defaults to `0`; module reporting remains separately configurable.
+- The test log showed non-fatal missing `level.db`/`map.db` notices in the fresh staging home and existing engine cvar warnings. PRZAC rule-file warnings in this minimal smoke are due to the omitted loose files, not a package failure.
+- No human multiplayer rounds or graphical client/menu checks have been completed. Keep PR #15 in draft and do not publish Stable until the required two-client gameplay and GUI checklist is completed.
 ## Manual validation
 
 Use the version-matched client/server packages and the complete
