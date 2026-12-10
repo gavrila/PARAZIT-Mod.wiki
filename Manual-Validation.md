@@ -47,6 +47,9 @@ changing it.
   eligible human players.
 - [ ] Test camera options and the lifetime leaderboard by mouse and keyboard;
   ensure existing missile-camera behavior remains intact.
+- [ ] Check `g_parazitObjectiveCam 1` and client preference `cg_parazitObjectiveCam 1`
+  permit eligible Limbo views. Set each to `0` separately and verify a previously
+  selected/cached objective feed stops; confirm alive players cannot request one.
 - [ ] Test loose dynamite interaction; armed objective dynamite must stay fixed.
 
 ## Regular play and LMS

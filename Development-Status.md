@@ -43,14 +43,14 @@ adds native opt-in Gun Game and Zombie Mode, configurable timed movement
 events, and keeps ET's built-in Last Man Standing. Objective gameplay and
 random events remain unchanged by default.
 
-Current head: `8c5e06e75c390e8b05a6cbdb37230848eeb8366b`.
+Current head: `7bfe0fd2a79afd721914aeec352a31253663b30f`.
 
-- Documentation and Quick Linux passed for this head: [Documentation](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48592912173) and [Quick Linux](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48592912079). Quick Mixed Platforms is running; its Linux server build and Windows client builds passed. The full [Multi-Platform workflow](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48592912231) is queued.
-- The preceding source build `dd33cb0` successfully built Windows MSVC x86/x64 and passed DLL loading/CTest, Linux x86/x64/ARM64, Alpine/musl, and WebAssembly game/UI. Android jobs exposed an Ubuntu 26.04 package-availability failure (`build-essential`); all Ubuntu jobs in the multi-platform workflow are now pinned to 24.04 and awaiting a full rerun.
-- A Windows ET Legacy 2.86.2 dedicated-server smoke used the MSVC x86 module built from `dd33cb0`, the 347-entry PK3, and Oasis on loopback. It loaded PARAZIT, SQLite, and all loose PRZAC rules: 1 CVAR rule, 26 forced CVARs, 31 cheat CVARs, 19 signatures, and 306 hashes. The PRZAC listener started. Console resets confirmed the compiled defaults `g_missileCams 63` and `g_parazitKillCam 1`; the server then shut down cleanly.
+- Windows MSVC x86/x64 builds and CTest pass, including the new camera authorization regression test. Linux x86_64, Linux ARM64, and Alpine/musl builds pass. Android, WebAssembly, Linux i386, macOS, documentation, mixed quick build, and the release-package aggregation are still running for this head. See [Multi-Platform workflow](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48597198768).
+- The first camera implementation build exposed a strict qboolean conversion error in the Objective authorization parser. It was corrected before this head and the Windows/Linux ARM64 builds and Windows CTest now pass.
+- A Windows ET Legacy 2.86.2 dedicated-server smoke used the MSVC x86 module built from `7bfe0fd`, the 347-entry development PK3, and Oasis on loopback. It loaded PARAZIT, SQLite, and all loose PRZAC rules: 1 CVAR rule, 26 forced CVARs, 31 cheat CVARs, 19 signatures, and 306 hashes. The PRZAC listener started. Console resets confirmed the compiled defaults `g_missileCams 63`, `g_parazitKillCam 1`, and `g_parazitObjectiveCam 1`. Setting the Objective cvar to `0` took effect, and the server shut down cleanly.
 - The earlier code-11 smoke was caused by launching the dedicated server without an interactive TTY; its closed stdin made ET Legacy exit before game initialization. With a TTY, the same server loaded qagame normally. This was a test-harness issue, not a PRZAC failure.
 - Clean generated configuration and a migrated configuration both loaded. The migration test used a copy of the local 2.4.5 `xmod.db` and synthetic legacy PRZAC files in an isolated home. The production database hash did not change; the copy produced a backup and `parazit.db`. SQLite integrity checks returned `ok`, row counts (55 users, 1 ban, 94 maps) and the GUID-set digest were preserved, and legacy PRZAC files/screenshots remained available after import.
-- The cvar generator verifies 360 unique registered cvars (309 configurable, 51 read-only/state/development) with no duplicates. `przac_memoryScan` remains disabled by default and module reporting remains separately configurable.
+- The cvar generator verifies 361 unique registered cvars (310 configurable, 51 read-only/state/development) with no duplicates. `przac_memoryScan` remains disabled by default and module reporting remains separately configurable.
 - Two-human gameplay and graphical validation remain open: combat/camera privacy, Gun Game progression, Zombie infection/round completion, bot interaction, mode transitions, menus/HUD at supported aspect ratios, and keyboard/mouse navigation. Keep PR #15 in draft; do not publish Stable until manual acceptance is complete.
 ## Manual validation
 
@@ -65,3 +65,5 @@ Gun Game, Zombie Mode, random-event bounds, bots, reconnects, and transitions.
 Keep PR #15 in draft and do not publish Stable until the required manual
 multiplayer and graphical tests are complete and reviewed. No 2.5.2 Stable
 release is claimed.
+
+- Native objective-camera request authorization is covered by `camera_rules_test` in Windows CTest. The client options menu now exposes the Objective preference; the server rejects requests from alive players and the renderer drops cached feeds when authorization is disabled.

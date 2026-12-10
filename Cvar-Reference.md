@@ -369,6 +369,7 @@ disabled unless the server is ready to test the feature.
 | `g_parazitBountyXP` | `5` | `0`-`100` | Battle Sense points for claiming a bounty. |
 | `g_parazitFirstBlood` | `0` | `0` or `1` | Enable the first-blood announcement independently of the legacy kill-spree setting. |
 | `g_parazitKillCam` | `1` | `0` or `1` | Permit a 2.5-second private post-death camera from the attacker's entity only when it is present in the victim's normal client snapshot. The distributed development config enables it. |
+| `g_parazitObjectiveCam` | `1` | `0` or `1` | Authorize Limbo objective camera requests from dead players in Limbo or spectators. Disabled requests are rejected server-side and cached client feeds are stopped. |
 | `g_parazitMVP` | `0` | `0` or `1` | Announce the highest-scoring eligible human at live match end. |
 | `g_parazitNemesis` | `0` | `0` or `1` | Enable repeated-opponent nemesis announcements and rewards. |
 | `g_parazitNemesisKills` | `3` | `2`-`100` | Eligible human kills of the same opponent needed to trigger nemesis status. |
@@ -377,6 +378,9 @@ disabled unless the server is ready to test the feature.
 Bounty and nemesis tracking exclude bots, team kills, suicides and warmup. The
 client can disable kill-camera display with `cg_parazitKillCam 0`; server
 permission remains required. These cvars are not part of a stable release.
+Clients can opt out of the Limbo objective camera with
+`cg_parazitObjectiveCam 0`; the server must also permit it with
+`g_parazitObjectiveCam 1`.
 
 ## PARAZIT-Mod 2.5.2 Game Modes (draft)
 

@@ -59,17 +59,21 @@ post-death camera uses only the attacker's entity when that entity is already
 present in the victim's normal client snapshot. It does not request spectator
 state or record a replay. Clients can toggle it from **PARAZIT Options →
 Cameras**; server setting `g_parazitKillCam` must also be enabled. It is on in
-the distributed development config. The same menu controls six
-server-authorized missile feeds, enabled by default with `g_missileCams 63`.
-The Limbo objective camera is provided by the base game and is not included in
-this bitmask.
+the distributed development config. The same menu controls six server-authorized missile feeds, enabled by default
+with `g_missileCams 63`, and the Limbo objective camera through
+`cg_parazitObjectiveCam`. The server allows or denies Limbo objective requests
+with `g_parazitObjectiveCam` (default `1`); requests are restricted to dead
+players in Limbo and spectators. Disabling either the server cvar or the client
+preference immediately stops a cached feed. The objective camera remains
+outside the missile bitmask.
 
 The profile's Leaders page displays the same top-ten lifetime-kill leaderboard
 as `!stats --top`. The existing projectile kick option can move loose, unarmed
 dynamite, while armed objective charges remain fixed. These changes are still
-under review. The latest full platform build and PK3 inspection passed, but menu
-and gameplay verification in ET: Legacy remains outstanding; this draft is not
-a stable release.
+under review. The latest Windows MSVC x86/x64 builds and CTest pass, and a
+Windows dedicated-server smoke loaded the development PK3 and PRZAC rules. Full
+platform packaging and menu/gameplay verification in ET: Legacy remain
+outstanding; this draft is not a stable release.
 
 ## 2.5.2 Game Modes (draft)
 
