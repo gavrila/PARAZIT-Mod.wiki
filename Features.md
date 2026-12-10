@@ -58,8 +58,11 @@ announcements, first-blood controls, and a match MVP announcement. Its private
 post-death camera uses only the attacker's entity when that entity is already
 present in the victim's normal client snapshot. It does not request spectator
 state or record a replay. Clients can toggle it from **PARAZIT Options →
-Cameras**; server setting `g_parazitKillCam` must also be enabled. The same menu
-controls the existing missile camera.
+Cameras**; server setting `g_parazitKillCam` must also be enabled. It is on in
+the distributed development config. The same menu controls six
+server-authorized missile feeds, enabled by default with `g_missileCams 63`.
+The Limbo objective camera is provided by the base game and is not included in
+this bitmask.
 
 The profile's Leaders page displays the same top-ten lifetime-kill leaderboard
 as `!stats --top`. The existing projectile kick option can move loose, unarmed

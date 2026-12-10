@@ -145,7 +145,7 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `g_medicSelfHealDelay` | `0` | `CVAR_ARCHIVE` | set self-healing delay for medic in milliseconds. |
 | `g_minGameClients` | `8` | `CVAR_SERVERINFO` |  |
 | `g_misc` | `0` | `CVAR_PARAZITINFO` | set various bitflags. |
-| `g_missileCams` | `0` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` | enable picture-in-picture missile cameras for projectile weapons. |
+| `g_missileCams` | `63` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` | Server allow-list for Panzer, mortar, rifle grenade, hand grenade, landmine, and artillery cameras. The distributed development config enables all six; clear individual bits to disable feeds. |
 | `g_moverScale` | `1.0` | `CVAR_ARCHIVE` | adjusts the speed of movers. |
 | `g_movespeed` | `76` | `CVAR_CHEAT` | sets the movement speed of players. |
 | `g_multiReviveTime` | `2000` | `CVAR_ARCHIVE` | sets the time window in milliseconds for counting consecutive revives as a multi-revive. |
@@ -368,7 +368,7 @@ disabled unless the server is ready to test the feature.
 | `g_parazitBountyMinStreak` | `5` | `1`-`100` | Minimum streak required to become a bounty target. |
 | `g_parazitBountyXP` | `5` | `0`-`100` | Battle Sense points for claiming a bounty. |
 | `g_parazitFirstBlood` | `0` | `0` or `1` | Enable the first-blood announcement independently of the legacy kill-spree setting. |
-| `g_parazitKillCam` | `0` | `0` or `1` | Permit a 2.5-second private post-death camera from the attacker's entity only when it is present in the victim's normal client snapshot. |
+| `g_parazitKillCam` | `1` | `0` or `1` | Permit a 2.5-second private post-death camera from the attacker's entity only when it is present in the victim's normal client snapshot. The distributed development config enables it. |
 | `g_parazitMVP` | `0` | `0` or `1` | Announce the highest-scoring eligible human at live match end. |
 | `g_parazitNemesis` | `0` | `0` or `1` | Enable repeated-opponent nemesis announcements and rewards. |
 | `g_parazitNemesisKills` | `3` | `2`-`100` | Eligible human kills of the same opponent needed to trigger nemesis status. |
