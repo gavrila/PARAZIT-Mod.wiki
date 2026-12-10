@@ -46,7 +46,9 @@ for that CVAR. The shipped file has a conservative `r_fullbright,0,0` rule.
 When a valid empty file is loaded, built-in checks remain active. When the file
 cannot be read, the last loaded explicit rules are retained.
 
-`przac_moduleScan` controls loaded-module path/hash reporting and signature checks. `przac_memoryScan` separately opts into a Windows-only scan of selected readable regions in the current game process. It defaults to `0`; when enabled, the client sends only fixed server-defined rule identifiers and scan status, never memory contents. The feature has no effect on non-Windows clients. Neither setting enumerates other processes. PRZAC does not implement debugger detection or general function-hook/code-integrity detection; the implemented anti-tamper signal is limited to renderer-flag checks.`r`n`r`nUse the admin `!przac_reload` command to reload server rule files after editing
+`przac_moduleScan` controls loaded-module path/hash reporting and signature checks. `przac_memoryScan` separately opts into a Windows-only scan of selected readable regions in the current game process. It defaults to `0`; when enabled, the client sends only fixed server-defined rule identifiers and scan status, never memory contents. The feature has no effect on non-Windows clients. Neither setting enumerates other processes. PRZAC does not implement debugger detection or general function-hook/code-integrity detection; the implemented anti-tamper signal is limited to renderer-flag checks.
+
+Use the admin `!przac_reload` command to reload server rule files after editing
 them. Keep custom values aligned with the supported ET Legacy client and
 renderer versions; an overly strict setting can cause false positives.
 
