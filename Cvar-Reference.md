@@ -278,7 +278,7 @@ Generated from public source registrations. Empty private defaults are shown wit
 | `przac_heartbeatTimeout` | `60000` | `CVAR_ARCHIVE` |  |
 | `przac_logFile` | `przac/przac.log` | `CVAR_ARCHIVE` |  |
 | `przac_md5File` | `przac/przac_md5.cfg` | `CVAR_ARCHIVE` | Local MD5 denylist; GAMEHACK screenshot then kick or przac_autoBan, no masterserver. Reload: !przac_reload. |
-| `przac_moduleScan` | `1` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` | Loaded-module hashes and Windows memory fingerprints. !przac_status shows reported scan coverage; see PRZAC.md. |
+| `przac_moduleScan` | `1` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` | Loaded-module hashes and SHA-1/MD5 reports. See PRZAC.md. |`r`n| `przac_memoryScan` | `0` | `CVAR_ARCHIVE \| CVAR_PARAZITINFO` | Opt-in Windows process-memory fingerprint scan; disabled by default. |
 | `przac_screenshotPath` | `przac/screenshots/` | `CVAR_ARCHIVE` |  |
 | `przac_screenshotQuality` | `85` | `CVAR_ARCHIVE` |  |
 | `refereePassword` | `empty` | `0` | set password for client referee promotion. |
