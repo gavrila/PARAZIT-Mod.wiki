@@ -32,8 +32,8 @@ It is integrated with 2.5.0 and 2.5.2 in draft [pull request
 
 The standalone 2.5.1 build, documentation, package, and dedicated startup
 checks passed. The combined head passes Quick Linux, Quick Mixed Platforms,
-and Documentation workflows. Current full multi-platform build results are
-available in [Actions run 48437460928](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48437460928).
+Documentation, and Multi-Platform workflows. Current artifacts are available
+in [Actions run 48437460928](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48437460928).
 
 ## PARAZIT-Mod 2.5.2 Game Modes
 
@@ -45,24 +45,27 @@ random events remain unchanged by default.
 
 Current head: `20dccca29f62fe6fd13fd898baee926e7fec896a`.
 
-- Quick Linux, Quick Mixed Platforms, and Documentation workflows passed.
-- Windows x86/x64, Linux x86/x64/ARM64/musl, Android builds completed so far,
-  and WASM builds completed so far passed. The final Multi-Platform workflow
-  remains in progress while the macOS Apple Silicon runner is queued; see the
-  linked Actions run for live status.
-- A headless ET Legacy 2.86.2 Windows x86 dedicated server loaded the 2.5.2
-  PK3 and the current-head qagame module, initialized PARAZIT SQLite and PRZAC,
-  loaded Oasis, and read the packaged forced-CVAR, cheat-CVAR, signature, and
-  MD5 rules. Gun Game and Zombie Mode cvars applied after the required map
-  restart. No human multiplayer gameplay, bot behavior, or graphical menus
-  have been verified.
-- The current Full package is not ready until the remaining platform workflow
-  completes. The previous head's package and checksum manifest were verified;
-  use only an artifact built from the current head for RC validation.
-
-The ET: Legacy GUI launch was denied by the authorized Computer Use control.
-Omni-Bot is not installed locally. Do not treat compilation, module loading,
-or cvar activation as proof of in-game gameplay or visual correctness.
+- Quick Linux 64-bit, Quick Mixed Platforms, Documentation, and Multi-Platform
+  workflows passed. The matrix covers Windows x86/x64, Linux x86/x64/ARM64,
+  Alpine/musl, macOS Intel/Apple Silicon/universal, Android ABIs, WebAssembly,
+  CTest, and Linux runtime module loads on Fedora 44, Ubuntu 24.04, and Debian
+  12.
+- The current Full package is artifact `parazit-multiplatform-release` from
+  [Actions run 48437460928](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48437460928).
+  Its artifact digest is `sha256:133ebdaf072b521b768f90d8c921e520d032b23544827ff8e8ac6be35cc58a55`.
+  The 15-file SHA256 manifest and all 15 archive CRC checks passed. The client
+  PK3 has 344 entries, includes `parazit-2.5.2.dat`, and has no legacy-brand
+  paths. The Full ZIP has 111 entries and no database, log, cache, or non-blank
+  private config.
+- ET Legacy 2.86.2 headless startup from that Full package loaded the matching
+  Windows x86 qagame module, versioned PK3, and Oasis map. PARAZIT SQLite and
+  PRZAC initialized, and its shipped forced-CVAR, cheat-CVAR, signature, and
+  MD5 rules loaded. The false warning for PRZAC's descriptive `configname`
+  header is fixed. The native game-mode cvar applied after its required map
+  restart.
+- No client GUI, human multiplayer rounds, or Omni-Bot behavior has been
+  verified. Omni-Bot is disabled and is not installed locally; the ET: Legacy
+  GUI launch was denied by the authorized Computer Use control.
 
 ## Manual validation
 
@@ -74,6 +77,6 @@ Gun Game, Zombie Mode, random-event bounds, bots, reconnects, and transitions.
 
 ## Validation policy
 
-Keep PR #15 in draft and do not publish Stable until the current full
-multi-platform build, exact-head package validation, and required manual
-multiplayer and graphical tests pass. No 2.5.2 Stable release is claimed.
+Keep PR #15 in draft and do not publish Stable until the required manual
+multiplayer and graphical tests are complete and reviewed. No 2.5.2 Stable
+release is claimed.
