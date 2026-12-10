@@ -45,20 +45,35 @@ random events remain unchanged by default.
 
 Current head: `b0033e034e307e6388f4f0684a5b8ba458db6ef1`.
 
-- Quick Linux 64-bit, Quick Mixed Platforms, and Documentation workflows passed
-  for this exact head. The full Multi-Platform workflow is running at
-  [Actions run 48441856374](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48441856374).
-  Windows x86/x64 MSVC, Linux x86/x64/ARM64, Alpine/musl, macOS Apple Silicon,
-  Android ABIs, and WebAssembly jobs have completed successfully; macOS Intel
-  and final package assembly are still pending.
-- The preceding combined head's Full package passed the 15-file SHA256 manifest
-  and archive CRC checks, and its Windows x86 dedicated server loaded the
-  versioned PK3 and Oasis map. This does not yet validate the new numeric PRZAC
-  configuration parser or the current head's package; those checks will follow
-  the current workflow's package build.
-- The current source adds bounded numeric rules through `przac_cvarFile`, with
-  built-in policy retained when that optional file is empty or unavailable.
-  The rule parser is documented in the repository's PRZAC guide.
+- Quick Linux 64-bit, Quick Mixed Platforms, Documentation, and Multi-Platform
+  workflows passed for this exact head: [Quick Linux](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48441856232),
+  [Quick Mixed](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48441856247),
+  [Documentation](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48441856321),
+  and [Multi-Platform](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48441856374).
+  Coverage includes Windows x86/x64, Linux x86/x64/ARM64, Alpine/musl, macOS
+  Intel/Apple Silicon/universal, Android ABIs, WebAssembly, CTest, and Linux
+  runtime module loads on Fedora 44, Ubuntu 24.04, and Debian 12.
+- The downloadable [Full/platform artifact](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48441856374/artifacts/16353292304)
+  is `parazit-multiplatform-release`, from exact head
+  `b0033e034e307e6388f4f0684a5b8ba458db6ef1`. Its GitHub artifact digest is
+  `sha256:9a7484d2fa3bf71832fd392874d2d317d25dfcc00df5241ed4a62bc562ab04f2`;
+  downloaded bytes matched. All 15 SHA256 manifest entries and all 15 package
+  and PK3 archives passed verification. The PK3 has 344 entries, includes
+  `parazit-2.5.2.dat`, and has no Xmod/JXAC paths. The Full ZIP includes the
+  Windows x86 server module and PRZAC server configs; its private config is the
+  blank distributed template.
+- ET Legacy 2.86.2 headless startup from that exact Full ZIP loaded its Windows
+  x86 qagame, versioned PK3, and Oasis map. PRZAC loaded 1 numeric CVAR rule,
+  26 forced CVARs, 31 cheat CVARs, 19 signatures, and 306 MD5 rules. PARAZIT
+  SQLite initialized. No obsolete unimplemented-parser or forced-CVAR
+  `configname` warning appeared. `g_parazitGameMode` values 1 and 2 took effect
+  after `map_restart`; this validates configuration application, not gameplay
+  rounds.
+- The clean test home lacked optional `GeoIP.dat` and historical `level.db`;
+  those absence warnings are test-fixture conditions. ET Legacy also reports
+  pre-existing `CVAR_SERVER_CREATED`/`CVAR_PROTECTED` warnings during startup.
+- The bounded numeric-rule parser is documented in the repository's PRZAC
+  guide and the new [Wiki PRZAC page](PRZAC-Anti-Cheat).
 - No client GUI, human multiplayer rounds, or Omni-Bot behavior has been
   verified. Omni-Bot is disabled and is not installed locally; the ET: Legacy
   GUI launch was denied by the authorized Computer Use control.
