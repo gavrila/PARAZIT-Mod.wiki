@@ -43,26 +43,22 @@ adds native opt-in Gun Game and Zombie Mode, configurable timed movement
 events, and keeps ET's built-in Last Man Standing. Objective gameplay and
 random events remain unchanged by default.
 
-Current head: `20dccca29f62fe6fd13fd898baee926e7fec896a`.
+Current head: `b0033e034e307e6388f4f0684a5b8ba458db6ef1`.
 
-- Quick Linux 64-bit, Quick Mixed Platforms, Documentation, and Multi-Platform
-  workflows passed. The matrix covers Windows x86/x64, Linux x86/x64/ARM64,
-  Alpine/musl, macOS Intel/Apple Silicon/universal, Android ABIs, WebAssembly,
-  CTest, and Linux runtime module loads on Fedora 44, Ubuntu 24.04, and Debian
-  12.
-- The current Full package is artifact `parazit-multiplatform-release` from
-  [Actions run 48437460928](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48437460928).
-  Its artifact digest is `sha256:133ebdaf072b521b768f90d8c921e520d032b23544827ff8e8ac6be35cc58a55`.
-  The 15-file SHA256 manifest and all 15 archive CRC checks passed. The client
-  PK3 has 344 entries, includes `parazit-2.5.2.dat`, and has no legacy-brand
-  paths. The Full ZIP has 111 entries and no database, log, cache, or non-blank
-  private config.
-- ET Legacy 2.86.2 headless startup from that Full package loaded the matching
-  Windows x86 qagame module, versioned PK3, and Oasis map. PARAZIT SQLite and
-  PRZAC initialized, and its shipped forced-CVAR, cheat-CVAR, signature, and
-  MD5 rules loaded. The false warning for PRZAC's descriptive `configname`
-  header is fixed. The native game-mode cvar applied after its required map
-  restart.
+- Quick Linux 64-bit, Quick Mixed Platforms, and Documentation workflows passed
+  for this exact head. The full Multi-Platform workflow is running at
+  [Actions run 48441856374](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48441856374).
+  Windows x86/x64 MSVC, Linux x86/x64/ARM64, Alpine/musl, macOS Apple Silicon,
+  Android ABIs, and WebAssembly jobs have completed successfully; macOS Intel
+  and final package assembly are still pending.
+- The preceding combined head's Full package passed the 15-file SHA256 manifest
+  and archive CRC checks, and its Windows x86 dedicated server loaded the
+  versioned PK3 and Oasis map. This does not yet validate the new numeric PRZAC
+  configuration parser or the current head's package; those checks will follow
+  the current workflow's package build.
+- The current source adds bounded numeric rules through `przac_cvarFile`, with
+  built-in policy retained when that optional file is empty or unavailable.
+  The rule parser is documented in the repository's PRZAC guide.
 - No client GUI, human multiplayer rounds, or Omni-Bot behavior has been
   verified. Omni-Bot is disabled and is not installed locally; the ET: Legacy
   GUI launch was denied by the authorized Computer Use control.

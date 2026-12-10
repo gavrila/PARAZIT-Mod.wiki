@@ -6,6 +6,7 @@ PARAZIT-Mod adds gameplay, administration, and client features to Wolfenstein: E
 - [Server configuration and cvars](Server-Configuration)
 - [Administration and commands](Administration)
 - [Gameplay and integrity features](Features)
+- [PRZAC integrity and diagnostics](PRZAC-Anti-Cheat)
 - [Development status](Development-Status)
 - [Troubleshooting](Troubleshooting)
 
