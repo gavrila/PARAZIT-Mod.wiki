@@ -43,13 +43,13 @@ adds native opt-in Gun Game and Zombie Mode, configurable timed movement
 events, and keeps ET's built-in Last Man Standing. Objective gameplay and
 random events remain unchanged by default.
 
-Current head: `6de54785e6ed72d88e81e38314c534344870d01e`.
+Current head: `cf4b0a71618f0fe88d9a970e1f950bd9a8ea18d4`.
 
-- GitHub Actions passed for this exact head: Windows MSVC x86/x64, Linux x86_64/ARM64/i386, Alpine/musl, macOS Intel/Apple Silicon, Android ABIs, WebAssembly, Ubuntu/Fedora/Debian module loading, documentation, regression checks, and release package aggregation. See [Multi-Platform workflow](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48599862848).
+- GitHub Actions passed for this exact head: Windows MSVC x86/x64, Linux x86_64/ARM64/i386, Alpine/musl, macOS Intel/Apple Silicon, Android ABIs, WebAssembly, Ubuntu/Fedora/Debian module loading, documentation, regression checks, and release package aggregation. See [Multi-Platform workflow](https://github.com/gavrila/PARAZIT-Mod/actions/runs/48640626826).
 - The package job validated the versioned PK3 and all 12 platform packages, produced the Full and Server Config ZIP archives, and generated SHA-256 checksums. These are temporary Actions artifacts, not a Stable release.
 - The Windows ET Legacy 2.86.2 headless run loaded the x86 qagame, the development PK3, Oasis, PARAZIT SQLite, Omni-Bot 0.92 with 147 goals, and loose PRZAC configuration on loopback. PRZAC read 1 CVAR rule, 26 forced CVARs, 31 cheat CVARs, 19 signatures, and 306 hashes; its listener initialized and the server shut down cleanly. The code-11 smoke failure was caused by a no-TTY launch closing stdin before initialization; using a TTY resolved that harness failure.
 - An isolated migrated-config check preserved the copied 2.4.5 database records and GUID set, passed SQLite integrity, created the migration backup and `parazit.db`, and left production data unchanged. The configuration generator verifies 361 unique cvars without duplicates; optional `przac_memoryScan` stays disabled by default.
-- Isolated bot gameplay produced Gun Game knife kills and the Zombie mode first-infected announcement after warmup was disabled. The run confirms those server code paths executed; Gun Game stage advancement, Zombie infection transfer, and round completion were not demonstrated. A clean two-human-client test remains required for these behaviors, mode transitions, scoring, reconnects, and camera privacy.
+- Local Windows bot play demonstrated Gun Game weapon progression and Zombie infection transfer with Omni-Bot team balancing disabled. A separate local test confirmed round exit when the last connected survivor was removed. Gun Game victory and Zombie round completion by infecting the last survivor still require a controlled live test.
 - Graphical menu/HUD and camera checks remain outstanding at 4:3, 16:9, 16:10, and ultrawide resolutions, including keyboard and mouse navigation. Computer Use launch of the graphical game is restricted. Keep PR #15 in draft and do not publish Stable before the gameplay and visual acceptance checks pass.
 
 ## Manual validation
