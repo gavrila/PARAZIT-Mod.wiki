@@ -1,97 +1,122 @@
-# Manual graphical and gameplay validation
+# Manual graphical and gameplay test checklist
 
-Use the matching build from the 2.5.2 draft only. Record the engine version,
-package SHA-256, map, resolution, and outcome. This checklist is separate from
-CI build and package validation.
+This checklist is for the ET Legacy client on a clean test profile. It does not
+replace automated tests, dedicated-server checks, or package verification. Use
+the matching PARAZIT-Mod client PK3 and server modules, and record the engine
+version, package SHA-256, map, resolution, and result for each run.
 
 Run the matching dedicated server and client modules from the same package.
-Use at least two human clients for combat modes and three for infection and
-team-balance scenarios. `g_parazitGameMode` is latched; restart the server after
-changing it.
+Use two human clients for player-to-player combat checks and three for
+team-balance scenarios.
 
-## Clean install and menus
+## Clean install and menu layout
 
-- [ ] Launch with a new writable homepath containing base ET data and only the
-  versioned PARAZIT PK3; do not install a separate media archive.
-- [ ] Open the main menu, Options, PARAZIT Clan, chat, voice chat, Limbo, Player
-  Profile, ranks, challenges, achievements, and leaderboard.
-- [ ] Check 4:3 (1024x768), 16:9 (1920x1080), 16:10 (1920x1200), and ultrawide
-  (3440x1440) layouts.
-- [ ] Navigate menus by mouse and keyboard; check focus, back, cancel, send,
-  admin chat, and confirmations.
-- [ ] Confirm chat panels contain text and controls, omit the removed logo, and
-  show no missing-asset or menu-script errors.
-- [ ] Check the profile's authenticated player name, avatar, title, country
-  flag when available, permanent rank, level progress, KD, headshots, accuracy,
-  wins/losses, playtime, and objective totals against SQLite.
-- [ ] Open rank, daily/weekly challenge, achievement, medal, customization, and
-  leaderboard pages. Check navigation and persistence after reconnect without
-  duplicate rewards.
-- [ ] Change avatar and title; reconnect with the same authenticated GUID and
-  then a second GUID. Confirm private profile data cannot be read or changed by
-  another identity.
+- [ ] Start ET Legacy with a new writable homepath containing only the base
+  game data and the versioned PARAZIT-Mod PK3. Do not install a separate media
+  archive.
+- [ ] Confirm the PARAZIT main menu, Options, PARAZIT Clan, chat, voice chat,
+  Limbo, Player Profile, rank, challenges, achievements, and leaderboard pages
+  open and close without script or missing-asset errors.
+- [ ] Check 4:3 (for example 1024x768), 16:9 (1920x1080), 16:10 (1920x1200),
+  and ultrawide (3440x1440) layouts.
+- [ ] Navigate each menu using both mouse and keyboard. Verify focus, back,
+  cancel, send-message, admin-chat, and confirmation actions.
+- [ ] Confirm chat panels do not show the removed clan logo and that the frame,
+  buttons, fonts, and text remain inside the message panel.
+- [ ] Check profile data with lifetime stats disabled and enabled. Confirm
+  unauthenticated clients see no private identity data.
+- [ ] Open Player Profile from the main menu and in game. Check player name,
+  selectable built-in avatar, title, country flag when available, permanent
+  rank, level progress, KD, headshots, accuracy, wins/losses, playtime, and
+  objective totals against the server's authenticated SQLite records.
+- [ ] Open rank, challenge, achievement, medal, profile customization, and
+  leaderboard pages. Check navigation/back/cancel behavior and confirm daily
+  and weekly progress survives a reconnect without granting duplicate rewards.
+- [ ] Change avatar and title, reconnect with the same authenticated GUID, and
+  verify the settings persist. Use a second GUID and confirm the first profile
+  cannot be read or changed through the UI.
 
 ## Combat experience (2.5.1)
 
-- [ ] Verify First Blood, revenge, headshot, streak, and multikill notices with
-  client preferences enabled and disabled.
-- [ ] Enable the post-death camera. Confirm it only shows the killer already in
-  the victim's normal snapshot and never grants free spectator view, hidden
-  enemy locations, or historical positions. Check server-disabled behavior,
-  timeout, respawn, disconnect, and spectator transitions.
-- [ ] Trigger bounty and nemesis states between authenticated human players.
-  Check notices, reward/repeat limits, and confirm bots or unauthenticated
-  clients cannot farm permanent rewards.
-- [ ] Finish matches with multiple players. Verify one MVP announcement using
-  the documented contribution rules; cover ties, draws, disconnects, and no
-  eligible human players.
-- [ ] Test camera options and the lifetime leaderboard by mouse and keyboard;
-  ensure existing missile-camera behavior remains intact.
-- [ ] Check `g_parazitObjectiveCam 1` and client preference `cg_parazitObjectiveCam 1`
-  permit eligible Limbo views. Set each to `0` separately and verify a previously
-  selected/cached objective feed stops; confirm alive players cannot request one.
-- [ ] Test loose dynamite interaction; armed objective dynamite must stay fixed.
+- [ ] Verify ordinary kills, First Blood, revenge, headshot, streak, and
+  multikill notifications with each client preference enabled and disabled.
+- [ ] Enable the post-death camera and verify only the killer already present
+  in the victim's normal client snapshot can be shown. Check disabled/server
+  gated behavior, timeout, respawn, disconnect, and spectator transitions.
+  Confirm no free spectator view, hidden player location, or historical enemy
+  position is revealed.
+- [ ] Trigger bounty and nemesis states with authenticated human opponents.
+- [ ] Enable `cg_parazitBulletWhizz`, confirm nearby enemy bullets play all
+  three sound variants, then disable it and confirm silence.
+  Verify the correct notification/reward and duplicate/repeat-kill limits;
+  confirm bots and unauthenticated clients cannot farm permanent rewards.
+- [ ] Finish a match with several eligible players and verify the MVP is
+  announced once using the documented match contribution rules. Check ties,
+  draws, disconnects, and a match with no eligible human.
+- [ ] Test the PARAZIT-styled camera options and lifetime leaderboard menus
+  with mouse and keyboard; confirm Panzer, mortar, rifle grenade, hand grenade,
+  landmine, artillery, and Limbo objective views appear only when permitted by
+  the server and selected by the client. Verify feeds stop when their entities
+  leave the normal client snapshot.
+- [ ] Test loose dynamite interaction and confirm armed objective dynamite
+  remains fixed and cannot be moved or kicked.
+- [ ] Confirm the distributed server defaults are `g_missileCams 63` and
+  `g_parazitKillCam 1`; disable each server bit and kill camera independently.
+  Verify `g_parazitObjectiveCam 1` allows eligible Limbo objective views, then
+  set it to `0` and confirm the server rejects requests. Test the client opt-out
+  `cg_parazitObjectiveCam 0` as well.
+  Enable server camera bits 1, 2, 4, 8, 16, and 32 one at a time; check
+  client feed masks 0, each individual bit, and 63. A client must not see a
+  server-disabled feed, and stale/deleted projectile entities must stop drawing.
 
-## Regular play and LMS
+## Baseline and Last Man Standing
 
-- [ ] Run Objective with `g_parazitGameMode 0`; test teams, classes, objectives,
-  bots, PRZAC, profile progress, MapVote, and round transitions.
-- [ ] Run LMS (`g_gametype 5`) on a compatible map; test warmup, survivor flow,
-  follow restrictions, round/match limits, and map transitions.
-
-## Gun Game
-
-- [ ] Set `g_parazitGameMode 1`, restart the server, and join with two clients and optional
-  Omni-Bots.
-- [ ] Check all ten weapon stages and `g_parazitGunGameKillsPerLevel` settings
-  of 1 and 2.
-- [ ] Confirm death resets the stage and partial stage kills.
-- [ ] Confirm pickups cannot bypass the weapon stage.
-- [ ] Confirm a final firearm kill does not win; a final knife or throwing-knife
-  kill queues intermission.
-- [ ] Confirm bots receive and advance the same loadout.
-
-## Zombie Mode
-
-- [ ] Set `g_parazitGameMode 2`, restart the server, and connect two or more players.
-- [ ] Verify first zombie announcement, human-team assignment, role-locked team
-  changes, and knife-only zombie spawns.
-- [ ] Verify infected players cannot pick up weapons or ammo.
-- [ ] Test infection delays of 0, 1, and 60 seconds, including limbo and respawn.
-- [ ] Test bot infection, disconnect/reconnect, spectator return, and map restart.
-- [ ] Confirm no-human match completion and verify it waits while a human remains.
+- [ ] Run Objective gameplay with random events off.
+  Confirm team selection, class loadouts, objective construction, XP, MapVote,
+  bots, PRZAC heartbeat, and round transitions still work.
+- [ ] Run `g_gametype 5` on an LMS-compatible map. Check warmup, survivor flow,
+  round limits, match limits, team balance, spectator follow restrictions, and
+  map transitions.
 
 ## Random events and transitions
 
-- [ ] Confirm the disabled default leaves regular gravity and speed unchanged.
-- [ ] Check each event mask (`1`, `2`, `4`, `7`), announcement, duration, and
-  restoration; verify mask `0` selects nothing.
-- [ ] Check interval boundaries 59/60/3600/3601 seconds and duration boundaries
-  4/5/300/301 seconds.
-- [ ] Test warmup, pause, intermission, map restart, bots, reconnects, and
-  authenticated profile progression with each mode.
-- [ ] Save screenshots at all four aspect ratios and logs for stage advances,
-  infections, events, match end, and map transitions.
+- [ ] With events disabled, confirm movement speed and gravity match server
+  settings over several minutes.
+- [ ] Enable each of the ten event mask bits individually; confirm the
+  announcement, expected effect, configured duration, and restoration.
+- [ ] Verify Random Weapon selects a class-primary weapon on spawn and blocks
+  weapon pickups or switches to other weapons until the event ends.
+- [ ] Verify Double XP doubles skill awards for the event duration only.
+- [ ] Confirm temporary weapon cvars return to their prior values when an event
+  ends, is disabled, the match pauses, or the map shuts down.
+- [ ] Check interval clamps (59, 60, 3600, 3601), duration clamps (4, 5, 300,
+  301), and an empty mask (`0`).
+- [ ] Test warmup, pause, intermission, map restart, bot balancing, PRZAC,
+  profile progression, scoreboards, and reconnect protection alongside regular gameplay. Confirm kills do not create authenticated lifetime progression
+  rewards for bots or unauthenticated clients.
 
-Report failures before approving a stable release. Do not treat compilation or
-PK3 extraction as a substitute for these client/gameplay checks.
+## Evidence to record
+
+- [ ] Attach screenshots for each resolution and each new menu page.
+- [ ] Save server console logs for mode start, stage changes, infections,
+  random events, match end, and map transitions.
+- [ ] Report any missing assets, HUD overlap, client/server mismatch, warnings,
+  crashes, or team/score inconsistencies before approving a stable release.
+
+## Revenge target lifetime
+
+- [ ] With `g_revenge 1`, have a human opponent kill another during live play.
+  Verify the target survives respawn and grants one Battle Sense XP on revenge.
+- [ ] Verify a team change, disconnect, slot reuse, or map restart clears the
+  target. Warmup kills, team kills, and bot kills must not create revenge.
+
+## Revenge rewards and hand grenades
+
+- [ ] With `g_revenge 1`, test `g_parazitRevengeXP` at 0 and 1. Confirm the HUD notice in both cases and toggle the audio with `cg_killspreesounds`.
+- [ ] With `g_canisterKick 1`, kick one Axis and one Allied hand grenade. Test the default 500 ms cooldown and values 0 and 5000 using `g_parazitGrenadeKickCooldown`. Confirm the original fuse, thrower damage credit and camera remain intact even with `g_canisterKickOwner 1`. Recheck armed objective dynamite.
+
+## Combat awards
+
+- [ ] Finish a round with eligible weapon and Revenge kills. Click in the Roll of Honor to switch between round and combat awards. Check names, teams, counts, ties, map resets and the absence of empty entries. Older clients should retain their normal round awards.
+
+- [ ] Open the performance page. Compare distance (game units), survival (seconds), deaths and selfkills against the round. Check medic and team support counts, and confirm the displayed Match MVP matches the announcement when enabled.

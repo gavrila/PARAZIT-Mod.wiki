@@ -388,9 +388,6 @@ These settings are in combined draft [PR #15](https://github.com/gavrila/PARAZIT
 
 | Cvar | Default | Valid values | Description |
 | --- | --- | --- | --- |
-| `g_parazitGameMode` | `0` | `0` Objective, `1` Gun Game, `2` Zombie Mode | Select native game rules. Latched; restart the server to apply reliably. |
-| `g_parazitGunGameKillsPerLevel` | `1` | `1`–`10` | Eligible enemy kills needed to advance each weapon stage. |
-| `g_parazitZombieRespawnDelay` | `0` | `0`–`60` seconds | Delay before an infected human moves to the zombie team. |
 | `g_parazitRandomEvents` | `0` | `0` off, `1` on | Enable timed movement events independently of the selected mode. |
 | `g_parazitRandomEventInterval` | `180` | `60`–`3600` seconds | Time between random events; values outside the range are clamped. |
 | `g_parazitRandomEventDuration` | `30` | `5`–`300` seconds | Event duration; values outside the range are clamped. |

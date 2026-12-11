@@ -16,9 +16,6 @@ Keep private configuration local. Bind client display and sound preferences to t
 | `g_autoShoutcaster`, `g_autoReferee` | Empty | Up to three authorized `GUID:KEY` pairs per role. Changes apply on reconnect. |
 | `g_parazitPersistentStats` | `0` | Set to `1` to collect authenticated human lifetime totals. Available in 2.4.5 and later. |
 | `g_parazitReconnectWindow` | `0` | Set to `1`–`300` seconds for authenticated team cooldown restoration. Available in 2.4.5 and later. |
-| `g_parazitGameMode` | `0` | Draft 2.5.2: `0` Objective, `1` Gun Game, `2` Zombie Mode. Latched; restart the map. |
-| `g_parazitGunGameKillsPerLevel` | `1` | Draft 2.5.2: `1`–`10` kills to advance each Gun Game stage. |
-| `g_parazitZombieRespawnDelay` | `0` | Draft 2.5.2: `0`–`60` seconds before infection changes a player to the zombie team. |
 | `g_parazitRandomEvents` | `0` | Draft 2.5.2: `0` off, `1` on. Random events are disabled by default. |
 | `g_parazitRandomEventInterval` | `180` | Draft 2.5.2: event interval in seconds, clamped to `60`–`3600`. |
 | `g_parazitRandomEventDuration` | `30` | Draft 2.5.2: event duration in seconds, clamped to `5`–`300`. |
