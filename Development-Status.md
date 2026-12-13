@@ -2,7 +2,7 @@
 
 ## Current development
 
-PARAZIT-Mod 2.6.0 is in isolated validation. See [WWII Extended Arsenal](WWII-Extended-Arsenal) for the nine loadouts, [Changelog](Changelog) for gameplay and configuration changes, and [Server CVAR reference](Cvar-Reference) for settings. Development is tracked in [draft pull request #17](https://github.com/gavrila/PARAZIT-Mod/pull/17).
+PARAZIT-Mod 2.6.0 is in isolated validation. See [WWII Extended Arsenal](WWII-Extended-Arsenal) for the two Soldier launchers, [Changelog](Changelog) for gameplay and configuration changes, and [Server CVAR reference](Cvar-Reference) for settings. Development is tracked in [draft pull request #17](https://github.com/gavrila/PARAZIT-Mod/pull/17).
 
 ## Published releases
 

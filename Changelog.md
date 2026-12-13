@@ -9,13 +9,13 @@
 - Add an optional magazine drop for compatible teammates. Each player can leave one pack at a time, funded by their reserve.
 - Add canvas and waxed-paper appearances for unarmed dynamite, with the original model used for armed charges.
 - Add optional close-range explosion smoke, debris, an original audio tail, and brief scene lighting with distance and time limits.
-- Add nine WWII arsenal loadouts to Weapon Select in isolated test games. Each weapon has original world and first-person MD3 models, textures, icons, animation and synthesized sounds.
-- Add native bolt-action fire and a toggleable scope for the Lee-Enfield No.4 (T). Running, changing weapons and dying clear the scope.
+- Add M1 Bazooka and Panzerschreck loadouts for Allied and Axis Soldiers respectively to Weapon Select on servers with `g_parazitLaunchers 1`. Each weapon has original world and first-person MD3 models, textures, icons, animation and synthesized sounds.
 - Add distinct M1 Bazooka and Panzerschreck projectiles, impact attribution and inset camera labels.
-- Track shots, hits, kills, deaths and headshots by variant with `/arsenalstats` in opted-in test clients. Use variant identity for equipped HUD icons, dropped models and ammunition compatibility.
+- Track shots, hits, kills and deaths by launcher variant with `/arsenalstats` in opted-in test clients. Use variant identity for equipped HUD icons, dropped models and ammunition compatibility.
 
 ### Fixed
 
+- Show shaded WWII weapon profiles in Limbo and remove incompatible first-person Garand attachments from arsenal models. Refine wood and steel textures.
 - Fit Weapon Select labels inside the Limbo cards and give WWII arsenal entries short, readable names.
 - Place projectile and death camera insets on the right below the mission HUD and keep their pitch aimed toward the terrain. Preserve the last heading during vertical flight.
 - Keep the overhead artillery camera on the target from the fire mission request through the final impact.
