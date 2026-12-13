@@ -1,10 +1,12 @@
 # Development status
 
-## Latest stable release
+## Current development
 
-PARAZIT-Mod 2.4.5 is the latest tagged stable release. Use the
-[GitHub Releases page](https://github.com/gavrila/PARAZIT-Mod/releases) for
-versioned packages and release notes.
+PARAZIT-Mod 2.6.0 is in isolated validation. See [WWII Extended Arsenal](WWII-Extended-Arsenal) for the nine loadouts, [Changelog](Changelog) for gameplay and configuration changes, and [Server CVAR reference](Cvar-Reference) for settings. Development is tracked in [draft pull request #17](https://github.com/gavrila/PARAZIT-Mod/pull/17).
+
+## Published releases
+
+Use [GitHub Releases](https://github.com/gavrila/PARAZIT-Mod/releases) for versioned packages and release notes.
 
 ## PARAZIT-Mod 2.5.0 Player Evolution
 

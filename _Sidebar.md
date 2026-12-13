@@ -16,3 +16,6 @@
 - [Client HUD and scoreboard](Client-HUD)
 - [Game modes](Game-Modes)
 - [Manual gameplay validation](Manual-Validation)
+
+- [Changelog](Changelog)
+- [WWII Extended Arsenal](WWII-Extended-Arsenal)
