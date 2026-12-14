@@ -1,5 +1,9 @@
 # Development status
 
+## 2.6.0 maintenance preview
+
+[PR #18](https://github.com/gavrila/PARAZIT-Mod/pull/18) preserves launcher selections between rounds and removes Engineer Alarm Trap and Bullet Whizz from the proposed build. The published v2.6.0 package retains its original features and configuration. See the [maintenance CVAR reference](Maintenance-CVAR-Reference) for the branch configuration.
+
 ## Current development
 
 PARAZIT-Mod 2.6.0 is in isolated validation. See [WWII Extended Arsenal](WWII-Extended-Arsenal) for the two Soldier launchers, [Changelog](Changelog) for gameplay and configuration changes, and [Server CVAR reference](Cvar-Reference) for settings. Development is tracked in [draft pull request #17](https://github.com/gavrila/PARAZIT-Mod/pull/17).
