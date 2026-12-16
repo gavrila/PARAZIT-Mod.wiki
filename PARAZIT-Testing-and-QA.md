@@ -1,0 +1,197 @@
+<!-- Managed by PARAZIT Wiki Auto Sync -->
+
+# Manual graphical and gameplay test checklist
+
+This checklist is for the ET Legacy client on a clean test profile. It does not
+replace automated tests, dedicated-server checks, or package verification. Use
+the matching PARAZIT-Mod client PK3 and server modules, and record the engine
+version, package SHA-256, map, resolution, and result for each run.
+
+Run the matching dedicated server and client modules from the same package.
+Use two human clients for player-to-player combat checks and three for
+team-balance scenarios.
+
+## Clean install and menu layout
+
+- [ ] Start ET Legacy with a new writable homepath containing only the base
+  game data and the versioned PARAZIT-Mod PK3. Do not install a separate media
+  archive.
+- [ ] Confirm the PARAZIT main menu, Options, PARAZIT Clan, chat, voice chat,
+  Limbo, Player Profile, rank, challenges, achievements, and leaderboard pages
+  open and close without script or missing-asset errors.
+- [ ] Check 4:3 (for example 1024x768), 16:9 (1920x1080), 16:10 (1920x1200),
+  and ultrawide (3440x1440) layouts.
+- [ ] Navigate each menu using both mouse and keyboard. Verify focus, back,
+  cancel, send-message, admin-chat, and confirmation actions.
+- [ ] Confirm chat panels do not show the removed clan logo and that the frame,
+  buttons, fonts, and text remain inside the message panel.
+- [ ] Check profile data with lifetime stats disabled and enabled. Confirm
+  unauthenticated clients see no private identity data.
+- [ ] Open Player Profile from the main menu and in game. Check player name,
+  selectable built-in avatar, title, country flag when available, permanent
+  rank, level progress, KD, headshots, accuracy, wins/losses, playtime, and
+  objective totals against the server's authenticated SQLite records.
+- [ ] Open rank, challenge, achievement, medal, profile customization, and
+  leaderboard pages. Check navigation/back/cancel behavior and confirm daily
+  and weekly progress survives a reconnect without granting duplicate rewards.
+- [ ] Change avatar and title, reconnect with the same authenticated GUID, and
+  verify the settings persist. Use a second GUID and confirm the first profile
+  cannot be read or changed through the UI.
+
+## Combat experience (2.5.1)
+
+- [ ] Verify ordinary kills, First Blood, revenge, headshot, streak, and
+  multikill notifications with each client preference enabled and disabled.
+- [ ] Enable the post-death camera and verify only the killer already present
+  in the victim's normal client snapshot can be shown. Check disabled/server
+  gated behavior, timeout, respawn, disconnect, and spectator transitions.
+  Confirm no free spectator view, hidden player location, or historical enemy
+  position is revealed.
+- [ ] Trigger bounty and nemesis states with authenticated human opponents.
+- [ ] Verify the correct notification/reward and duplicate/repeat-kill limits;
+  confirm bots and unauthenticated clients cannot farm permanent rewards.
+- [ ] Finish a match with several eligible players and verify the MVP is
+  announced once using the documented match contribution rules. Check ties,
+  draws, disconnects, and a match with no eligible human.
+- [ ] Test the PARAZIT-styled camera options and lifetime leaderboard menus
+  with mouse and keyboard; confirm Panzer, mortar, rifle grenade, hand grenade,
+  artillery and Limbo objective views appear only when permitted by
+  the server and selected by the client. Verify feeds stop when their entities
+  leave the normal client snapshot.
+- [ ] Test loose dynamite interaction and confirm armed objective dynamite
+  remains fixed and cannot be moved or kicked.
+- [ ] Confirm the distributed server defaults are `g_missileCams 47` and
+  `g_parazitKillCam 1`; disable each server bit and kill camera independently.
+  Verify `g_parazitObjectiveCam 1` allows eligible Limbo objective views, then
+  set it to `0` and confirm the server rejects requests. Test the client opt-out
+  `cg_parazitObjectiveCam 0` as well.
+  Enable server camera bits 1, 2, 4, 8, 16, and 32 one at a time; check
+  client feed masks 0, each individual bit, and 63. A client must not see a
+  server-disabled feed. Stale/deleted projectile entities must stop drawing
+  except for the timed artillery view described below.
+- [ ] On isolated Oasis, enable artillery camera bit 32 in both masks and
+  `cg_drawCam 1`. As Field Ops, call artillery on open ground. Verify the
+  right-hand inset looks down at the target from mission acceptance, stays up
+  after the spotter disappears and closes after the final impact. Repeat with
+  Signals level 3 or higher for the longer barrage. Verify the second client
+  does not get the caller's camera and that disabling bit 32 or restarting the
+  map clears the view.
+
+## Baseline and Last Man Standing
+
+- [ ] Run Objective gameplay with random events off.
+  Confirm team selection, class loadouts, objective construction, XP, MapVote,
+  bots, PRZAC heartbeat, and round transitions still work.
+- [ ] Run `g_gametype 5` on an LMS-compatible map. Check warmup, survivor flow,
+  round limits, match limits, team balance, spectator follow restrictions, and
+  map transitions.
+
+## Random events and transitions
+
+- [ ] With events disabled, confirm movement speed and gravity match server
+  settings over several minutes.
+- [ ] Enable each of the ten event mask bits individually; confirm the
+  announcement, expected effect, configured duration, and restoration.
+- [ ] Verify Random Weapon selects a class-primary weapon on spawn and blocks
+  weapon pickups or switches to other weapons until the event ends.
+- [ ] Verify Double XP doubles skill awards for the event duration only.
+- [ ] Confirm temporary weapon cvars return to their prior values when an event
+  ends, is disabled, the match pauses, or the map shuts down.
+- [ ] Check interval clamps (59, 60, 3600, 3601), duration clamps (4, 5, 300,
+  301), and an empty mask (`0`).
+- [ ] Test warmup, pause, intermission, map restart, bot balancing, PRZAC,
+  profile progression, scoreboards, and reconnect protection alongside regular gameplay. Confirm kills do not create authenticated lifetime progression
+  rewards for bots or unauthenticated clients.
+
+## Evidence to record
+
+- [ ] Attach screenshots for each resolution and each new menu page.
+- [ ] Save server console logs for mode start, stage changes, infections,
+  random events, match end, and map transitions.
+- [ ] Report any missing assets, HUD overlap, client/server mismatch, warnings,
+  crashes, or team/score inconsistencies before approving a stable release.
+
+## Revenge target lifetime
+
+- [ ] With `g_revenge 1`, have a human opponent kill another during live play.
+  Verify the target survives respawn and grants one Battle Sense XP on revenge.
+- [ ] Verify a team change, disconnect, slot reuse, or map restart clears the
+  target. Warmup kills, team kills, and bot kills must not create revenge.
+
+## Revenge rewards and hand grenades
+
+- [ ] With `g_revenge 1`, test `g_parazitRevengeXP` at 0 and 1. Confirm the HUD notice in both cases and toggle the audio with `cg_killspreesounds`.
+- [ ] Arm dynamite at a primary objective and at a destructible objective construction. Look away and confirm that the engineer sees the remaining seconds while the charge is in range. Repeat with a custom fuse length, then verify the timer disappears on defuse or explosion.
+- [ ] With `g_canisterKick 1`, kick one Axis and one Allied hand grenade. Test the default 500 ms cooldown and values 0 and 5000 using `g_parazitGrenadeKickCooldown`. Confirm the original fuse, thrower damage credit and camera remain intact even with `g_canisterKickOwner 1`. Recheck armed objective dynamite.
+
+## Combat awards
+
+- [ ] Finish a round with eligible weapon and Revenge kills. Click in the Roll of Honor to switch between round and combat awards. Check names, teams, counts, ties, map resets and the absence of empty entries. Older clients should retain their normal round awards.
+
+- [ ] Open the performance page. Compare distance (game units), survival (seconds), deaths and selfkills against the round. Check medic and team support counts, and confirm the displayed Match MVP matches the announcement when enabled.
+
+
+## Grenade Throwback
+
+- [ ] With `g_canisterKick 1` and `g_parazitGrenadeThrowback 1`, aim at a slow live hand grenade within reach and use `/throwback`. Verify it changes direction, keeps its fuse, and credits its original thrower.
+- [ ] Try a grenade behind a wall, above or behind the player, beyond reach, still moving quickly, already redirected during cooldown, and a non-hand-grenade projectile. Verify those attempts leave the projectile unchanged.
+- [ ] Disable either switch, then try while dead, in limbo, spectating, or using a mounted gun. Verify the command has no effect and normal grenade kicks still work when enabled.
+
+## Rifle-grenade weapon drops
+
+- [ ] With weapon dropping enabled, equip a Kar98 or Carbine with loaded and reserve rifle grenades. Drop it and check both launcher pools are cleared for the original holder. Check the recipient inherits the original loaded and reserve amounts. Repeat the drop and pickup to catch duplicated rounds.
+- [ ] Repeat with a recipient who already holds the rifle. Check that launcher rounds go into reserve subject to the existing ammo cap. Verify that manually dropping while mounted or deployed has no effect.
+- [ ] Drop and recover a primary weapon with a partial clip and a non-empty reserve. Compare both pools before and after pickup with compatible pickup permissions. Repeat with a shared reserve and with a recipient already at the reserve cap.
+
+## Magazine drops
+
+- [ ] Enable g_parazitAmmoDrop and start live play. Use /dropmagazine while holding an eligible weapon with a full spare magazine. Verify reserve decreases, clip stays unchanged, and the same player cannot drop a second pack before pickup or expiration.
+- [ ] Verify compatible teammate pickup consumes the pack once without XP. Try incompatible ammo, insufficient reserve capacity, an enemy, warmup, knife-only mode, and the default disabled setting. Verify the pack expires at the configured lifetime.
+
+## Unarmed dynamite appearances
+
+- [ ] Set cg_parazitDynamiteVariant to 0, 1, then 2 while viewing unarmed charges. Confirm stock, canvas and waxed-paper appearances. Invalid values should use the stock appearance.
+- [ ] Arm and disarm the charge on an objective. Confirm armed appearance, fuse cues, defuse HUD, collision and objective behavior remain correct with each client setting.
+
+## Explosion detail
+
+- [ ] Compare cg_parazitExplosionDetail 0, 1, and 2 at close range. Confirm the extra effects stop beyond 1600 units and underwater. Repeat with simultaneous explosions, on map change, and in demo playback.
+
+- [ ] Compare explosion detail 2 and 3. Only level 3 adds the brief warm scene light. Check with dynamic lighting enabled and disabled, on map restart, and while replaying a demo.
+
+## Wounded-player dragging
+
+- [ ] Enable g_dragCorpse. Use secondary activate on a wounded teammate, then revive them. Try an enemy, a limbo player, an objective carrier, a teammate on another floor, and a teammate behind a wall or another player.
+- [ ] Have an enemy use play dead and then take lethal damage. Confirm the corpse cannot be dragged even if the play-dead flag persists.
+
+
+
+## Objective trigger without a resolved target
+
+- [ ] In an isolated map fixture, detonate armed dynamite overlapping an opposing objective trigger whose target chain has no resolved explosive. Confirm the trigger path completes without a crash and no destruction XP is granted for a missing explosive.
+- [ ] With high explosion detail selected, disable Explosions in the Display menu. Verify the added smoke, debris, and light are disabled while the positional audio remains available.
+
+## Experimental M1 Carbine
+
+- [ ] Start isolated Oasis with `devmap oasis` and set `g_allowDropWeapon 1`.
+  Join with two Allied Engineers. Set `cg_parazitRifleTest 1` before connecting on the first client only.
+  Select the M1 Carbine on the opted-in client and the Garand on the stock client.
+  Confirm the respective 15/30 and 8/16 starting rounds. Verify a shot and reload
+  on the Carbine.
+- [ ] Drop the Carbine using `dropweapon`. With the setting off, the second
+  client should retain its Garand when attempting to pick up the Carbine.
+  Reconnect with the setting on and choose a stock primary weapon. Pick up
+  the dropped Carbine and verify that it retains its clip and reserve.
+- [ ] Verify a Carbine and a Garand obituary in separate encounters. Repeat
+  the loadout test with cheats disabled and confirm both receive the Garand.
+
+## 3.0.0 HUD and CPR regression checklist (pending runtime)
+
+- [ ] Bind CPR and Next Scoreboard Page in Misc controls; verify each binding invokes its existing command.
+- [ ] With CPR disabled, verify no revive or charge consumption. With CPR enabled, test eligible teammates, insufficient charge, enemy targets and limbo targets.
+- [ ] Confirm successful CPR updates revive awards and Medic_Revive logs without syringe hits or XP.
+- [ ] Exercise all six speedometer modes, Off, refresh limits, spectator target changes and round restarts.
+- [ ] Verify invalid crosshair sizes do not render and subsequent HUD colors remain correct.
+- [ ] Cycle scoreboard overflow pages with team and spectator rows.
+
+These are pending runtime checks, not recorded passes.

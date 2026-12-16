@@ -1,0 +1,375 @@
+<!-- Managed by PARAZIT Wiki Auto Sync -->
+
+# PARAZIT-Mod changelog
+
+## 3.0.0 (2026-12-16)
+
+### Added
+
+- Add optional level-four secondary choices without XP changes (g_weapons bit 8388608).
+- Update hit history on clock resets and use a small collision volume for player mortar projectiles.
+- Reject ambiguous client package paths across platforms.
+- Add server-approved vote presets via `/callvote custom NAME` and `g_customVotes`.
+- Add `/hitregions`, optional Lua `et.GetHitRegions(slot)`, and `/smgranks` for current session statistics.
+- Add graphical death popups with `cg_obituaryLocation 2` and correct standalone Limbo card cropping.
+- Add `cg_liveStats 1` for kills, deaths and score from the latest scoreboard update.
+- Add `/scorePage` to cycle overflow rows on the scoreboard, including spectators.
+- Add an optional short weapon bank overlay with `cg_compactSelector 1` and fireteam health bars with `cg_drawFireteamOverlay 2`.
+- Match all six speedometer settings to their units and optional peak speed. Expose live statistics, quick slots, fireteam health bars and graphical obituaries under Display.
+- Reset the speed display on round restart and bound its refresh interval to 0-1000 ms.
+- Add a manual HUD countdown. Use `/reinfTimer 30` to repeat every 30 seconds, `/reinfTimer` to resynchronize and `/reinfTimer 0` to stop. The timer resets on round restart.
+- Display the configured public server website during loading.
+- Add an optional global heat override to `g_weapons` (4194304), including mounted guns.
+- Add six original custom crosshair options (K-P) with primary and alternate layers.
+- Add optional per-player cooldowns for airstrike markers and artillery calls.
+- Add a server setting for dropped health and ammo pack lifetime, including packs dropped on death.
+- Add optional Medic CPR with a full class charge cost and feedback when the charge is insufficient.
+
+
+### Fixed
+
+- Fix the retired asset importer documentation link to the repository-level third-party notice.
+
+- Expose existing CPR and scoreboard paging commands in Misc controls.
+- Include successful CPR in revive awards and standard Medic_Revive logs without syringe statistics or XP.
+- Reset speedometer samples on player changes and clock rewinds; align the menu refresh range with 0–1000 ms.
+- Reject invalid crosshair sizes and missing primary shaders.
+- Add regression checks for speedometer choices and unique control bindings.
+
+- Keep Player Profile pages registered with older menu lists and reduce text sizes across the gold profile panels.
+- Restore stock map alarm entities and sirens.
+
+### Modified
+
+- Support per-weapon projectile flight, impact, distant-impact and water-impact sounds in client weapon scripts.
+- Apply combat-media verification and include attribution notices in local as well as CI packages.
+
+### Removed
+
+- Retire M1 Bazooka, BAR, StG44, MP34 and PPSh; permanently remove their loadouts, dedicated media, settings and commands, while keeping former network IDs and historical statistics reserved.
+- Remove the custom Panzerfaust replacement media and use the standard ET model, textures, sounds and Limbo card. Preserve the Panzerfaust missile camera, guidance, and shared gameplay enhancements.
+
+- Retire Panzerschreck while reserving its network identifier and statistics slot.
+- Remove Engineer Alarm Trap and Bullet Whizz.
+
+## 2.6.0 (unreleased)
+
+### Added
+
+- Add an optional hand-grenade throwback command using the existing kick speed and cooldown. Redirected grenades keep their original fuse and damage attribution.
+- Add optional one-use Engineer alarm traps that confirm arming for the Engineer, show a larger bell with an ALARM label and red exclamation mark when aiming at a friendly hand-cranked siren supported by solid ground, and emit a local sound when an enemy enters their line of sight.
+- Add an optional magazine drop for compatible teammates. Each player can leave one pack at a time, funded by their reserve.
+- Add canvas and waxed-paper appearances for unarmed dynamite, with the original model used for armed charges.
+- Add optional close-range explosion smoke, debris, an original audio tail, and brief scene lighting with distance and time limits.
+- Add M1 Bazooka and Panzerschreck loadouts for Allied and Axis Soldiers respectively to Weapon Select on servers with `g_parazitLaunchers 1`. Each weapon has original world and first-person MD3 models, textures, icons, animation and synthesized sounds.
+- Add distinct M1 Bazooka and Panzerschreck projectiles, impact attribution and inset camera labels.
+- Track shots, hits, kills and deaths by launcher variant with `/arsenalstats` in opted-in test clients. Use variant identity for equipped HUD icons, dropped models and ammunition compatibility.
+
+### Fixed
+
+- Show separate shot and hit counts for M1 Bazooka and Panzerschreck in Limbo.
+
+- Fit Player Profile statistics and leaderboard rows within their panels, including long player names.
+
+- Match launcher card colors and labels to the standard Limbo weapon cards and render both launchers with original gloves, sleeves and flash effects. Refine wood and steel textures.
+- Exclude retired arsenal slots from multiplayer inventory and media registration while preserving wire IDs.
+- Fit Weapon Select labels inside the Limbo cards and give WWII arsenal entries short, readable names.
+- Place projectile and death camera insets on the right below the mission HUD and keep their pitch aimed toward the terrain. Preserve the last heading during vertical flight.
+- Keep the overhead artillery camera on the target from the fire mission request through the final impact.
+- Reject out-of-range weapon bank commands, stop backward cycling when a bank is empty, and keep weapon order in the shared bank table.
+- Color connection announcements while preserving player name colors and IPv4 masking.
+- Block secondary player pushes when solid geometry obstructs the target.
+- Refine the Engineer siren with worn olive paint, blued steel, and a wooden crank grip.
+- Precache the Engineer siren and suppress placeholder axes while a general entity model is unavailable.
+- Prevent slow loading-screen draws from forcing another redraw for each registered asset.
+- Restrict dragging of wounded players to nearby teammates and prevent pulls through intervening geometry.
+- Preserve primary reserve rounds and rifle grenades when weapons are dropped. Block manual drops while using deployed or mounted weapons.
+
+### Modified
+
+- Keep only active settings in the generated `parazit.cfg`. Document defaults, descriptions, configuration ownership and engine-managed CVARs in the server CVAR reference.
+
+## 2.5.3 (2026-12-11)
+
+### Added
+
+- Show a directional marker and distance for Medic, Need Ammo, and Need Engineer voice requests to teammates in the matching class, with an optional two-second inset for visible teammates. Engineers also receive the requesting teammate's marker for primary, secondary, and fireteam objective demolition calls.
+- Add configurable Panzerfaust rocket speed, aim guidance, and line-of-sight homing. Default rocket behavior stays the same.
+- Let players share one full magazine from their own reserves with a nearby teammate and let Field Ops see the primary-weapon ammo status of the teammate under their crosshair.
+
+### Fixed
+
+- Deliver native connection announcements to the joining player and existing clients after the player enters the game.
+- Align country names with legacy GeoIP IDs and preserve IPv4 masking when the country is unavailable.
+
+## 2.5.2 (2026-12-10)
+
+### Removed
+
+- Remove Landmine Cam and reserve its former mask bit for compatibility.
+- Remove the unreleased Gun Game and Zombie Mode prototypes and their settings.
+
+### Added
+
+- Add a combat page to the Roll of Honor with ten weapon awards, Revenge King, and Best Multikill. Existing round awards remain available.
+- Add a performance page for survival, kill distance, deaths, selfkills, team support, medic contribution, and Match MVP.
+
+- Implement all nine requested native random events: Knife Party, Sniper War, Panzer Madness, Low Gravity, Speed Madness, Unlimited Ammo, Headshot Only, Random Weapon, and Double XP; restore overridden server settings when events end or stop.
+- Add nine configurable random events for knife, sniper, panzer, movement, ammo, headshot, weapon, and XP gameplay; random events remain disabled by default and restore temporary settings.
+- Add three original Bullet Whizz sound variants, near-miss playback, and an archived client sound preference.
+- Add automated coverage for mode progression helpers and a manual 2.5.0–2.5.2 graphical/gameplay checklist covering profile progression, combat notifications, camera privacy, alternative modes, and transitions.
+- Document game-mode settings, configuration, defaults, valid ranges, installation, and runtime checks in English.
+
+### Modified
+
+- Replace the clan submenu with PARAZIT-Mod Credits, including project attribution, the official website, and GitHub.
+
+- Enable the five server-authorized projectile camera feeds and private kill camera in the native defaults and distributed `parazit.cfg`; administrators can still disable each category.
+- Add separate server authorization and a client preference for the native Limbo objective camera; it is enabled by default and restricted to dead players or spectators.
+- Separate optional Windows process-memory fingerprint scanning from loaded-module reporting; memory scanning now defaults to disabled and requires `przac_memoryScan 1`.
+- Keep Objective gameplay unchanged by default and reuse the engine's existing Last Man Standing implementation.
+- Generate the new server settings from native cvar registrations.
+- Generate English-only comments in server configuration templates.
+
+### Fixed
+
+- Show a numeric HUD countdown for the engineer who arms dynamite on an objective while the charge is in their snapshot.
+- Restart the client PRZAC module scan when the server restarts the map, so completion totals exclude reports sent to the previous round. Delimit new scans so late reports from the previous round do not affect their totals.
+
+
+- Show an explicit message when a Roll of Honor page has no eligible awards.
+
+
+
+- Show legacy intermission awards if the extended awards message cannot be parsed.
+
+- Add configurable revenge XP and an optional revenge notification sound.
+- Preserve hand grenade ownership and fuse when kicked and add a per-grenade kick cooldown.
+- Clear stale revenge targets on disconnect and team changes, and grant revenge only for live kills between human opponents.
+
+
+- Declare the replicated PRZAC memory-scan flag in the shared client cvar interface so cgame builds compile.
+- Update the authentication/map-change regression test to include the renamed PARAZIT helper header so Windows builds remain valid.
+- Pin the mixed-platform quick build to Ubuntu 24.04 after the rolling Ubuntu image could not install its declared build dependencies.
+- Pin Android, WebAssembly, and release-packaging jobs to Ubuntu 24.04 so the multi-platform build does not inherit incompatible package changes from `ubuntu-latest`.
+- Avoid intermittent Ubuntu CI failures by disabling only the unused Microsoft APT feed before `apt-get update` in affected workflows while preserving Ubuntu repositories, signature verification and existing dependencies.
+- Ignore the descriptive `configname` header in PRZAC forced-cvar files instead of logging it as an invalid rule.
+- Load bounded numeric PRZAC CVAR rules from `przac_cvarFile` and retain built-in protections when the optional file is empty or unavailable.
+
+## 2.5.1 (unreleased)
+
+### Added
+
+- Add optional human-only bounty, nemesis, and match MVP announcements and rewards.
+- Add a PARAZIT-styled Camera Options menu for the existing missile camera and optional private kill camera.
+- Add a graphical lifetime kill leaderboard to the authenticated Player Profile.
+- Add server cvars to configure combat reward thresholds and skill points.
+- Add an independent first-blood announcement toggle while preserving the legacy kill-spree behavior.
+- Add an optional private post-death camera that uses only the attacker's entity when it is present in the victim's normal snapshot.
+- Extend server-authorized missile cameras to hand grenades, deployed landmines, and artillery, with client feed selection and the existing Limbo objective camera.
+- Reuse the native attacker-health, oxygen HUD, missile-camera, intermission award, and round-award systems rather than duplicating engine features.
+- Add native regression coverage for bounty, nemesis, MVP selection, reward setting bounds, and armed-dynamite protection.
+
+### Fixed
+
+- Replace the outdated main-menu title with the color-styled PARAZIT name.
+- Allow the existing canister-kick feature to move loose unarmed dynamite while leaving armed objectives fixed, and reject invalid touch entities safely.
+- Keep the optional kill camera unavailable to spectators and followed players, and maintain compatibility with older `xdeath` server commands.
+
+## 2.5.0 (unreleased)
+
+### Modified
+
+- Rename authentication, hashing, server-command and privilege-helper files and namespaces to PARAZIT while retaining legacy GUID filenames and protocol values for compatibility.
+
+- Restored original PARAZIT panel, header, button, and logo art in the in-game main and options menus.
+- Restored the PARAZIT Clan menu with links to the current website, Discord and credits menus.
+- Packaged the original Limbo background and frame art with the client.
+- Built matching public, private and administrator message panels with the original PARAZIT Clan frame, header, accent and button artwork.
+- Removed the PARAZIT Clan logo from compact chat dialogs while retaining the original frame, accents and controls.
+- Retained the existing message entry, recipient, cancel and send actions in the restyled chat menus.
+- Updated in-game credits to PARAZIT Clan and the requested maintainer name while retaining the original upstream credits page.
+
+### Added
+
+- Added the original wide button and red accent assets and shaders used by the chat panels.
+- Added an in-game Player Profile with authenticated lifetime statistics, permanent rank and daily and weekly challenge progress.
+- Added SQLite progression for eligible enemy kills, with repeat-opponent limits that survive reconnects.
+- Added a profile customization menu for persistent titles and selectable avatars, an optional country flag, and a graphical rank progress bar.
+- Added graphical rank, daily and weekly challenge, achievement, and lifetime medal pages to Player Profile.
+- Added five permanent progression medals derived from anti-farming eligible kills against authenticated human opponents.
+
+## 2.4.5
+
+### Added
+
+- Add scheduled and console-triggered private server snapshots with SQLite verification and retention.
+- Add map schedules, weighted rotation, and persisted MapVote popularity.
+- Add per-map bot targets, Omni-Bot difficulty, and automatic class selection.
+- Add configurable population and warmup skill balancing thresholds.
+- Restore same-round XP on eligible reconnects when XP Save is disabled.
+- Document offline restoration for player data and server configuration.
+
+### Modified
+
+- Apply PARAZIT and PRZAC branding throughout the source, client menus, HUD, sound paths, and documentation.
+- Migrate the local client identity file without changing existing player GUID values.
+- Generate versioned Full, client PK3, server configuration, and platform archives with SHA-256 checksums.
+- Use the same multiplatform package pipeline for validation and release builds.
+
+### Fixed
+
+- Count previously played maps in rotation age and ignore duplicate entries in weighted selection.
+- Label local connections correctly and omit country text when GeoIP cannot resolve an address.
+- Persist temporary mute expiration across reconnects and support per-command mute durations.
+- Verify the version inside packaged macOS modules and assemble universal bundles with both native slices.
+
+## 2.4.4 (unreleased)
+
+### Added
+
+- Add client options for headshot sounds and headshot, streak, and multikill details in kill notifications.
+- Add optional scoreboard ranks and referee and shoutcaster labels.
+- Show a PRZAC heartbeat indicator to authenticated viewers with the PRZAC status permission.
+- Link the official Wiki from the README.
+
+## 2.4.3 (unreleased)
+
+### Added
+
+- Save authenticated human match statistics and a lifetime kill leaderboard in SQLite.
+- Preserve existing team-switch cooldowns across eligible reconnects.
+- Add contribution, security reporting, and support guides with GitHub issue and pull request templates.
+
+### Fixed
+
+- Require a new connection before a client can authenticate as a different player.
+
+## 2.4.2 (unreleased)
+
+### Added
+
+- Report received and client-reported module counts for the last completed PRZAC scan.
+- Show recent command permission decisions with `!adminaudit` without exposing arguments or player identifiers.
+
+### Fixed
+
+- Give PRZAC heartbeats and paced cvar replies reliable command slots during module scans.
+- Exclude the auto-role key and engine passwords from PRZAC cvar replies.
+
+## 2.4.1 (unreleased)
+
+### Added
+
+- Fill objective teams with managed Omni-Bot players while reserving slots for humans.
+- Optionally balance human teams during warmup or when an eligible player is in limbo.
+
+### Fixed
+
+- Prevent bots using the loopback address from receiving local referee privileges.
+
+## 2.4.0 (unreleased)
+
+### Added
+
+- Configure inclusive human-player limits per map for objective rotation.
+- Optionally filter objective vote candidates by the current population and rotation pool.
+
+## 2.3.8 (unreleased)
+
+### Added
+
+- Native Auto Shoutcaster and Auto Referee grant roles after PARAZIT GUID authentication and a private key challenge. Both roles are disabled by default.
+- Display the remaining fuse seconds on the dynamite crosshair and keep the countdown tied to the fuse set when the charge was armed.
+
+### Fixed
+
+- Auto-role verification waits for the connection command burst to clear and retries if the engine throttles the response.
+- Space out background PRZAC status and module reports so the engine's flood protection can deliver them to the server.
+
+### Modified
+
+- Standardize PARAZIT identity and authentication names. Migrate the default SQLite database to `parazit.db` with a backup and preserve existing GUIDs and authentication protocol.
+- Standardize the PRZAC name, import existing configurations and screenshots, and retain compatibility aliases.
+
+## 2.3.7 — Advanced Map Rotation (unreleased)
+
+V1 adds opt-in objective-mode population-aware fallback rotation: count connected human Axis/Allies players at match exit, choose the small or large administrator map list, select the next valid map in list order (wrap to first), exclude current map and configured voting exclusions, validate BSPs, preserve a valid map-vote winner and fall back to original nextmap if no eligible map exists. Build and runtime validation pending.
+## 2.3.7 — Native connection announcements (unreleased)
+
+- Resolve GeoIP country after session initialization and restoration.
+- Include country and masked IPv4 in the native human connection announcement; hide other address formats.
+- Preserve existing country flag configuration and skip announcements on map changes.
+
+
+## 2.3.6 — Advanced Map Voting (validated; release publication pending)
+
+- Objective-mode, opt-in map voting with administrator allowlist, exclusions, BSP validation and duplicate/current-map filtering.
+- Recent-map history across map changes, minimum map age and oldest-map tie breaking.
+- Human Axis/Allies ballots, replaceable votes, rate limiting, and original rotation fallback.
+- Graphical intermission menu with map previews, mouse and 1–9 keyboard voting, countdown and live counts.
+- V4: green winner highlight, vote percentages, voter total, frozen final counts, voting lock and configurable result display.
+- V5: optional randomized candidate sampling across the full eligible allowlist, without duplicates.
+- V6: optional disk-backed recent-map history (up to 13 distinct maps), restored after restart; incomplete writes are ignored.
+- Generated configuration includes result time, random selection and persistent history; voting remains opt-in.
+- Maintainer branding updated to `{PRZ}Gavrila`; upstream copyright and credits retained.
+
+Map Voting V1–V6 is merged into main (018f632). Multi-Platform #41 passed all 27 jobs on retry; Quick Linux and Mixed #37 passed. Documentation #9 passed on the feature branch. The maintainer confirmed V6 server testing. GitHub release publication is pending.
+
+## 2.3.5
+
+
+- Rebranded public configuration and multiplatform packaging; added client PK3 generation.
+
+Updated: 2026-10-09 · Unreleased
+
+- **Fixed:**
+  - Fixed macOS architecture checks and Universal packaging in GitHub Actions; added missing Alpine Linux headers.
+  - Fixed configuration documentation lookup on case-sensitive filesystems to unblock Linux documentation builds.
+  - Removed a duplicate cvar reference that broke Read the Docs builds on Linux.
+  - Store relative admin and PRZAC logs in the mod directory; default PRZAC logs use `PRZAC/PRZAC.log`.
+  - Prevented duplicate archive members when rebuilding WASM libraries.
+  - Moved VPN API checks off the game thread; cancelled stale decisions after disconnects and map changes.
+  - Isolated Unix VPN socket signals and kept DNS resolver code loaded across map changes; preserved musl crash logs.
+  - Preserved pointer-sized native engine arguments, including macOS ARM64; corrected musl bot compilation.
+  - Prevented repeated Daybreak countdown completion and separated bomb and secret-room counters.
+  - Protected `level.db` against overwrites after load errors; atomic saves with a backup.
+  - Corrected bomb models, textures and weapon icons.
+  - Fixed loading issues caused by oversized MD3 surfaces.
+  - Both bombs can be thrown on either team after `/give all`.
+  - Fixed Limbo and intermission panels drifting after map changes.
+  - Fireteam data is correctly reset and reloaded after `vid_restart`.
+  - Corrected the PPSH graphic in the Limbo menu.
+  - Applied custom weapon settings consistently on the server and client, including zero values and disabled flags.
+  - Reapplied forced cvars continuously and restored them after client restarts.
+  - Preserved chat text and special characters; limited PRZAC bulk traffic and adapted UDP screenshot chunks to engine limits.
+  - Fixed false PRZAC heartbeat timeouts after connecting, map changes and client restarts; cleared stale client state.
+  - Persisted timed and permanent `!nospam` restrictions, sharing one cooldown across text and voice channels.
+
+- **Modified:**
+  - Separate host, mod and private settings across three configs without duplicate assignments.
+  - Ship editable Antirush rules beside the server modules, outside the PK3.
+  - Updated mod version, build metadata and PK3/release names to 2.0.4.
+  - Separate Axis and Allies bombs with dedicated models and weapon scripts.
+  - Nitmod-style intermission with twelve awards, icons and result values.
+  - The game world remains visible behind the intermission menu.
+  - Logged objective names for planting, defusing, dropping, returning, capturing and destruction.
+  - `g_logOptions`: flag 1 adds local date/time, flag 4 stays unused; flag 32 enables objective logs.
+
+- **Added:**
+  - Complete `server.cfg`, `parazit.cfg` and a blank `server-private.cfg` template in release archives.
+  - Sphinx documentation and Read the Docs configuration with searchable command and cvar references.
+  - Built-in Antirush and VPN admin commands with permissions, help and audit logs.
+  - Persistent VPN IP/range lists and authenticated PARAZIT GUID exemptions, compatible with the old Java database.
+  - Native Antirush with 30 map presets, objective/trickplant protection, bot holds, class charge drain and an authenticated GUID editor.
+  - Integrated PR #192 VPN providers with bundled JsonCpp and native Windows, Linux and macOS support.
+  - Extended VPN release builds to Linux x86/x64/ARM64, macOS Intel/Apple Silicon and separate Alpine/musl modules.
+  - `weaponcard03.tga` for the PPSH in the Limbo menu.
+  - Round counters for sprees, healing, revives and class achievements.
+  - Local Linux 32/64-bit builds on Windows without WSL.
+  - Updated Windows, Linux 32/64-bit and WASM32 builds.
+  - Gitignore rules for the test environment, local tests, screenshots and logs.
+  - `/records`, `!records` and `!stats`, with SQLite map records controlled by `g_mapRecords` (default: 1).
+
+- **Removed:**
+  - Obsolete bomb models replaced by the new models.
