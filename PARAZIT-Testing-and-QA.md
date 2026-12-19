@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/3fe7f234377dfc6f2422aa3f410374a66480fa99/docs/MANUAL_GAMEPLAY_TESTS.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/6200f1ed81860ec3aaa404e29350de30db54802a/docs/MANUAL_GAMEPLAY_TESTS.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Manual graphical and gameplay test checklist
 
