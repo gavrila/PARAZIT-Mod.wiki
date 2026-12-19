@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/1207f6d752396b8d0090742bf19ac77a57ba934d/docs/CVAR_HISTORY.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/3fe7f234377dfc6f2422aa3f410374a66480fa99/docs/CVAR_HISTORY.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # CVAR history since 2.3.5
 
