@@ -21,3 +21,11 @@ Latest stable release: [PARAZIT-Mod 2.4.5](https://github.com/gavrila/PARAZIT-Mo
 ## Current development
 
 PARAZIT-Mod 2.5.0–2.5.2 is in [draft pull request #15](https://github.com/gavrila/PARAZIT-Mod/pull/15). CI and package validation pass for the current candidate, and local Windows headless server checks have loaded the game module, PK3, Omni-Bot, SQLite, and PRZAC configuration. Required human multiplayer and graphical checks are still outstanding. Read [development status](Development-Status) and [manual validation](Manual-Validation); do not use development artifacts on a public server.
+
+<!-- PARAZIT managed help center start -->
+
+## [PARAZIT-Mod Help Center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+
+[English](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-EN) · [Deutsch](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-DE) · [Română](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-RO) · [Magyar](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-HU) · [Polski](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-PL) · [Français](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-FR)
+
+<!-- PARAZIT managed help center end -->

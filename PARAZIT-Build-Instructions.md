@@ -1,5 +1,7 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/9214cbbebbcc0e1b230ac064578543fc2cea600c/docs/BUILD_CURRENT.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+
 # Current build entry points
 
 Use these entry points for PARAZIT-Mod. The longer platform guides in the sidebar
@@ -35,7 +37,7 @@ is not needed:
 ./build-tools/build-linux64-local.ps1
 ```
 
-Consult the [VPN platform guide](VPN_BLOCKER.md) for native runtime and libcurl
+Consult the [VPN platform guide](https://github.com/gavrila/PARAZIT-Mod/blob/9214cbbebbcc0e1b230ac064578543fc2cea600c/docs/VPN_BLOCKER.md) for native runtime and libcurl
 requirements. A glibc module and a musl/Alpine module require matching engines
 and cannot be interchanged.
 
@@ -49,4 +51,4 @@ current with:
 python build-tools/generate_server_configs.py --check
 ```
 
-See [building the documentation](README.md) for the independent Sphinx site.
+See [building the documentation](https://github.com/gavrila/PARAZIT-Mod/blob/9214cbbebbcc0e1b230ac064578543fc2cea600c/docs/README.md) for the independent Sphinx site.

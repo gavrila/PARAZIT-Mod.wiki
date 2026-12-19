@@ -1,235 +1,388 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-# PARAZIT-Mod 3.0.0 — Status & work log (authoritative)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/9214cbbebbcc0e1b230ac064578543fc2cea600c/docs/development/post-3.0-roadmap.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
-> **Maintainer scope update (2026-12-16):** Retire M1 Bazooka, Panzerschreck, BAR, StG44, MP34 and PPSh. Remove their dedicated assets, active selection and settings. Restore stock ET Panzerfaust assets, keeping its missile camera and guidance. Preserve other approved 3.0.0 features and the previous permanent removals. Reserve former IDs/statistics for compatibility. Earlier plans and evidence below are historical where inconsistent; do not reintroduce the withdrawn arsenal. Final current-head CI and runtime validation remain pending.
+# Post-3.0 development roadmap
+
+Baseline: published v3.0.0, commit b13c699f826f36b7cf3e81c0ea1998db7d6093c0. PR #20 merged; [release workflow](https://github.com/gavrila/PARAZIT-Mod/actions/runs/49917109858) succeeded. Release API confirms non-draft, non-prerelease and 21 assets including SHA256SUMS.txt. Independent archive checksum recalculation not performed. Historical release documentation remains unchanged. Gameplay/visual tests and test expansion waived for 3.0.0, not passed.
+
+Historical backlog labels are not new release numbers. Maintainer authorized preparation and publication of the next stable release after release gates pass. Keep features optional/default off, preserve protocol, stats, database and configurations. Audit before implementation; compile and validate before pushing code. Record exact files, CVARs, commits and results per item. No live server restart. No restricted media or public IP/GUID/secrets. Preserve stock Panzerfaust and PANZER CAM; retired arsenal and seven permanent removals stay excluded.
+
+## Work register
+
+All pending rows require duplicate audit. Partial implementations are not completion or runtime validation.
+
+| ID | Requirement | Status |
+|---|---|---|
+| 2.5.3 | Two-client connection announcements | Interactive two-client gate explicitly waived by maintainer; not passed |
+| 2.6.0–2.6.9 | Equipment, combat systems, approved arsenal audit, release validation | Stock-compatible audit complete; withdrawn custom arsenal remains suspended; interactive release validation pending |
+| 2.7.0–2.7.9 | Web integration | Withdrawn by maintainer; excluded from future packages |
+| 136 | Suppression Effect | Implemented optional visual cue on nearby visible enemy wall impacts; runtime pending |
+| 137 | Shell Shock | Implemented with Combat 9; runtime pending |
+| 138 | Destructible Helmets | Existing: first eligible head hit removes helmet and protection; optional ammo-pack replacement; runtime pending |
+| 139 | Bleeding System | Implemented; final build/CI and runtime verification pending |
+| 142 | Weapon Melee | Implemented opt-in classic primary weapon swing; runtime pending |
+| 147 | Advanced Health Indicator | Implemented: optional own HP/capacity and Medic teammate HP/distance/injury severity; current build/runtime verification pending |
+| 151 | Construction Progress HUD | Implemented stage/build and emplaced-gun repair percent/bar, exact objective name/stage on compatible servers; runtime pending |
+| 155 | Artillery Warning HUD | Enhanced existing friendly artillery hint with optional high-contrast banner and bounded refresh/expiry; runtime pending |
+| 158 | Sniper Breath Control | Implemented opt-in stationary scoped stamina/recovery control; runtime pending |
+| 160 | Disguise Indicator | Existing own disguise icon augmented with optional active/lost label; runtime pending |
+| 165 | Cinematic Death Camera | Existing private kill camera hardened with optional cinematic styling; runtime pending |
+| 168 | Spectator MultiView | Opt-in private spectator insets using existing portals; runtime pending |
+| 169 | Best Kill of the Match | Implemented optional statistical highlight in Roll of Honor; runtime pending |
+| 173 | Advanced Damage Indicator | Implemented optional eight-sector HUD with palette/opacity/duration/intensity; runtime pending |
+| 174 | Advanced Hitmarker | Implemented optional body/head/confirmed elimination cues, palettes, duration and independent sound; runtime pending |
+| 175 | Animated Kill Feed | Implemented optional eased entrance/exit for existing death popup queue, speed setting and safe zero fade; runtime pending |
+| 176 | Objective Progress HUD | Implemented optional numbered own-team map-script status; primary/secondary labels unavailable in generic metadata, runtime pending |
+| 204 | Welcome Menu | Implemented original opt-in guide with native navigation, runtime/translation coverage pending |
+| 205 | Player Report System | Implemented authenticated, private durable reports with explicit review privilege; runtime pending |
+| 209 | Suspicious Gameplay Statistics | Implemented optional private match-local direct SMG sample and conservative review hints; runtime pending |
+| 210 | Anti-Cheat Evidence Dashboard | Implemented optional native private on-demand moderator dashboard; runtime pending |
+| 223 | Dynamic Rain Effects | Existing map-authored rain/snow particle system audited; no duplicate extension required |
+| 224 | Improved Muzzle Flash | Implemented optional client-only local muzzle lighting; runtime pending |
+| 225 | Bullet Impact Effects | Implemented optional client-only impact detail; runtime pending |
+| 226 | Improved Smoke Grenades | Implemented optional client-only smoke density; runtime pending |
+| 227 | Weapon Sound Overhaul | Existing per-weapon fire/reload/echo sound routing audited; no duplicate replacement layer added |
+| 228 | Indoor and Outdoor Sound Effects | Existing spatial sound and material-specific impact routing audited; no fabricated indoor classifier added |
+| 230 | Custom PARAZIT Announcer | Implemented optional original round-ready cue; runtime pending |
+| 231 | Animated PARAZIT Logo | Implemented optional shader-pulsed logo; runtime pending |
+| 232 | Dynamic Main Menu Background | Implemented optional shader-pulsed background; runtime pending |
+| Combat 2 | Advanced Body Injuries (leg mobility and arm accuracy) | Implemented; current build/runtime verification pending |
+| Combat 3 | Explosion Mobility Penalty | Implemented; current build/runtime verification pending |
+| Combat 1 | Advanced Bleeding | Implemented with 139; final build/CI and runtime verification pending |
+| Combat 6 | Advanced Weapon Recoil | Implemented; current build/runtime verification pending |
+| Combat 9 | Advanced Shell Shock (137) | Implemented; current build/runtime verification pending |
+| Combat 18 | Advanced Wound Effects | Implemented; current build/runtime verification pending |
+| Combat 19 | Dynamic Death Animations | Implemented; current build/runtime verification pending |
+| Old 2.6.0 arsenal | Nine weapon models, textures, HUD, meshes, animations, sounds, identities, stats, ammo, pickups, Limbo, packaging | SUSPENDED; no retired weapons or assets |
+
+Registered bleeding CVARs: `g_parazitBleeding=0`, `g_parazitBleedMinDamage=20`, `g_parazitBleedDamage=2`, `g_parazitBleedInterval=1500`, `g_parazitBleedDuration=6000`, and `g_parazitBleedMaxDuration=12000`. Registered injury CVARs: `g_parazitInjuries=0`, independent `g_parazitArmInjury=0` / `g_parazitLegInjury=0` switches, `g_parazitInjuryMinDamage=20`, duration `10000` ms, maximum `30000` ms, and severity-scaled spread/speed penalties defaulting to `15%` per level. `cg_advancedHealthIndicator` remains default off and is opt-in via userinfo for Medic injury detail. All new effects remain disabled by default.
+
+Registered explosion-mobility CVARs: `g_parazitExplosionSlowdown=0`, `g_parazitExplosionSlowMinDamage=20`, `g_parazitExplosionSlowDuration=4000` ms, `g_parazitExplosionSlowMaxDuration=12000` ms, and `g_parazitExplosionSlowPercent=20` per severity level (capped at 60%).
+
+Registered shell-shock CVARs: server `g_parazitShellShock=0`, `g_parazitShellShockMinDamage=20`, `g_parazitShellShockDuration=3000` ms, `g_parazitShellShockMaxDuration=9000` ms, `g_parazitShellShockIntensity=100`; client `cg_shellShockEffects=7` (bit 1 screen, bit 2 camera sway, bit 4 audio; `0` gives optional audio/camera reduction while retaining server state). All disabled or effect-free at the stock baseline.
+
+Registered weapon-recoil CVARs (client-only): `cg_parazitWeaponRecoil=0`, `cg_parazitRecoilScale=100` (0-200%), `cg_parazitRecoilRecovery=100` (25-200%), and `cg_parazitRecoilMaxAngle=12` degrees (4-25). When disabled, stock view recoil code runs unchanged; no protocol, server state or hit-registration behavior is modified.
+
+Registered wound-effect CVARs (client-only): `cg_parazitWoundEffects=0`, `cg_parazitWoundIntensity=100` (25-200%), and `cg_parazitWoundMinInterval=80` ms (40-500). Enhanced effects layer on existing flesh impact media and require `cg_showblood 1`; no new persistent state, assets, protocol or server behavior are added.
+
+Registered dynamic-death CVAR (server): `g_parazitDynamicDeaths=0` enables context-aware selection among existing stock death animations (prone, headshot, explosive, melee, default) without new assets, animation definitions, playerState fields or protocol changes. Missing model animations keep stock selection.
+
+Anti-cheat indicators are evidence, not verdicts or automatic bans. Restrict evidence dashboard to administrators. Cinematic Death Camera is not Bangalore/Landmine Camera. Use original/licensed media only.
+
+## Checkpoint
+2026-12-17 UTC: roadmap initialization, documentation only; no code changes, no new compilation claimed. Next: inventory existing combat/HUD/CVAR implementations against the register, then implement the first non-duplicated feature with build evidence.
+
+### HUD increment 1
+
+- `cg_advancedHealthIndicator 0`: optional current/max HP in both stock HUD layouts; low-health colors at 25% and 50%; Medic-only friendly crosshair HP/distance and existing support-request HP/distance, no new enemy readout. Team-info validity is cleared for changed teams/map restart. Existing crosshair and support visibility controls still apply. The numerical HP thresholds are not limb-injury diagnosis.
+- `cg_constructionProgress 0`: optional Engineer stage percentage, derived from the existing server cursor hint (250 progress units = complete). No reuse of MG42 repair-health values. No additional network fields, gameplay stats, assets, or weapon identities.
+- Both settings are exposed in the PARAZIT Display menu. `src/cgame/parazit_hud_values.h` includes compile-time arithmetic checks. See `docs/MANUAL_GAMEPLAY_TESTS.md` for unexecuted runtime scenarios.
+- Current gaps: objective name/stage numbering and repair semantics for 151; injury-specific severity for 147. Existing MultiView, disguise, objective, atmosphere, damage and combat effects must be extended rather than duplicated. Suppression must not restore the retired Bullet Whizz feature.
+- Next increment: audit existing hitsounds and damage-feedback paths, then extend a non-duplicated HUD feature and compile; continue with server-authoritative optional combat systems in the register.
+
+- Build evidence: clean Linux x86_64 release client compilation (`src/lua src/base src/cgame`) succeeded; linked `cgame.mp.x86_64.so`. Visual/runtime and other-platform CI validation pending.
+
+### HUD increment 2
+
+- `cg_hitmarker 0`: optional original asset-free corner marker from the existing server enemy-hit notification counters, never a predicted trace or a friendly counter. Larger shape for head-region notices; `cg_hitmarkerPalette 0` selects white/gold or 1 cyan/pink; `cg_hitmarkerDuration 300` is clamped to 100–750 ms. Existing `cg_hitsounds` controls sound independently. Display menu exposes all three preferences.
+- Local living player only, no follow, Limbo, MultiView, demo playback, binoculars, third person or camera. Clears across respawn/map restart and does not render for expired/rewound time. Compile-time checks cover wrapping hit counters and duration bounds. Existing notices may count a hit before damage immunity checks; the marker does not claim damage amount or an elimination. No new server data or assets.
+- Pending for 174: confirmed elimination marker from already-authorized obituary events, runtime verification. Next: 173 directional damage feedback from existing playerstate damage events, then complete gaps in 147/151/174.
+
+- Build evidence: clean Linux x86_64 client build and rebuild after moving marker state handling ahead of transition resets succeeded. Runtime and multi-platform CI pending.
+
+### HUD increment 3
+
+- Previous commit `8c832f92481987df901f893df56e5e4509e956de`: all five GitHub Actions completed successfully (Documentation 49974733819, Linux PR 49974733778, Mixed 49974733965, Multi-Platform 49974733787, Linux push 49974726649).
+- `cg_damageIndicator 0`: optional eight-sector chevron indicating the existing local playerstate incoming-damage vector; the newest notification is shown relative to current view yaw. World/near-vertical damage displays four symmetric dots instead of a misleading direction. Existing damage blend and view kick are unchanged. No new attacker identity, location, network or gameplay data.
+- `cg_damageIndicatorPalette 0` selects red (1 gold, 2 cyan, 3 white); `cg_damageIndicatorOpacity 80` clamps to 0–100 percent, `cg_damageIndicatorDuration 650` clamps to 150–1500 ms, `cg_damageIndicatorIntensity 100` clamps to 50–200 percent. Shape and placement convey direction independently of color; size reflects the capped existing damage count. Smooth fade, no flashing, default disabled. Display menu exposes all five preferences.
+- Shared local combat HUD transition validation clears state on map restart, respawn, team/client change, nonliving, spectator, follow, Limbo or demo/MultiView. Rendering also excludes third person, camera, binoculars, scoreboard and HUD-off. Compile-time checks verify direction reversal, sector wrap and duration bounds. Runtime/visual validation remains pending; no claim of an exact attacker position or direction for world/vertical damage.
+- Next increment: complete 174 with an existing authorized elimination notice, then audit 147/151 remaining requirements, optional injury/bleeding systems.
+
+- Build evidence: clean Linux x86_64 release client compilation and final renderer rebuild/link succeeded; `cgame.mp.x86_64.so` generated. Other platforms and runtime pending.
+
+### HUD increment 4
+
+- `cg_hitmarkerElimination 0` adds a distinct optional confirmed-elimination cue when `cg_hitmarker` is enabled. It is driven exclusively by the existing private server `xkill` command, which is sent to the enemy killer. Strict victim parsing, opposing team check and matching living local playerstate on both snapshot sides prevent self/team, follow/spectator, respawn or map-restart cues. No new network data, obituary inference or new assets.
+- The elimination cue uses a larger shape with additional corner dots, green in Classic and white in High contrast, prioritizing it over simultaneous body/head notices while maintaining their existing independent timing and shared duration bounds. Existing `cg_hitsounds` behavior is preserved. `cg_hitmarkerEliminationSound 0` optionally uses the existing general feedback sample independently of the visual toggle; existing enabled revenge/headshot sounds take priority. Display and Sound menus expose the new preferences.
+- 174 code requirements now implemented with the existing supported notification path; servers that do not send `xkill` retain body/head feedback only. Runtime/visual validation remains pending. Clean Linux x86_64 client build succeeded. Next: 151 construction and repair semantics and objective name availability, then the remaining combat backlog.
+
+### HUD increment 5
+
+- `cg_constructionProgress 0`: extended the existing Engineer hint to distinguish actual construction (250 stage units) and stock MG/AA-gun repair (255 repair units). Separate labels and colors; both show 0–100 percent, including an empty bar before activity. The normal hint remains unchanged with the option disabled. Build/repair progress is the existing server hint value, not guessed from weapon health or local timestamps.
+- Enabled new clients advertise their existing setting through userinfo. Only opted-in connected clients receive a private `xbuild` command with the actual touching objective index and active stage/count, bounded by the map format. No playerstate/configstring layout changes, no new data about remote teams, no custom-map edits. Send on objective/stage changes and at most one unchanged refresh per 500 ms; clear on leaving the construction context. The client validates numeric fields and local live Engineer snapshot transitions, expires the metadata after 1250 ms and resolves the name from existing OID configstrings. Missing/expired metadata or older servers fall back to the generic authoritative percentage. Custom map scripts that explicitly override hint semantics are not reinterpreted beyond the stock hint type.
+- Display menu retains the existing default-off toggle. Compile-time checks distinguish 250 construction units from 255 repair units. No runtime or graphical validation performed. Up next: injury-specific severity for 147 after server-authoritative injury/bleeding audit; continue the remaining approved work.
+
+- Build evidence: clean Linux x86_64 release client/server objects compiled; linked both modules using the full SQLite and JSON dependencies, and final rebuild completed successfully. The initial incomplete link command omitted required libraries; the corrected CI-equivalent module list succeeded. Runtime and other platforms pending.
+
+### Combat increment 1 — bleeding system
+
+- Implemented the optional `g_parazitBleeding 0` server system. Qualifying post-mitigation enemy damage starts or refreshes one bounded per-life bleed; a stored attacker is tied to its connection lifetime. DOT ticks are rate/damage/duration bounded and stop on expiry, death, respawn, disconnect or feature disable.
+- Compatible friendly Medic health packs treat bleeding, including when a patient has already healed to their health cap. The private `xbleed` command reports only the recipient's own state; the local `cg_bleedingIndicator 0` preference draws a text-only cue. Neither the playerState layout, database, nor existing damage/weapon statistics are extended; DOT damage skips hit, weapon-damage, XP and assist-damage counters while retaining standard kill attribution when the source connection is still valid.
+- Added pure rule-bound tests to CMake/CTest and the quick Linux Actions job. These test limits/stack prevention only; they do not simulate gameplay. Initial Actions builds found C++ `bool`-to-`qboolean` conversions in the status helper and pack gate; both now return explicit enum values, with fresh builds pending. Runtime validation is pending and manual testing has not been performed.
+- Local regression evidence: `python build-tools/generate_server_configs.py --check` passed (376 unique registrations); `python tests/player_profile_menu_test.py` passed (2 tests); `python tests/combat_media_package_test.py` passed (9 tests); Python compile check and `git diff --check` passed. This Windows environment has no C++ compiler, CMake, or installed WSL distribution, so the new C++ test and module compile are pending CI.
+- Next: validate the new body-injury/147 implementation, then continue with Explosion Mobility Penalty and Advanced Shell Shock.
+
+### Combat increment 2 — body injuries and Medic severity (build pending)
+
+- Added optional `g_parazitInjuries 0` with independent default-off arm and leg injury toggles. Only actual enemy bullet hits mapped to existing arm/hand or leg/foot hit regions can raise severity; values cap at three, hit cadence and per-injury lifetime prevent unbounded stacking, and expiry/reset/Medic-pack treatment clear the state.
+- Leg severity scales the existing `playerState.speed` before server Pmove; arm severity increases server bullet spread, including the native M97 path. No new playerState fields, DB schema, persistent statistics or weapon identifiers are introduced.
+- Completed the injury-severity portion of 147 by extending the existing optional Medic HUD. Only opted-in Medics (`cg_advancedHealthIndicator` userinfo) receive an expiring private `xinjury` update for either a server-traced line-of-sight teammate or a same-team player with a current Medic voice request. Client rendering rechecks local Medic/team/crosshair/support-marker state; malformed and stale messages are rejected/hidden. Severity is appended to the existing Medic request marker.
+- Added rule-bound tests for severity, refresh caps, speed/spread limits; runtime and graphical checks remain explicitly unexecuted. Local cvar generation/check passed with 384 unique registrations, the existing Python regression scripts passed (2 + 9 tests), and the generator py_compile check passed. The new C++ test/module build and CI for this increment remain pending; this Windows host has no compiler.
+
+### Combat increment 3 — explosion mobility penalty
+
+- Implemented the optional `g_parazitExplosionSlowdown 0` server system. Only post-mitigation positive explosion damage from a connected enemy player (existing `G_WeaponIsExplosive` means-of-death set, excluding self/friendly/map sources) starts or refreshes one bounded per-life penalty. Severity caps at three, repeated hits within 500 ms do not escalate, and the end time is capped by the per-life maximum duration. No health damage, stats, playerState, protocol layout or database fields are added.
+- Severity scales the existing server `playerState.speed` after the optional leg-injury scale (each bounded, penalties multiply). The penalty scales from default `20%` per level with a `60%` cap, expires on its own, and is cleared on death, respawn, disconnect or feature disable. All state is per-life server memory only.
+- Added bounded pure-rule checks to the existing C++ rules test. Registered CVARs: `g_parazitExplosionSlowdown=0`, `g_parazitExplosionSlowMinDamage=20`, `g_parazitExplosionSlowDuration=4000`, `g_parazitExplosionSlowMaxDuration=12000`, `g_parazitExplosionSlowPercent=20`; generated starter config and CVAR reference updated (389 unique registrations). Runtime validation remains pending.
+
+### Combat increment 4 - advanced shell shock (137 / Combat 9)
+
+- Implemented the optional `g_parazitShellShock 0` server system. Only post-mitigation positive explosion damage from a connected enemy player (existing `G_WeaponIsExplosive` means-of-death set, excluding self/friendly/map sources) starts or refreshes one bounded per-life state. Severity caps at three, repeated hits within 500 ms do not escalate, and refresh end time is bounded by the per-life cap. No damage, stats, playerState, protocol layout or database fields are added.
+- The server sends only the affected player's private `xshellshock severity remaining intensity` update and a private `xshellshock 0 0 0` clear on expiry, death, respawn, disconnect or feature disable. The client stores it in per-life client memory only and rejects malformed, stale or out-of-range values. All client effects are opt-in via `cg_shellShockEffects` (default 7: 1 screen edge/tint, 2 camera sway, 4 audio; set 0 for no effects); `cg_shellShockEffects` is exposed in Display.
+- Added an original procedurally generated ringing-audio asset (`pak/sound/parazit/shellshock_ring.wav`, generator `build-tools/generate_shellshock_audio.py` under CC BY 4.0 project media terms) and registered it with the existing combat media checks. Added rule-bound C++ tests for bounds, escalation, refresh caps and remaining time. Runtime/manual gameplay verification remains unexecuted.
+- Registered server CVARs: `g_parazitShellShock=0`, `g_parazitShellShockMinDamage=20`, `g_parazitShellShockDuration=3000`, `g_parazitShellShockMaxDuration=9000`, `g_parazitShellShockIntensity=100`; regenerated `pkg/parazit.cfg.m4` and `docs/SERVER_CVARS.md`.
+
+### Combat increment 5 - advanced weapon recoil (Combat 6)
+
+- Implemented optional client-only view recoil (`cg_parazitWeaponRecoil 0` by default). When enabled, the existing per-weapon fire recoil impulse is scaled (`cg_parazitRecoilScale`, 0-200%) and added to the existing bounded spring velocity instead of replacing it, with bounded maximum kick angle (`cg_parazitRecoilMaxAngle`, 4-25 degrees) and configurable spring recovery (`cg_parazitRecoilRecovery`, 25-200%). When disabled the stock code path is unchanged.
+- No server code, protocol, playerState, statistics, database or hit-registration behavior is touched. Added pure C++ rule tests for bounds, scaling, accumulation and spring speed; runtime/graphical verification remains pending.
+
+### Combat increment 6 - advanced wound effects (Combat 18)
+
+- Implemented optional client-only wound enrichment (`cg_parazitWoundEffects 0` by default). Existing bullet and missile flesh impacts keep all stock bleed, decal, sound and damage behavior; when enabled and `cg_showblood` is active, the client adds region-aware (head/torso/limb) extra blood streaks and flesh mist using existing generated media, scaled by `cg_parazitWoundIntensity` (25-200%) and throttled per player by `cg_parazitWoundMinInterval` (40-500 ms).
+- All state is transient client memory; no server code, protocol, playerState, stats, database or new media are changed. Added pure C++ rule tests for classification, counts, duration, speed, intensity and throttle bounds; runtime/graphical verification remains pending.
+
+### Combat increment 7 - dynamic death animations (Combat 19)
+
+- Implemented optional server-side `g_parazitDynamicDeaths 0` (off by default). On enabled servers the existing death script event still runs first (preserving death sound, timing and stock fallback), then the server overrides torso/legs with an existing stock animation selected from death context: prone `prone_die1`, headshot `death_rifle_head_2`, non-gib explosive `death_gut`, knife/melee `death_machinegun_2`, otherwise `death_machinegun_1`.
+- Added a non-fatal animation-name lookup (`BG_FindAnimationIndex`) and safe play helper (`BG_PlayAnimSafeName`) so custom models lacking a named animation keep the stock script selection without `Com_Error`. No new animation assets, playerState layout, protocol, stats, database or existing stock behavior when disabled are changed. Added pure C++ rule tests for mapping, priority and names; runtime/manual verification remains pending.
+
+### Maintainer-requested charge and Bomb visual refresh
+
+- Unarmed dynamite: original brown and red-brown bundle artwork, replacing the two previous alternative models under their existing filenames and cvar values. Stock mode 0, held and armed dynamite remain unchanged.
+- Existing Axis and Allied Bomb: original dark, worn metallic spherical mesh, shared texture and HUD icon; enlarged projectile and pickup, compact held body and unchanged existing hand carrier and animation configuration. Only client display origin changes; no gameplay rules, weapon IDs, damage, fuse, collision or other retired arsenal media changes.
+- Deterministic asset checks and package reference checks cover the new media. Actual ET:Legacy/2.60b gameplay and first-person fit remain pending.
+
+### Visual increment — animated kill feed (175)
+
+- New archived client-only `cg_parazitKillFeedAnim=0` and `cg_parazitKillFeedAnimTime=200` (80–600 ms), exposed in Display. Existing PM_DEATH rows ease into their original position, fade using the existing lifetime, and slide subtly on exit. Icon and text move together, constrained by available screen width; icon tint, event ordering, counts, filters, console/chat and non-death popups remain intact. Guard zero fade and out-of-range opacity. No network, server, media, stats or database changes.
+- Existing native pure-rule suite extended with entrance, exit, disabled, short-duration, expired, zero-fade and clock-reset cases; compilation and execution with C++11 and warnings-as-errors passed. Linux x86_64 client, server and UI modules rebuilt successfully; 11 combat media package cases and 2 profile menu cases passed. Actual ET gameplay/rendering and remote CI verification remain pending.
+
+### Visual increment — suppression (136)
+
+- Client-only, default-off `cg_parazitSuppression` in Display. Existing ordinary and MG42 wall impact events with a valid hostile player trigger a local bounded screen-edge darkening only when near the local player's eye and unobstructed by solid geometry. Unknown/friendly/self shooters, flesh hits, observers, demos, third-person and inactive players are excluded. Rate-limited fading, capped intensity and reset on map restart/respawn/transitions; shell shock takes precedence. No Bullet Whizz audio, near-miss trajectory reconstruction, aim, movement, damage, protocol, assets or gameplay statistics changes.
+- Pure native rule tests cover radius, expiry, time rewind, accumulation and rate limiting; runtime scenarios in MANUAL_GAMEPLAY_TESTS remain pending.
+
+### Existing feature audit — destructible helmets (138)
+
+- No duplicate helmet health system: `Client.cpp` already applies first-headshot protection (except scoped-rifle cases), sends `EV_LOSE_HAT`, and sets `EF_HEADSHOT`. Client event rendering calls `CG_LoseHat`; `cg_players.cpp` suppresses the equipped hat/rank attachments while the flag is set. `BG_AddMagicAmmo` in `bg_misc.cpp` restores the helmet when `g_weapons` includes `SBW_HELMET` (16384). Existing pop command, respawn, HUD portrait and other approved hit paths remain intact. Verify stock loss/restoration and damage behavior in actual gameplay; no new gameplay implementation claimed.
+
+- Build evidence: clean Linux x86_64 release client/server/UI modules linked successfully; C++11 native rules passed with warnings as errors, generated combat assets verified (11), combat media package tests (11) and player profile menu tests (2) passed. Actual ET gameplay/rendering remains unverified.
+
+### HUD increment — artillery warning (155)
+
+- The existing server sends a private friendly artillery zone warning only. Preserve its radius, team restriction, and legacy command syntax. Send immediately on entry, refresh once per second and clear on exit, feature disable, death or spectator/Limbo. Client independently expires the hint after 2500 ms without refresh and resets it on map/life transitions and toggling `cg_artilleryHints`.
+- Optional `cg_parazitArtilleryAlert 0` in Display replaces the stock icon/text with a prominent high-contrast banner; stock presentation remains default. No enemy disclosure, direction, countdown, new audio, or new server protocol. Existing command has no directional or timing metadata beyond the zone flag, so no fabricated information is displayed. Runtime pending.
+
+- Build evidence: Linux x86_64 release client/server/UI rebuilt and linked; C++11 pure-rule tests with warnings-as-errors and all 13 Python package/profile cases passed. Interactive ET and other-platform CI pending.
+
+### HUD increment — disguise status (160)
+
+- Existing uniform powerup, disguise acquisition/loss, objective priority and level-four Field Ops detection are unchanged. Optional `cg_parazitDisguiseStatus 0` adds a local active label beside the uniform icon or a brief loss label after the authoritative local Covert Ops snapshot changes from disguised to undisguised within one life. No new enemy information, server state, stats, protocol or audio. Cleared on cvar change, respawn, invalid transitions and map restart. Objective icons take precedence. Runtime pending.
+
+- Build evidence: Linux x86_64 release client/server/UI rebuilt and linked; C++11 pure-rule tests with warnings-as-errors and all 13 Python package/profile cases passed. Interactive ET and other-platform CI pending.
+
+### 142 — Weapon Melee
+
+- New default-off server setting `g_parazitWeaponMelee`, with unbound `weaponmelee` in the Misc controls. No retired weapon IDs, new network state, media files or database changes. Server checks the player's life, team, pause, weapon and stance; accepted swings consume a bounded cooldown even on misses and use an obstructed enemy-only trace. Existing knife damage classification covers attacks, kills and obituaries, intentionally sharing the existing statistics bucket.
+- Matching client receives a private accepted-swing cue and animates the local weapon pose without changing aim; no dedicated third-person animation. Existing knife controls and Panzerfaust camera are untouched. Manual two-client runtime validation remains pending.
+- Validation: clean Linux x86_64 release builds for game/cgame/ui, C++11 pure-rule tests with warnings-as-errors, all 13 Python package/profile tests and generated cvar checks passed. Other-platform CI and interactive validation pending.
+### 158 — Sniper Breath Control
+
+- The stock scope sway already combines minimum amplitude and authoritative aim spread; existing sprint stamina and server/client movement code provide a compatible control surface. Default-off `g_parazitSniperBreath` is synchronized using an unused optional PARAZITINFO2 key; older servers omit it and the matching client defaults to off. Hold Sprint with an idle, stationary, grounded classic scoped weapon for twice the normal spread recovery rate while consuming existing stamina. No new weapon, state field, aim formula, damage modifier or separate binding. Exhausted held control cannot regenerate; release or leave the eligible stance to return to stock stamina handling. No extra minimum sway reduction.
+- Validation: Linux x86_64 release rebuild for game/cgame/ui, C++11 pure-rule tests with warnings-as-errors, 13 media/profile Python tests and generated cvar checks passed. Interactive scope/impact alignment, stamina prediction and compatibility validation pending. Next audit: 165 existing death camera and 168 existing MultiView; do not duplicate or reintroduce retired cameras.
+
+### 165 — Cinematic Death Camera
+
+- Existing server permission `g_parazitKillCam` and private `xdeath` command retain their wire format. Camera requires a connected living enemy attacker, active match and a local living-to-dead snapshot transition of the same life; client cancels on expiry, rewind, respawn, map restart, invalid target, follow/Limbo/spectator/demo/MultiView. HUD and conflicting view states suppress rendering.
+- New optional client-only `cg_parazitCinematicDeathCam 0` in Cameras adds a modest inward zoom and lifetime bar within the existing 2500 ms inset. No new snapshot data, spectator portal, replay, or additional camera category. Panzerfaust camera and permanent camera removals remain untouched. Interactive validation pending.
+- Validation: clean Linux x86_64 game/cgame/UI release build, camera rules (C++17 with warnings-as-errors), 13 Python package/profile tests and generated server cvar checks passed. Other-platform CI and visual validation pending.
+
+### 168 — Spectator MultiView
+
+- Audit: legacy `MV_SUPPORT` was disabled. The dormant command path had an out-of-range client index, unchecked deletion, signed mask shifts, unsafe live-player/limbo transitions and stale permission/portal concerns. The old client window path mutates the authoritative snapshot's playerstate. It is not enabled.
+- New server opt-in `g_parazitMultiView 0` reuses the native single-client PVS merge portals and existing `PW_MVCLIENTLIST` mask. Require a connected free spectator who may follow both teams (a portal merges a whole PVS). No forced team or life changes. Validate slot and target; cap four views per spectator and 32 globally, preserve a conservative entity-capacity reserve. Recheck permissions each portal frame and remove views on target/recipient disconnect, team change, cvar disable, intermission and invalid target. Require explicit selection after map restart rather than restoring potentially reused slots.
+- Client displays at most four compact insets from the already merged snapshot without changing the main-view playerstate or packing private health/ammo/charge data. Renderer obeys server authorization via optional PARAZITINFO2 key Q, spectator state, blackout, scoreboard and HUD settings. Existing weapon/missile/kill cameras are unchanged. Commands: `/mvactivate`, `/mvadd ID`, `/mvdel ID`, `/mvaxis`, `/mvallies`, `/mvall`, `/mvnone`. Existing ABI supports slots 0–31 only; no 64-slot expansion or recorded replay. Interactive permission, rendering and performance validation pending.
+- Validation: Linux x86_64 game/cgame/UI release rebuild, C++11 access/ID/capacity rules with warnings-as-errors, C++17 camera rules, 13 Python package/profile tests and generated cvar checks passed. CI and in-game multi-client tests pending. Next audit: 169 Best Kill of the Match, then 176 Objective Progress HUD and 204 Welcome Menu.
+
+### Match highlight (169)
+
+- Reuses the existing 12-row performance awards RPCS and the previously unused seventh-index row, including late-join replay of award strings (not gameplay replay). Server snapshots the player display name, team, eligible firearm MOD label, approximate distance, confirmed headshot and elapsed match time at the kill. Tie retains the earliest result even if the player subsequently changes name or disconnects. No new network layout, persistent DB or legacy XP award.
+- `g_parazitBestKill 0` is default off; `g_parazitBestKillCriteria 3` combines distance (1) and confirmed headshot (2, 100 points). Invalid masks cannot select a winner; changing settings clears the prior highlight. Excludes indirect damage, unsupported weapons, suppressed-stat damage, team/self kills, non-human or disconnected clients, non-playing/paused rounds, victim life under 10 seconds, and pair repeats under 30 seconds in either direction. A repeat extends the cooldown; these are heuristics, not comprehensive anti-cheat detection.
+- The displayed distance is approximate separation at the actual direct-fire kill, not projectile travel distance. No recorded replay or real gameplay verification claimed. Native pure-rule tests cover limits, scoring, cooldown and existing awards parsing. Previous MultiView CI: Documentation, Linux Quick, Mixed Quick passed; Multi-Platform native/macOS Intel/Windows/Linux/Android/WASM jobs passed, Apple Silicon cancelled, dependent packaging skipped.
+- Next: 176 Objective Progress HUD and 204 Welcome Menu.
+
+- Validation: clean native Linux x86_64 release builds of game, cgame and UI succeeded; C++11 combat rules with warnings as errors, all 13 Python tests and generated 400-cvar configuration checks passed. Remote CI and interactive gameplay remain pending.
+
+### Objective progress HUD (176)
+
+- Added `cg_parazitObjectiveProgress 0` in Display. Uses the existing public map-script CS_MULTI_INFO numobjectives (strict 1–8) and CS_MULTI_OBJECTIVE local-team xN/aN keys from the same authoritative source as Limbo. Compact right-side stacked panel below the round timer shows confirmed completions/total and numbered symbols/colors: + complete, - open, X failed, ? unreported/malformed. No panel if all states are unknown; invalid objective counts are rejected. Unknown does not imply pending or completed.
+- Active local player in Objective, Stopwatch or Campaign only; no spectator/follow, Limbo, camera, demo or HUD-off display. Compatible custom maps that publish stock script statuses work without custom map edits. Existing 151 construction/repair and objective dynamite countdown render independently; no duplicate timers or progress values. No additional server data, media, gameplay or protocol changes. Generic map metadata does not classify numbered objectives as primary/secondary, so the HUD does not invent classifications or names; that part requires map-authored metadata.
+- Validation: C++11 scoring/parse rules (warnings-as-errors), Linux x86_64 release rebuild and Python package/profile tests passed. Actual rendering and custom-map/interactive validation remain pending.
+- Next: 204 Welcome Menu, then 205 Player Report System with access controls and durable storage.
+
+### Welcome Menu (204)
+
+- New original `parazit_welcome` panel is registered in the native list and loader fallback for older menu lists. Manual access in PARAZIT Options; connected server display name read from existing CS_SERVERINFO, class and objective guidance, fair-play/PRZAC introduction, native shortcuts to server info, Player Profile, Cameras, Options, Website and community. Existing website/community dialogs retain their confirmation behavior. No new server commands, statistics, network fields or external requests on open.
+- `ui_parazitWelcomeAuto 0` and `ui_parazitWelcomeSeen 0` are archived. Show next time opts in to one automatic presentation on the next active multiplayer in-game menu opening; it is marked seen before activation. Continue dismisses it; Do not show again disables automatic display; the manual entry stays available. It does not interrupt live gameplay. Custom labels are in English; no unsupported new translations or exact rules from external B4 media are claimed. Existing server-specific rules are not overwritten.
+- Validation: native Linux x86_64 UI rebuilt successfully, full 14 Python tests passed, menu registration/navigation/opt-in checked by regression, traditional preprocessing balanced braces. Standard C preprocessor rejects the repository's existing game-specific string-token-paste macros; the game uses its own menu parser, so actual in-game parser/rendering remains unverified. Next: 205 Player Report System with authenticated access/limits, then evidence statistics/dashboard.
 
 
-> Update this file continuously. Record every requirement/track with state, files touched, commits, tests, blockers, next actions.
+### Player Report System (205)
 
-## Snapshot
-- Date (local): 2026-12-14
-- PR #20 head is being finalized for v3.0.0 Stable (admin-authorized). The package source targets 3.0.0; release packaging/CI is used for validation evidence.
-- The 61 tracked requirement rows and 7 removal rows are DONE based on code/config/asset/docs audit evidence (no duplicate systems found). Waivers remain explicit (not passed): visual Bazooka/Panzerfaust validation, live ET 2.60b/ET:Legacy gameplay testing, automated test expansion, external Player Profile B4 integration.
-- B4 integration remains withdrawn; existing Player Profile preserved. No removed feature reintroduced.
-- Asset licensing: NoQuarter 1.2.7/1.2.8 readmes prohibit use of files within their PK3s without consent; no public asset-specific redistribution grant for the Meyer Bazooka assets was found. All identified NQ media have now been replaced or removed from the tracked `pak/` tree. Original PARAZIT assets are licensed under CC BY 4.0; the Panzerfaust source/derived model and diffuse texture are covered by the verified ETL_weapons CC0-1.0 license, included with attribution. `THIRD_PARTY_NOTICES.md` records file-level decisions and the package builder blocks known restricted NQ hashes and paths.
-- Historical-access note: commits `06a3fd6`, `277583d`, `49f9736`, `090e14e` and `92066e2` still expose prior NQ blobs in public Git history. History was not rewritten. Rights-holder permission or explicit maintainer authorization for a history purge would be required to remediate those old objects; current tagged source/package trees will omit them.
-- Branch: `parazit-3.0.0-development` (tracking `origin/parazit-3.0.0-development`)
-- Base audit: `main` clean at start; fetched `--all --tags`. Docs/bootstrap commits pushed: `e45698b` (this workstream start commit set).
-- Remotes/branches observed: see `3.0.0-roadmap.md` and `3.0.0-upstream-audit.md`.
+- Default-off `g_parazitPlayerReports 0` enables all new report commands only when set. An original PARAZIT Options > Report Player panel lists connected players. Confirm Selected Player binds a target slot to the server-authenticated account and checks the caller's displayed name hash against current server state. Wait for confirmation, choose one of five reasons, optionally enter up to 120 ASCII characters of details and submit within 60 seconds. Changing selection clears the previous one; server rechecks both accounts and rejects self, bots, unauthenticated participants and changed/expired targets. Console fallback: `/reportprepare SLOT`, `/reportsubmit CATEGORY "details"` (1 suspected cheating, 2 harassment, 3 griefing, 4 abusive name, 5 other). `/reportclear` cancels the pending selection.
+- SQLite migration preserves existing player tables. Parameterized insert persists internal account IDs, sanitized display names, map, elapsed match seconds, creation time, category, bounded description and review status. Reports are not broadcast, included in public statistics or sent to external services. Rate limits persist across reconnects: one report per 60 seconds, same account pair/category once per ten minutes, ten reports per rolling 24 hours. List/update commands are also throttled in-game. Target has no unsolicited notification. Report IDs and descriptions are not proof of wrongdoing.
+- Authenticated players use `/myreports [beforeID]` for their own ten newest reports. Authenticated positive-level administrators with `B/reportReview` (including grants through existing privilege wildcards) use `/reports [beforeID]` for private review and `/reportstatus ID 0|1|2|3` for open/reviewing/resolved/dismissed. The server stores only the latest reviewer/status/time; no automatic kick, ban, mute or anti-cheat verdict. Administrators may see reporter display names; no raw GUID, HWID, IP or account ID in the report display. Avoid including personal information in details.
+- Active history expires after 90 days; expired entries are pruned on database open and successful submission, and excluded by history/update queries even before pruning. Deleting a user deletes their sent/received reports and clears their reviewer references. Existing database backups can contain historic records; operators must protect backups and manage retention independently. No claim of secure disk erasure or retroactive backup deletion.
+- Manual runtime matrix: default off rejects reports; two authenticated clients confirm original target, submit and see private acknowledgment; swap/disconnect target or change account before submit and verify rejection; verify a third ordinary player cannot read or change others' reports; grant and revoke reviewer privilege and verify immediate access change; test cooldown across reconnect/map restart, duplicate/category limit, daily quota, paging, empty/error handling and default-off behavior with stock/older client. Verify actual menu parsing and text rendering. No live server deploy or runtime completion claimed.
+- Next: 209 Suspicious Gameplay Statistics and 210 Anti-Cheat Evidence Dashboard, with non-punitive evidence, minimum samples and review access.
+- Validation: clean Linux x86_64 release builds (qagame, cgame, UI) linked after rebuilding affected generated objects/PCH; native SQLite and sanitization tests passed with C++11 warnings-as-errors, all 15 Python tests and 401 registered cvar checks passed. Menu preprocessed with balanced braces; actual game parser and gameplay remain pending. Previous Welcome commit's Multi-Platform run 50339787445 had 21 successful jobs, Apple Silicon cancelled and three dependent jobs skipped. New CI pending.
 
-## Legend
-- **TODO** — not started
-- **IN_PROGRESS** — active work
-- **BLOCKED** — needs external input/license/asset/hardware/decision recorded here
-- **DONE** — implemented + documented; tests noted (real results only)
 
----
+### Suspicious Gameplay Statistics (209)
 
-## 7 mandatory permanent removals (track individually)
+- Audit: stock round/user weapon statistics and PRZAC screenshot/module evidence already exist. Stock hit counters can include bot combat or body-gib attempts, so they are not used as anti-cheat evidence. The new `g_parazitSuspiciousStats 0` (default off) records a separate in-memory map-local sample for classic MP40, Thompson and Sten, never changing XP, existing accuracy, anti-cheat decisions or protocol.
+- Capture one shot observation at the original Bullet_Fire call and at most one accepted positive-damage hit in the direct Client bullet-damage path. No hit credit for bots, unauthenticated accounts, self, teammates, dead/limbo, blocked damage, non-SMG shots, ricochet, penetration or delayed/splash damage. All eligible shots (including misses, shots at bots and indirect traces) enter the denominator; only direct confirmed enemy-human hits enter the numerator. Thus the result is a conservative human-hit ratio, not overall weapon accuracy. Requires active unpaused play, authenticated human shooter on a playing team, and ordinary headshot mode. Special headshot-only/instagib/sniper-war modes are excluded.
+- Collect distinct target accounts only up to the three-account minimum, without names or exposed account IDs. Hints require at least 200 shots, 100 qualifying hits and three distinct opponents per weapon. Descriptive thresholds (75 percent qualifying-hit ratio or 70 percent head-hit ratio) are not calibrated infraction criteria. Server prints counts/denominators and sample status; skill, custom weapon rules, map geometry and latency may explain the ratios. No rankings, verdicts, sanctions, automated PRZAC calls, persistence or notification.
+- Authenticated positive-level administrators with `B/evidenceReview` (including existing privilege wildcards) use `/reviewstats SLOT`. Commands are private, rate-limited per requester and bound to the target's current authenticated account and team. Reset on map restart, connect/disconnect, observed team/account change and feature/headshot-mode configuration change. No raw identifiers, public chat, cvars containing player data, external requests or storage. Existing PRZAC checks and report system remain independent.
+- Runtime matrix: enable from default off; fire 200+ shots at at least three authenticated opponents with verified hit/heads; verify misses, bot, friendly, invulnerable/corpse hits, reflected and penetrated bullet exclusions; check warmup/pause/headshot-mode exclusion and identity/team/slot reset; confirm unauthorized players never see summaries, admin permission revoke takes effect immediately, existing weapon statistics and gameplay unchanged. Interactive test pending.
+- Next: 210 Anti-Cheat Evidence Dashboard, exposing selected review statistics and existing authorized report/PRZAC context in a private moderator view, without new enforcement or raw identifiers.
+- Validation: clean Linux x86_64 game/cgame/UI release build linked, native review-ratio/sample tests passed with C++11 warnings as errors, all 15 Python regression tests and 402 registered cvar checks passed. CI for previous 205 commit: Documentation, Linux Quick and Mixed Quick successful; Multi-Platform queued at time of verification. Interactive ET and other-platform validation for this increment pending.
 
-| # | Removal | State | Notes / files / commits | Tests |
-|---|--------|-------|-------------------------|-------|
-| R1 | Panzerschreck | DONE | Removed/restricted from active use; Codex-branch removal retained and variant ID 8/historical stats reserved. No reintroduction in src/pak/pkg. | Existing package/media checks passed in prior checkpoints; runtime not executed. |
-| R2 | Engineer Alarm Trap | DONE | Removed the dedicated deploy/think flow, client command, CVARs (`g_parazitAlarmTrap`, `g_parazitAlarmLifetime`, `g_parazitAlarmRadius`), trap hint hook, assets (`pak/models/parazit/charges/alarm.md3/.tga`, `pak/sound/parazit/alarm_trap.wav`, `pak/sprites/parazit_alarm_hint.tga`), shader entry in `pak/scripts/parazit_charges.shader`, build/test/workflow/config references. Stock map alarm code (HINT_ALARM, map alarm_box) and its VS project wiring retained. | Not built/tested in this session (no compile/run executed); Python package/config checks and combat media tests pass. |
-| R3 | Bullet Whizz | DONE | Removed dedicated client feature (cvar `cg_parazitBulletWhizz`, media/handling, UI entry, sounds). Changes: `src/cgame/cg_main.cpp` (removed cvar/registration), `src/cgame/cg_weapons.cpp` (removed near-miss playback), `src/cgame/cg_local.h` (removed extern/media array), `pak/ui/parazit_sound.menu` (removed menu row/layout tweak), deleted `pak/sound/parazit/bulletwhizz1-3.wav`; docs updated in `docs/MANUAL_GAMEPLAY_TESTS.md`, `docs/SERVER_SETUP.md`, `docs/development/ADVANCED_COMBAT_PLAN.md`. Normal weapon firing/impact/hit sounds unchanged. | Not built/tested in this session (no compile/run executed); recommend client compile + manual check (no whizz sound, UI cleaned). |
-| R4 | Bangalore Camera | DONE | Verified: no dedicated Bangalore Camera identifiers (code, CVARs, commands, menus, assets, shader/model/sound) in src, pak, pkg; package_ci retired-resource regex and combat media tests pass. | Static audit only; runtime validation pending (no local engine). |
-| R5 | Landmine Camera | DONE | Verified: no dedicated Landmine Camera identifiers (code, CVARs, commands, menus, assets, shader/model/sound) in src, pak, pkg; normal landmine gameplay preserved. | Static audit only; runtime validation pending (no local engine). |
-| R6 | Gun Game | DONE | Verified: no dedicated Gun Game identifiers (code, CVARs, commands, menus, assets, shader/model/sound) in src, pak, pkg. | Static audit only; runtime validation pending (no local engine). |
-| R7 | Zombie Mode | DONE | Verified: no dedicated Zombie Mode identifiers in src/pak code; only base ET stock zombie references remain (sv_zombietime upstream cvar/config and base engine stock code). | Static audit only; runtime validation pending (no local engine). |
 
-**Global removal rules reminder:** no “disable only”; remove dedicated code/CVARs/commands/menus/sounds/textures/models/configs exclusively tied to these features; preserve shared resources, historical stats, reserved net IDs; never reintroduce; preserve normal weapon fire/impact/hit sounds. Preserve normal landmine gameplay and Bangalore gameplay except removal of their dedicated camera systems only (R4/R5).
+### Anti-Cheat Evidence Dashboard (210)
 
----
+- Default-off `g_parazitEvidenceDashboard 0`. Original native PARAZIT Options > Evidence Review panel selects one connected authenticated human and requests a snapshot only on explicit Refresh Selected. Server validates current account/slot/name hash, positive authenticated admin level, `B/evidenceReview` and two-second request throttle shared with `/reviewstats`. Separate `B/reportReview` and enabled reports are required even for aggregate report counts; no new access to report descriptions or identities.
+- Shows current PRZAC status and existing recorded event count/memory report state when available; these are monitoring context, not proof of a clean or compromised client. Shows only counts of suspected-cheating allegations by existing open/reviewing/resolved/dismissed status over the last 90 days via a parameterized target-scoped query, without reporter names, text or account IDs. Shows independent current-map SMG statistics with denominators and sample hints from 209; unavailable sources stay unavailable. No combined score/ranking, action to ban/kick, raw screenshot, raw PRZAC violation detail, GUID/HWID/IP, web request, or new recording/database tables.
+- Fixed-size private single response, sanitized and matched by the client against the current one-time request token. Demo playback ignores dashboard response; panel data is non-archived, cleared on new requests, close/escape/focus loss, 30-second expiry, map restart and client init/shutdown. A moderator may still see a previously authorized snapshot until expiry or refresh; server rechecks privileges before every new disclosure. Private network commands may be present in moderator demo recordings or locally captured screenshots; do not share these. No claim of erasing already viewed/copied information.
+- Runtime matrix: enable dashboard while reporting/stats independently disabled/enabled, verify unavailable vs actual zero; authorized moderator opens current player and refreshes, non-admin/bot/stale slot/name denied, revoke evidence vs report privilege and refresh, check counts after status changes/expiry/deletion, rate limit, late responses after closing/new request/map change ignored and data expires. Verify native menu parsing, scaling and actual render in ET/ET:Legacy. No runtime validation claimed.
+- Next: 223 Dynamic Rain Effects and 224–232 graphics/audio; preserve original and licensed assets, retired feature exclusions and existing optional cvars.
+- Validation: clean Linux x86_64 game/cgame/UI release build and incremental UI rebuild passed; C++11 report aggregation/storage tests and review rules passed with warnings-as-errors; 16 Python regression tests, generated 403-cvar settings and menu preprocessing/balanced braces passed. Previous 209 commit Documentation, Linux Quick and Mixed Quick successful; Multi-Platform in progress. Native ET menu rendering, actual moderator permissions in a live game and other-platform validation remain pending.
 
-## NoQuarter (15)
+### Visual increment — muzzle, impact and smoke detail (224–226)
 
-| Req | Title | State | Notes | Tests |
-|-----|-------|-------|-------|-------|
-| NQ1 | M1 Bazooka: replace MD3 models, Weapon Card, textures | DONE (replacement); CI pending | Reproducible original PARAZIT world/pickup/view/projectile MD3s, 36-frame view animation, procedural texture/icons/card/flash/audio and fresh `.weap`/`.cfg` replace the NQ media. Existing gameplay IDs and damage code are unchanged. | Generator has structural MD3 checks; final GitHub workflows/package verification pending. In-game visual/gameplay validation remains explicitly waived. |
-| NQ2 | Panzerfaust: verify and correct Axis weapon assets | DONE (replacement); CI pending | A verified CC0-1.0 ETL_weapons MS3D source and diffuse TGA are attributed and converted to world/pickup/view/projectile MD3s; original icon/card/flash/audio and `.weap`/`.cfg` are generated. Base ET assets are referenced only where stated and are not packaged. | Generator has structural MD3 checks; final GitHub workflows/package verification pending. In-game visual/gameplay validation remains explicitly waived. |
-| NQ3 | BAR | DONE (replacement); CI pending | NQ model/texture/icon/animation/audio media replaced by procedural original PARAZIT geometry, materials, animation config, icon/card, flash/audio and rewritten `.weap`; gameplay registry remains unchanged. | Final GitHub workflows/package verification pending; in-game validation remains waived. |
-| NQ4 | StG44 | DONE (replacement); CI pending | NQ media replaced by procedural original PARAZIT StG44 geometry, materials, animation config, icon/card, flash/audio and rewritten `.weap`; gameplay registry remains unchanged. | Final GitHub workflows/package verification pending; in-game validation remains waived. |
-| NQ5 | MP34 | DONE (replacement); CI pending | NQ media replaced by procedural original PARAZIT MP34 geometry, materials, animation config, icon/card, flash/audio and rewritten `.weap`; gameplay registry remains unchanged. | Final GitHub workflows/package verification pending; in-game validation remains waived. |
-| NQ6 | Battlefield CPR | DONE | Native Medic `/cpr` command exists with full charge cost and feedback; disabled by default via `g_parazitCPR` (code/config/docs present). | Static source/config audit complete; behavior/runtime validation not executed. |
-| NQ7 | Visible Leaning | DONE | Existing client/player rendering consumes networked lean offset (cg_players.cpp implementation present). | Static source audit complete; runtime validation not executed. |
-| NQ8 | Realistic Prone | DONE | Existing PM_TraceLegs handles prone body clearance/step offsets (bg_pmove implementation present). | Static source audit complete; runtime validation not executed. |
-| NQ9 | Kick Airstrike Canisters | DONE | Existing native G_IsKickableCanister includes WP_SMOKE_MARKER; g_cmds.cpp activate path and g_missile.cpp touch registration reuse G_CanisterKickTouch. No duplicate implementation required. | Static source audit complete; runtime/behavior validation waived by maintainer policy for this session. |
-| NQ10 | Unlimited Class Charge | DONE | `g_noCharge` is registered/synced and gates class-ability charge checks/consumption (bg_pmove/g_weapon/g_parazit/g_main/cvar sync); CPR keeps its own full-charge rule. | Static source audit complete; runtime validation waived/not executed. |
-| NQ11 | Unlocked Weapons | DONE | `g_weapons` bit 8388608 unlocks level-four secondary choices in Limbo/server validation without granting XP; class/team restrictions remain. | Static source audit complete; runtime validation not executed. |
-| NQ12 | Attacker Distance | DONE | Optional trailing xdeath distance field and HUD notification implemented; approximate separation at death, omitted for team kills. | Static source audit complete; compatibility/runtime validation not executed. |
-| NQ13 | Improved Antilag | DONE | Antilag handling discards stale hit snapshots after clock resets, skips duplicate frame times, and rejects out-of-window rewind requests. | Static source audit complete; runtime validation not executed. |
-| NQ14 | Advanced Weapon Scripts | DONE | Native weapon-script lexer/property table loading present (`g_weaponscripts.cpp`). | Static source audit complete; runtime validation not executed. |
-| NQ15 | Security and Gameplay Fixes | DONE | Score parsing bounded to complete rows/MAX_CLIENTS and rejects malformed slot numbers. | Static source audit complete; runtime validation not executed. |
+- Added optional client-only `cg_parazitMuzzleFlash 0`, `cg_parazitImpactEffects 0`, and `cg_parazitSmokeDetail 0`. Enabled clients receive bounded local muzzle lighting from existing weapon flash colors, a restrained second dust/debris burst on eligible wall impacts, and modestly denser grenade smoke using the existing sprite pool and physics.
+- Defaults preserve the stock renderer, sounds, media, gameplay, protocol and statistics. The settings are exposed in the PARAZIT Display menu; runtime/rendering validation remains pending.
+- Validation after commits `61de0be`, `9dff932`, and `349e400`: generated server configuration integrity passed (403 registrations), Python profile/media regressions passed (5 + 11 tests), and `git diff --check` passed. Remote compilation is pending for the latest smoke-detail commit.
 
-## Jaymod (12)
+### Audio increment — custom announcer cue (230)
 
-| Req | Title | State | Notes | Tests |
-|-----|-------|-------|-------|-------|
-| J1 | Play Dead | DONE | `G_PlayDead`, `g_playDead` cvar and `playdead` command exist (g_parazit.cpp/g_cmds.cpp/g_main.cpp). | Static source audit complete; runtime validation not executed. |
-| J2 | Live Uniform Stealing | DONE | `G_LiveUniformSteal` and activate interaction exist (g_cmds.cpp/g_parazit.cpp). | Static source audit complete; runtime validation not executed. |
-| J3 | Helmet Restoration | DONE | BG ammo pickup restores missing helmet when `g_weapons` bit 16384 is enabled. | Static source audit complete; runtime validation not executed. |
-| J4 | Underwater Syringes | DONE | Shared movement allows underwater syringes when `g_weapons` bit 128 is enabled. | Static source audit complete; runtime validation not executed. |
-| J5 | Underwater Pliers | DONE | Shared movement allows underwater pliers when `g_weapons` bit 256 is enabled. | Static source audit complete; runtime validation not executed. |
-| J6 | Advanced Hit Sounds | DONE | Client hit-sound handling present (`cg_hitsounds`, location-specific sounds in cg_playerstate.cpp). | Static source audit complete; runtime validation not executed. |
-| J7 | Losing Sprees | DONE | `CG_LosingSpree` and event dispatch exist (cg_event.cpp). | Static source audit complete; runtime validation not executed. |
-| J8 | Prepare to Fight announcement | DONE | Warmup transition plays Prepare sound (`g_match.cpp`). | Static source audit complete; runtime validation not executed. |
-| J9 | Fight announcement | DONE | Match transition plays Fight sound (`g_match.cpp`). | Static source audit complete; runtime validation not executed. |
-| J10 | Obituary Position | DONE | `CG_Obituary` uses `cg_obituaryLocation` (cg_event.cpp/cg_local.h). | Static source audit complete; runtime validation not executed. |
-| J11 | Landmine Timeout | DONE | `g_landminetimeout` defaults to 1; disconnect/team redistribution invoke `G_ExplodeMines` when enabled. | Static source audit complete; runtime validation not executed. |
-| J12 | Fixed Physics | DONE | `pmove_fixed` support present in server/client prediction paths (g_active.cpp/cg_predict.cpp). | Static source audit complete; runtime validation not executed. |
+- Added `build-tools/generate_parazit_announcer.py` and the original generated `pak/sound/parazit/announcer_ready.wav`. `cg_parazitAnnouncer 0` is default-off and layers the cue only on the existing local round-start announcement; it adds no server command, protocol field, gameplay effect or replacement of stock announcer media.
+- Runtime and remote compilation validation remain pending.
 
-## Xmod (23)
+### UI increment — animated logo (231)
 
-| Req | Title | State | Notes | Tests |
-|-----|-------|-------|-------|-------|
-| X1 | Custom Votes | DONE | `/callvote custom NAME` uses explicit `g_customVotes` allowlist and `votes/<name>.cfg` existence check before vote/execution (g_vote.cpp/g_main.cpp/config/docs). | Static source/config audit complete; runtime validation not executed. |
-| X2 | Advanced Antiwarp | DONE | Antiwarp queue/processing present (`G_ProcessAntiwarpQueue`, `g_antiwarp`). | Static source audit complete; runtime validation not executed. |
-| X3 | Airstrike Cooldown | DONE | Disabled-by-default `g_airstrikeCooldown` enforced per player on successful airstrike marker throw (g_weapon.cpp/g_main.cpp), documented in config/CVAR docs. | Static source/config audit complete; runtime validation not executed. |
-| X4 | Artillery Cooldown | DONE | Disabled-by-default `g_artilleryCooldown` enforced per player after target acceptance (g_weapon.cpp/g_main.cpp), documented in config/CVAR docs. | Static source/config audit complete; runtime validation not executed. |
-| X5 | Health and Ammo Pack Lifetime | DONE | `g_packLifetime` applied to thrown and death-dropped health/ammo packs (g_weapon.cpp/g_main.cpp), documented in config/CVAR docs. | Static source/config audit complete; runtime validation not executed. |
-| X6 | Pack Throw Distance | DONE | `g_packDistance` controls throw distance for both health and ammo packs (g_weapon.cpp), documented in config/CVAR docs. | Static source/config audit complete. |
-| X7 | Graphical Killfeed | DONE | `cg_obituaryLocation 2` uses weapon/item icons in death popup queue (cg_event.cpp). | Static source audit complete; runtime validation not executed. |
-| X8 | Six Custom Crosshairs | DONE | Added six original two-layer crosshair sets (K-P) with generated TGA assets, shader declarations and client/UI registration (NUM_CROSSHAIRS 16). Existing crosshairs/colors/alpha unchanged. | Python package/profile/unittest suites passed; py_compile for generator passed; no in-game visual test (waived by maintainer decision, not performed). |
-| X9 | Manual Reinforcement Timer | DONE | Client-only `/reinfTimer` supports set/resync/stop and round reset (cg_servercmds/cg_draw/cg_local). | Static source audit complete; runtime validation not executed. |
-| X10 | Compact Weapon Selector | DONE | Optional `cg_compactSelector` shows owned banks and highlights selected bank briefly. | Static source audit complete; runtime validation not executed. |
-| X11 | 64 Player Scoreboard | DONE | `/scorePage` cycles bounded team/spectator rows including intermission; header counts updated before drawing. | Static source audit complete; runtime validation not executed. |
-| X12 | Advanced Fireteam HUD | DONE | `cg_drawFireteamOverlay 2` adds health gauges alongside existing fireteam info. | Static source audit complete; runtime validation not executed. |
-| X13 | Body Hit Statistics | DONE | Native `/hitregions` reports damaging enemy hits by region without altering skill points (g_cmds/g_parazit). | Static source audit complete; runtime validation not executed. |
-| X14 | SMG Rankings | DONE | `/smgranks` lists top five active players by combined MP40/Thompson/Sten/PPSh session kills. | Static source audit complete; runtime validation not executed. |
-| X15 | Live Statistics HUD | DONE | `cg_liveStats` displays local kills/deaths/score from latest scoreboard data. | Static source audit complete; runtime validation not executed. |
-| X16 | Weapon Preview Fixes | DONE | Standalone cards use full UV bounds and retain base card when variant media is missing. | Static source audit complete; visual/runtime validation waived/not executed. |
-| X17 | Speedometer Fixes | DONE | Speedometer refresh clamped to 0-1000 ms; handles clock rewind and clears stale speed on restart. | Static source audit complete; runtime validation not executed. |
-| X18 | Server Website Display | DONE | Existing URL published via server info and displayed as width-limited loading panel line. | Static source audit complete; runtime validation not executed. |
-| X19 | SQLite Reliability Updates | DONE | Main database lock waits bounded (25 ms) and close deferred until outstanding statements finalize. | Static source audit complete; runtime validation not executed. |
-| X20 | PRZAC Reliability Updates | DONE | Pending capture timeouts rebased when round clock rewinds. | Static source audit complete; runtime validation not executed. |
-| X21 | VPN Reliability Updates | DONE | VPN policy reload uses deferred read transaction; immediate locking preserved during schema creation. | Static source audit complete; runtime validation not executed. |
-| X22 | Multiplatform Build Updates | DONE | CI package assembly derives client module count from platform matrix and rejects case-insensitive PK3 conflicts (build-tools/package_ci.py/workflows). | Static audit + CI workflow evidence in checkpoints. |
-| X23 | Optional Lua API Extensions | DONE | Optional `et.GetHitRegions(slot)` Lua binding returns hit-region snapshot/nil for unavailable player (g_lua.cpp). | Static source audit complete; runtime validation not executed. |
+- Added the optional archived `ui_parazitAnimatedLogo 0` setting. The native menu-art integration selects a shader-pulsed version of the existing original PARAZIT logo only when enabled; no new model, protocol, server state or external media is introduced.
+- Runtime UI rendering and remote compilation validation remain pending.
 
-## N!tmod (11)
+### UI increment — dynamic background (232)
 
-| Req | Title | State | Notes | Tests |
-|-----|-------|-------|-------|-------|
-| NT1 | Dual SMG | DONE | `g_dualSMG` setting and separate second-SMG pickup/drop logic present. | Static source audit complete; runtime validation not executed. |
-| NT2 | Destructible Grenades | DONE | `DW_GRENADES` destructible-weapon branch present. | Static source audit complete; runtime validation not executed. |
-| NT3 | Destructible Satchel Charges | DONE | `DW_SATCHEL` destructible-weapon branch present. | Static source audit complete; runtime validation not executed. |
-| NT4 | Destructible Airstrike Markers | DONE | `DW_AIRSTRIKE` destructible-weapon branch present. | Static source audit complete; runtime validation not executed. |
-| NT5 | Destructible Smoke Canisters | DONE | `DW_SMOKE` destructible-weapon branch present. | Static source audit complete; runtime validation not executed. |
-| NT6 | Destructible Bombs | DONE | `DW_BOMBS` destructible-weapon branch present. | Static source audit complete; runtime validation not executed. |
-| NT7 | Destructible Tripmines | DONE | `DW_TRIPMINES` destructible-weapon branch present. | Static source audit complete; runtime validation not executed. |
-| NT8 | No Weapon Overheating | DONE | `g_weapons` bit 4194304 disables heat for portable and mounted weapons, independent of unlimited ammo (existing implementation documented in changelog/status). | Static source audit complete; runtime validation not executed. |
-| NT9 | Destructible Rockets | DONE | `DW_PANZER` destructible-weapon/rocket branch present (arsenal variant behavior covered by existing weapon handling path). | Static source audit complete; runtime validation not executed. |
-| NT10 | Mortar Collision Box | DONE | Player mortar (`WP_MORTAR_SET`) uses a small symmetric collision volume (`-1/-1/-1` to `1/1/1`) on the existing missile trace path; map mortar path remains separate. | Static source audit complete; runtime validation not executed. |
-| NT11 | Server Banners | DONE | Banner rotation present in g_parazit.cpp using `g_banners`/`g_bannerTime`. | Static source audit complete; runtime validation not executed. |
+- Added the optional archived `ui_parazitDynamicBackground 0` setting. The native menu-art integration selects a restrained shader-pulsed version of the existing original PARAZIT panel only when enabled; no new assets, protocol, server state or gameplay behavior is introduced.
+- Runtime UI rendering and remote compilation validation remain pending.
 
----
+### Atmospheric audit — dynamic rain (223)
 
-## Blockers / decisions needed (record immediately)
-- Build 9736c36 queued on GitHub. Release archives, checksums and runtime validation remain outstanding. No supplemental B4 file found in local Downloads, Desktop or Documents/Codex.
-- Follow-up to 9736c36: expose the new HUD settings under Display and align all six existing speed modes with their labels. Review layout in both supported clients when gameplay validation resumes.
-- BLOCKED: license/provenance verification for imported upstream branches (`origin/parazit-2.6.0-cleanup`, `origin/parazit-3.0-removals`) and their assets/code is not yet verified; record source author, license, and reuse decision before importing anything from those branches.
+- Existing `src/cgame/cg_atmospheric.cpp` already implements map-authored rain and snow, gust parameters, trace-map visibility, bounded particle allocation, shader registration and `cg_atmosphericEffects` density control. Rendering is integrated into the normal view and MultiView paths.
+- No new generic weather toggle was added: forcing rain on maps without authored atmospheric metadata would fabricate weather and alter stock maps. The feature remains compatible with ET 2.60b/ET:Legacy and requires no protocol or asset changes.
 
-## Changelog of this status file
-- 2026-12-13: Initial file created with full 61+7 tracking skeleton on `parazit-3.0.0-development`.
-- 2026-12-14: R2 alarm trap removal is finalized (dedicated trap code/assets/CVARS/command/HUD stub removed; stock map alarm code and project wiring retained per status). R4-R7 verified absent of dedicated identifiers in src, pak and pkg (Bangalore Camera, Landmine Camera, Gun Game, Zombie Mode); only base ET stock zombie references remain. VS project/filter alarm entries verified consistent with the retained `src/game/g_alarm.cpp`.
-## Recovery after OpenCode
+### Audio audit — weapon and environment routing (227–228)
 
-Resumed at `542d46a`. PR #20 logs reported an incomplete HUD function, a
-missing stock `SP_alarm_box` symbol and stale generated configuration.
-The fixes retain Bazooka media and loadout persistence from the Codex branch.
-Nine PK3 tests, generated media and configuration checks passed locally.
-The mixed Linux run also encountered HTTP 403 from the Microsoft APT feed.
-Next, inspect fresh build results and assemble the matched pure fixture.
+- Weapon fire, reload, echo, impact, material and distance variants are already selected through the native `weaponInfo_t` media tables and `CG_MissileHitWall`/`CG_MissileHitWallSmall` paths. Replacing those tables globally would alter stock weapon identity and ET 2.60b compatibility, so no duplicate overhaul was introduced.
+- Spatial attenuation is delegated to the engine through positional `trap_S_StartSound*` calls; material-specific impact sounds already distinguish metal, wood, glass, stone, water, snow and flesh. The code has no authoritative indoor/outdoor map classification, so no client-side heuristic or unauthorized protocol field was added. The original opt-in announcer cue is the only new audio layer.
 
-### Optional Soldier automatic weapons
+### Historical release/dependency audit (2.6.x–2.7.x)
 
-BAR (Allies), StG44 and MP34 (Axis) are wired to the existing automatic
-carrier and Limbo selection. The new `g_parazitAutomatics` setting defaults
-to off. Selection of these variants requires an updated client. Older
-clients retain their existing launcher and stock loadout behavior.
-The code and media are staged for a later combined build and runtime pass.
+- Web integration withdrawn by maintainer; theme, API, preview and packaging script removed. Native statistics and game administration remain in scope.
+- The retired nine-weapon arsenal remains excluded by package checks and the asset manifest. Stock Panzerfaust and PANZER CAM compatibility remain preserved. The remaining 2.6.x status is therefore interactive package/runtime validation, not reintroduction of retired weapon identities.
 
-### Player Profile media compatibility (2026-12-14)
 
-The maintainer reports successful physical server testing with external media package `z_parazit_media.b4.pk3` and PARAZIT-Mod 2.6.0. The fix preserves the original B2 menu design and restores profile navigation. This is maintainer-reported runtime evidence for that package combination only. The subsequent maintainer decision of 2026-12-15 withdraws B4 integration; no import or B4 retest is required. Do not replace unrelated media menus.
+## Mandatory 3.1.0 release gate: multilingual documentation and Wiki
 
-## Deferred scope
+Maintainer requirement: ship organized, beginner-friendly documentation and GitHub Wiki in English, German, Romanian, Hungarian, Polish and French (en/de/ro/hu/pl/fr) in 3.1.0 itself, not a later release. Use consistent language navigation, separate player/client, server, PRZAC/administration, installation, release notes and developer guides. Preserve historical records separately. Translate explanations, not command names or CVAR identifiers. Document defaults, supported values, dependencies and examples from verified source; distinguish forced client values from server settings. Keep Wiki synchronized with canonical repository documentation. Verify language coverage, links, strict documentation build and actual Wiki publication before stable release. Do not mark this gate complete until evidence exists. No game web integration is authorized.
 
-ET:Legacy feature imports are deferred by maintainer request. Existing ET:Legacy client compatibility remains a requirement. Prior candidate list is retained in Git history (200b302).
+### Release preparation checkpoint
 
-### CPR packaging recovery
+- The maintainer withdrew the interactive-test waiver: two-client announcements, visual checks and live compatibility sessions require actual recorded results before Stable publication. Keep the PR in draft; do not merge, tag or publish until visual evidence is reviewed and the maintainer approves release. Automated compile, regression, packaging, strict Sphinx and verified actual Wiki gates remain mandatory. No live server restart.
+- Asset rights release gate: preserve all existing Apache 2.0, CC BY 4.0, CC0 and third-party grants; package the complete source-code license, current asset license and third-party notices. The prospective reserved-material policy requires item-specific rights verification, not blanket reclassification. Verify the notices are present in final PK3 and loose release files before publication.
+- Complete server template verification: 403 registered settings, 370 active `parazit.cfg` settings, 32 host settings and nine empty private settings. The maintainer's commented appendix is preserved as a generator input. The client reference covers 522 distinct registrations (487 names) and 80 distinct shipped PRZAC rules. Historical snapshots compare all six published game tags from 2.3.5 through 3.0.0 with 3.1.0, including source defaults and shipped policy.
+- Six localized operator guides and shared English technical inventories are included. Strict Sphinx and the actual GitHub Wiki read-back verification remain release gates. This is not a full translation of every technical reference row.
 
-The 59dfcb8 quick Linux and mixed builds passed. The documentation and
-multiplatform package jobs both failed because the generated config omitted
-`g_parazitCPR`. The setting and CVAR documentation were regenerated. The
-Medic command now reads its registered CVAR directly and reports when
-a valid revive attempt requires more charge. No fresh tests were run.
+- Local clean Linux x86_64 Release rebuild of game, cgame and UI succeeded (all three binaries report PARAZIT-Mod 3.1.0); ten standalone C++ rule tests and SQLite report storage test passed with warnings as errors. Sphinx run 50458127280 on commit ac3cf99dec302a0944f5996f815ae23296078ab8 completed successfully. The follow-up packages all six operator guides and shared CVAR references outside the client PK3; release workflow creates a separate strict-Sphinx HTML archive and verifies published asset bytes against SHA256SUMS. Final current-head CI and actual Wiki/release readback remain pending.
 
-## QA checkpoint — 2026-12-14
+### Live ET:Legacy validation checkpoint (2026-12-19, PR #21 follow-up)
 
-Commits: 657d592 (Display menu), 58c16f8 (control bindings), 46844cf (speed reset), a873f4c (CPR awards/logging), df2230d (crosshair guards), e997a5c (regression checks).
+- An isolated loopback dedicated server (fresh homepath, fresh SQLite database, all post-3.0 server features enabled) and two ET:Legacy 2.86.2 win-x86 clients were run from a locally built `parazit-3.1.0.pk3` (x86 cgame/ui loaded from the PK3; qagame loose). The public server was not touched. Screenshots were captured for: server browser entry, spectator warmup (oasis), Limbo, first-person spawns on both teams (advanced HP `100/100`, fireteam header, Objective Progress panel `0/8` on oasis and `0/6` on battery), the PARAZIT Welcome menu (204) and the in-game MAIN MENU with PARAZIT OPTIONS / PLAYER PROFILE entries. Map change oasis→battery via RCON retained team, HUD and profile auth.
+- Executed and observed: both clients authenticated by SQLite (new users created; `users` row persisted with GUID/HWID hashes), live kills by client 1 on client 2 (score/XP updated, corpse visible, kill line in console), PRZAC server initialization (80 forced CVARs, 306 MD5 hashes, TCP listener) with both clients remaining connected, stock weapon models in first person. No retired weapon assets were present or selected; stock Panzerfaust media and missile-camera code paths were not altered by this checkpoint.
+- Bugs found by the live pass and fixed in the same checkpoint: (1) `sprites/medic_revive2` shader registration warning — PARAZIT-only sprite definitions lived only in `materials/sprites.shader`, which the renderer does not load, and `objective_blue`/`objective_red`/`undercover` textures were missing from every package; definitions now ship in `pak/scripts/sprites_parazit.shader` with original generated textures (`build-tools/generate_sprite_media.py`). Warning verified gone on reconnect. (2) Re-authentication after the warmup→round restart never completed for clients connected before the restart: the immediate `guid_request` reply landed in the client-command flood window and was dropped without retry; the reply is now deferred to `frame()` behind the same quiet-interval gate as the role proof. Verified live: `1:00 guid_request → 1:02 authenticate received → authenticated successfully`. (3) Release packaging duplicate archive names (`Invalid archive: PARAZIT-Mod-3.1.0-Documentation.zip` in CI run 50458447450, job Create Release Package) — documentation entries now keep staged relative paths.
+- Windows MSVC Release builds of game/cgame/UI succeeded for Win32 and x64; CTest passed 11/11 on both architectures; the 18 Python regression tests and generated-configuration checks passed.
+- Not visually verified in this checkpoint (synthetic input on this host could not reliably navigate native menus beyond Welcome/Main Menu, enter console commands consistently, or aim/fire on demand): Player Profile, Display/Cameras/Sound, Report Player and Evidence Review page interiors; hitmarker/directional-damage/bleeding/injury/shell-shock visual timing; MultiView insets; Panzerfaust missile-camera flight; dynamite variants and Bomb flight. These remain covered by the native rule tests and menu-registration regression tests only and are **not** marked passed. The 3.1.0 release hold remains in force: do not merge or publish until visual validation is completed and explicitly approved.
 
-Static checks against e997a5c: 23/23 passed, covering HUD settings, profile navigation, CPR source guards and crosshair guards. Menu manifest: 75 entries, no duplicates. These are source checks, not gameplay tests or a complete Python suite run.
+### Omni-Bot live checkpoint (2026-12-19, PR #21 follow-up)
 
-CI for e997a5c: [multiplatform run 49371010627](https://github.com/gavrila/PARAZIT-Mod/actions/runs/49371010627), Windows and Linux ARM64 in progress at last inspection; remaining jobs queued. Documentation, mixed and quick Linux runs also scheduled. Final artifacts, checksums and runtime validation remain pending. No Stable tag authorized by these results.
+- Manual movement/teleport steering was abandoned after synthetic input proved unreliable for aiming and console command submission on this host (ENTER submits as chat, `cmd`/slash forwarding does not reach cheat commands, relative mouse overshoots in menus). Testing switched to Omni-Bot on the same isolated server, as directed.
+- Omni-bot installation verified in the isolated layout: library `omnibot_et.dll` plus `.gm`/`.way` navigation and `_goals.gm` for oasis, battery, goldrush, radar, railgun and fueldump. With the shipped default `omnibot_path ""` the loader's fallbacks (`\<lib>.dll`, `.\omni-bot\<lib>.dll` relative to the process directory) do not resolve inside a `parazit/` mod folder; this matches the documented operator requirement to set `omnibot_path` to the matching bot installation (`docs/SERVER_CVARS.md`). Setting it to the absolute `omni-bot` directory in the isolated test config loaded the library successfully. No shipped-code change was made for this; it is an operator configuration point, not a loader bug fix.
+- With `omnibot_enable 1` and `g_parazitBotTarget 8` the roster filled to eight playing clients (PRZ-Fill bot plus named Omni-Bot opponents). Observed live with two real clients kept for player-specific HUD/PRZAC/MultiView paths: bot-vs-bot kills by MP40, Thompson and landmines in `games.log`; bots capturing and failing map objectives (Objective Progress HUD advancing 1/8 → 3/8, `Allies capture the Old City!` announcements); bot voice-chat lines; a real client taking bot fire (110 → 55 HP) and dying, entering spectator (previous checkpoint's killfeed also exercised bot kills); weapons, models, textures and animations rendering for bot players in first-person and spectator views.
+- Spectator MultiView (168) was verified live before the bot fill: `mvactivate`/`mvadd 0` showed a stable `VIEW 0` inset of another player's view on the spectator client. Stacking a second inset (`mvadd 1`) and `mvnone` clearing were not confirmed in the same session and remain unverified.
+- Still not visually captured in this checkpoint: hitmarker/bleeding/directional-damage/shell-shock/recoil/suppression visual timing during a live client firing exchange (clients died quickly when exposed and blind steering could not place a target in the crosshair for a sustained burst), injury severity readouts in combat, dynamic-death animation variants frame-by-frame, explosion/shell-shock screen effects, Panzerfaust missile-camera flight, and dynamite/Bomb flight. Bot combat proves the server/gameplay paths execute; those client-side visual timings remain **not verified** and covered by native rule tests only. The 3.1.0 release hold remains in force.
 
-## CI and release-package checkpoint — 2026-12-14
+### Maintainer-reported watermark restoration (3.1.0)
 
-Commit `556be64b634494d43e51ea297e12160c4d67079b`: all four PR workflows completed successfully (quick Linux, mixed, documentation and multiplatform). The [multiplatform run](https://github.com/gavrila/PARAZIT-Mod/actions/runs/49376072186) returned 27 successful jobs, including Android, WebAssembly, macOS Universal and glibc server loading on Debian, Fedora and Ubuntu. The release packaging log verified `parazit-3.0.0.pk3` with 22 client modules and 12 platform packages; the PK3 checksum check returned OK. The release artifact `parazit-multiplatform-release` (ID 16807760030) is available. These are CI results, not independent local artifact inspection or gameplay validation. At this historical checkpoint, B4 media integration, visual checks, matched-client pure gameplay validation and upstream provenance were outstanding; see the subsequent maintainer waivers below. No Stable publication or merge is authorized by this checkpoint.
+- Restored the exact maintainer-supplied B4-equivalent `watermark/parazit.tga` logo and an explicit transparent HUD shader. The previous default special-case rendered only PARAZIT text; default and legacy watermark names now register the logo, with text fallback only if registration fails. Existing custom names, size, timing, opacity and protocol remain unchanged.
+- Packaging now rejects missing or altered official logo and shader. Verify the default in an actual ET:Legacy session with `g_watermark "parazit"`, client opacity and fade enabled, plus the empty and custom watermark cases. Visual validation remains pending; Stable publication remains on hold.
 
-## CI checkpoint and maintainer validation waivers — 2026-12-15
+### Resolved: throwing-knife first-person viewmodel (2026-12-19)
 
-All five workflows for commit `7ea1c502306a175fa850d2bd8e6f88c564a50f89` completed successfully: [Linux PR](https://github.com/gavrila/PARAZIT-Mod/actions/runs/49585539360), [Linux push](https://github.com/gavrila/PARAZIT-Mod/actions/runs/49585517434), [mixed](https://github.com/gavrila/PARAZIT-Mod/actions/runs/49585539401), [documentation](https://github.com/gavrila/PARAZIT-Mod/actions/runs/49585539377), and [multiplatform](https://github.com/gavrila/PARAZIT-Mod/actions/runs/49585539364). The initial Android job failed during APT update with HTTP 403 from the Microsoft package feed; retrying failed jobs succeeded.
+- The reported missing hand/forearm/sleeve during knife charge/throw was reproduced only with the optional external `z_parazit_media.b4.pk3` present (it ships incompatible knife hand/weapon.cfg files at the stock-shared paths and loads after the PARAZIT PK3, overriding the throw animation set). Without that optional package the original PARAZIT implementation is correct: idle, ARMING charge, throw release, post-throw and normal stab all render the complete hand/forearm/sleeve on Allied and Axis, verified live on the isolated bot server with no missing-model/shader warnings. PARAZIT-Mod does not depend on or include the B4 package. The temporary private-path isolation attempt was reverted (895f6e2/6ef1f24 reverted by 92fd54b); original models, paths and weapon configuration are restored. Marked resolved; no further knife media changes are planned.
 
-The maintainer explicitly waived visual validation of Bazooka/Panzerfaust, live ET 2.60b and ET:Legacy gameplay testing, and expansion of automated tests. These are waived checks, not passed tests. Existing regression checks, compatibility requirements, permanent removals and package validation remain in scope. This decision applies to the roadmap and release checklist; it does not authorize merge or Stable publication.
+### Omni-Bot live checkpoint, part 2 (2026-12-19)
 
-The earlier independent archive inspection claim cannot be substantiated from the available execution record and is withdrawn. CI package evidence remains valid for the commits to which it applies. Independent archive inspection is unverified.
+- Input-path findings from retesting developer binds: cgame-handled bind commands (`mvactivate`/`mvadd`, `set` cvar packs, `follownext`) execute reliably from a single keypress, and `give all` bind works with cheats enabled. Server-forwarded commands executed from binds (`setviewpos`, `where`, with or without `cmd`/slash prefixes) silently do nothing in ET:Legacy on this host, so teleport/position steering remains unavailable; synthetic console ENTER also submits as chat rather than executing, for the same focus-routing reasons. These are test-harness limitations, not shipped-code changes.
+- PANZER CAM verified live: with `g_missileCams 47`, `cg_drawCam 1` and the stock Panzerfaust (obtained via Soldier latched loadout and `give all`), a fired rocket showed the labeled `PANZER CAM` inset with countdown in the corner of the shooter's view, alongside the rocket in flight. Stock Panzerfaust model/guidance and the missile-camera masks (server `L` in PARAZITINFO2, client `cg_parazitMissileCamTypes`) behave as designed; earlier stills that missed the inset were timing failures (sub-second flight to nearby geometry), not a tracking bug — server sets `s.clientNum` on the missile for camera tracking and the client mask includes the Panzerfaust bit.
+- Also captured in the same exchanges: a bot Medic reviving the real client (advanced HP readout `55/110`), wounded/reinforcement-queue state with the player's body on the ground, a Panzerfaust team-kill on a friendly bot (killfeed, corpse, blood, self splash HP loss), explosion splash XP credit to the real client, bot models in third person (uniforms, rank chevrons, backpacks), and the intermission performance scoreboard listing humans and BOT-tagged clients with K/D/XP.
+- Client-caused hitmarker, bleeding indicator, directional damage chevrons, shell-shock screen/audio effects and injury severity readouts were still not isolated in a still frame (hits registered — XP/splash evidence — but markers at 750 ms did not survive screenshot latency). Dynamite variants and Bomb flight likewise remain uncaptured. Menu interiors (Player Profile, Display, Cameras, Sound, Report, Evidence) remain unverified visually; Welcome and the main menu render correctly. The 3.1.0 release hold remains in force: do not merge or publish until visual validation is completed and explicitly approved.
 
-B4 official integration is explicitly withdrawn by the maintainer on 2026-12-15. Preserve the existing Player Profile implementation; do not import the supplemental B4 package or remove the existing profile. This supersedes earlier B4 blockers and applies to the roadmap and release checklist. Upstream provenance remains unresolved. Continue with actionable configuration, documentation and packaging work without importing unverified assets.
+### Menu layout fixes and continued live validation (2026-12-19)
 
-## CI checkpoint — 2026-12-15
+- Maintainer-reported overlapping text was reproduced and fixed: on the Player Profile sub-pages the large Daily/Weekly and medal rows collided with the captions beneath them (and the second Ranks caption overlapped the last rank row), and on the PARAZIT Display page the half-width toggle pairs (`Muzzle Flash`/`Flash Lighting`, `Smoke`/`Smoke Detail`, `Impact FX`/`Impact Detail`, `Trails`/`PARAZIT Cue`) printed both values over the neighbouring label while `Draw Gun Color`/`Drawgun Alpha` and the objective-hint rows crowded into each other. Rows were respaced (captions moved below the large rows, medal spacing tightened, half-width first items narrowed to 142px) and over-long labels shortened (`Impact FX`, `Obj. hint dist.`, `Hit colors` `High-vis`, `Kill feed anim.`). Regression: the Python menu/configuration suites pass.
+- Verified live at 800x600 after the fix: Player Profile main page with authenticated lifetime data (Recruit, rank points, K/D, accuracy, daily/weekly counters) once persistent statistics are enabled on the server (with the shipped default `g_parazitPersistentStats 0` the profile correctly reports statistics unavailable); Achievements & Medals page with no overlaps; PARAZIT Display page with all post-3.0 toggles readable and non-overlapping; PARAZIT Options index; Discord confirmation dialog; Credits page. The restored `watermark/parazit.tga` logo renders in HUD corners on both real clients. Challenges page layout was corrected by the same geometry as Achievements but was not re-screenshotted (relative-mouse navigation could not reliably select it).
+- MultiView: a free spectator again showed a stable `VIEW 0` inset. Additional views (`mvadd` for other slots and `mvaxis`) never appeared in repeated attempts: the selected targets were in limbo/follow states at press instants (server rejects those), and the one reliably playing bot slot did not produce a second inset. Server and client code support up to four insets (2x2 grid); multi-inset stacking remains **not verified**.
+- Still not captured in stills: client-caused hitmarker/bleeding/directional-damage/shell-shock/injury-severity visuals, dynamite variant viewmodels and Bomb flight, Cameras/Sound/Report/Evidence page interiors. Combat registration itself is proven (XP, splash, kills). The 3.1.0 release hold remains in force: do not merge or publish until visual validation is completed and explicitly approved.
 
-All five workflows for `813e527c1ef733d5a9216169109f57f46f3e4d4d` succeeded: [Linux PR](https://github.com/gavrila/PARAZIT-Mod/actions/runs/49598882611), [Linux push](https://github.com/gavrila/PARAZIT-Mod/actions/runs/49598857366), [mixed](https://github.com/gavrila/PARAZIT-Mod/actions/runs/49598882450), [docs](https://github.com/gavrila/PARAZIT-Mod/actions/runs/49598882472), [multiplatform](https://github.com/gavrila/PARAZIT-Mod/actions/runs/49598882811). No gameplay or independent archive inspection performed in this checkpoint.
+### Continued validation after menu fixes (2026-12-19)
 
-## CI/assets checkpoint - 2026-12-16
+- Cameras page verified live (kill/missile/objective/support/cinematic toggles render cleanly). Sound, Report Player and Evidence Review interiors could not be navigated to reliably with synthetic relative-mouse input (cursor clamping and per-call deltas are inconsistent on this host) and remain unverified visually; their registration and command paths are covered by the Python menu tests and native rules tests.
+- `give all` via bind works with cheats enabled; weapon-bank cycling by number keys is inconsistent (slot 3 cycles through owned primaries/heavy weapons depending on state), and server-forwarded bind commands (`setviewpos`/`where`) still do not execute. Client-caused hitmarker/bleeding/directional-damage stills were attempted with synchronized burst captures after correcting aim pitch; hits registered (XP) but no marker frame was isolated. Dynamite/Bomb viewmodels were not reached (Medic latched loadout; Engineer limbo selection not achieved with synthetic clicks).
+- CI for the menu-fix commits is green on the pushed heads (including the strict Sphinx fix for the asset-manifest heading). The 3.1.0 release hold remains in force.
+- Additional interiors verified in the same session: Cameras page renders cleanly (kill/missile/objective/support/cinematic toggles); Server Info page via Welcome; Credits page. Clipboard paste (Ctrl+V) inserts text into the client console intact, but synthetic ENTER still does not execute the submitted line reliably, and relative-mouse menu navigation remains unstable (observed cursor scaling varies roughly 0.2x–5x between calls), so Sound, Report Player and Evidence Review interiors and a re-screenshot of the fixed Challenges page were not obtained. Those pages are covered by the menu registration/navigation regression tests only.
+- Follow-up (same day): TAB-key menu navigation proved reliable (TAB cycles focus in definition order, ENTER activates; counts verified empirically per menu). With it, the Sound page, Report Player page (live player list incl. bots, confirm/reason/details/submit flow), Evidence Review page (moderator view, refresh, SMG statistics section) and the repaired Challenges page (Daily/Weekly rows now clear of their captions) were all captured live and render without overlaps. A bot Medic revive of a real client, a wounded-body death state with killer identification, and the smoke-grenade first-person viewmodel were also captured during the same session. Remaining unverified visuals: client-caused hitmarker/bleeding/directional-damage/shell-shock/injury stills, dynamite variant viewmodels and Bomb flight, and a second simultaneous MultiView inset.
+- Final attempts in this pass: engineered Engineer selection via Limbo absolute clicks did not register (class label stayed Soldier), so dynamite/Bomb viewmodels were not reached (Medic/Soldier bank slots cycle smoke grenades and primaries only). Serial captures while a real client stood exposed to bot fire (HP 100 → 9 → 59 → 41 across frames) did not isolate directional chevrons or a bleeding cue in stills (1500 ms/750 ms windows vs 2 s capture spacing; qualifying bleeding hits are also uncommon from SMG damage). A second MultiView inset still did not appear despite numeric `mvadd` binds for playing bot slots, `mvall`, and name-based binds; server/client code supports four insets, and one inset is repeatedly verified. These visual timings remain unverified and covered by native rule tests only. The 3.1.0 release hold remains in force.
+- Update (same day, later pass): MultiView is now fully verified — with a free spectator (fresh connect or RCON-forced spectator, before any follow state) `mvactivate` (`mvall`) populated four simultaneous insets (VIEW 2/4/6/8 grid). Earlier failures traced to binds overwritten by the saved etconfig (appending corrected binds to etconfig fixes persistence) and to following spectators, whom the server correctly rejects. An armed dynamite charge with owner label and fuse timer was also captured in-world (planted by an Engineer client latched from a previous session); the held-bundle variant viewmodels and Bomb flight remain uncaptured.
 
-Commit `11d8e8e` (`ci: skip Microsoft apt feed on Ubuntu runners`): fixed recurring Android/Ubuntu CI dependency-install failure caused by `packages.microsoft.com` 403 by disabling only the unused Microsoft apt source files before `apt-get update -o Acquire::Retries=3` in affected workflows; preserved Ubuntu repositories, signature verification, existing dependencies and Android NDK setup. Multi-Platform run 49646796555 completed green after rerunning only the failed `macOS Apple Silicon` job (runner acquisition/capacity infra failure, not code). Quick Mixed/Docs/Quick Linux workflows for the same checkpoint also completed successfully.
+### Final combat-HUD visual pass (2026-12-19)
 
-Commit `090e14e` (`assets: import authorized NQ bazooka/panzerfaust ammo and limbo card`) imported selected assets from a maintainer-provided local `nq_v1.2.9_3.pk3` into matching PARAZIT paths. The original commit's “authorized” wording records maintainer-provided-package authorization only; it is not rights-holder redistribution clearance. The source PK3 hashes and external rights audit are in `3.0.0-upstream-audit.md`. The local import utility now generates a separate user-local overlay and does not change or package its output. The original PARAZIT-generated Bazooka fallback candidate is preserved outside `pak/`; it is not yet used by release packaging. Required PR workflows for historical commit `090e14e` completed successfully: 49713391262, 49713391272, 49713390979, 49713390994, 49713384940. This evidence does not clear asset rights or validate the current final package.
+- Directional damage indicator (173) is now visually verified: temporary diagnostic prints (removed after the pass, net source change zero) showed `CG_UpdateCombatHud` setting the state on the damage event (`dmg 94`) and the draw gate passing (`cvar 1`, `mv 0`, no camera/third-person/binocular suppression), and a synchronized F10 burst captured the small red chevron above the crosshair during a non-lethal own-grenade explosion (HP 95 → 22). Earlier misses were timing: cooked grenades at the feet were lethal, and lethal transitions correctly clear the cue.
+- Bleeding indicator (139/Combat 1) is now visually verified: the red `BLEEDING` banner rendered at the lower-left HUD at 29/110 HP after qualifying damage during the same exchange.
+- Hitmarker (174) still has no isolated still frame: synchronized Thompson bursts were fired at a doorway with no bot in the crosshair (synthetic relative-mouse aim cannot place a moving bot reliably), so no hit notice was generated to capture. The hitmarker branch shares the same validated transition path as the damage indicator; bounds/timing remain covered by native rule tests only. Not marked visually passed.
+- Shell-shock screen/audio effects (137/Combat 9) remain uncaptured: they require enemy explosion damage ≥ the server minimum, and own-grenade splash is correctly excluded server-side; bot grenades could not be timed synthetically.
+- Held dynamite variant viewmodels (0/1/2) and Bomb flight remain uncaptured (Engineer latched selection via Limbo still not achievable with synthetic clicks on this host); the armed in-world dynamite capture above still stands.
+- Cleanup evidence: diagnostic prints removed (`git status` clean for `src/`), clean MSVC x86 Release cgame rebuild succeeded, the rebuilt clean DLL was deployed and hash-matched in the isolated client, and a smoke connection spawned and played against bots. Python suites pass (combat media 13, player profile menu 5, configuration release, generated-config check: 522 client registrations / 403 server CVARs). The 3.1.0 release hold remains in force until the maintainer approves release; the items above marked unverified are **not** passed.
 
-Waivers remain in effect (not passed): Bazooka/Panzerfaust visual validation, live ET 2.60b/ET:Legacy gameplay testing, automated test expansion, external Player Profile B4 integration. Independent artifact inspection and final release-head validation remain pending before any merge/tag/publish action.
+### Bomb/Molotov/dynamite live checkpoint and production skill configuration (2026-12-19)
 
-## CI checkpoint — 2026-12-16
-
-All five workflows for `9ec7bed542204a96c89fca00ca1b2afd43ec5799` completed successfully (Linux PR and push, mixed platforms, documentation and multiplatform). See [PR checks](https://github.com/gavrila/PARAZIT-Mod/pull/20/checks). This checkpoint does not establish independent archive inspection, gameplay validation or upstream licensing. The documentation correction preserves the existing Player Profile and the withdrawal of external B4 integration. Fresh CI is required for this documentation change.
-
-## CI checkpoint - 2026-12-16 (HEAD dfe308d)
-
-All required workflows for `dfe308d4ea45aad77de77db3188133ed1254ce06` completed successfully on PR #20: Quick Linux 49832185612, Build Documentation 49832185518, Quick Mixed 49832185517, Build Multi-Platform 49832185645; push Quick Linux 49832171569 also completed successfully. CI evidence only; no independent artifact inspection, no gameplay/visual validation, no upstream licensing confirmation. B4 integration remains withdrawn and existing Player Profile preserved. Revalidate the final release HEAD before any merge/tag/publish action.
-
-## CI checkpoint - 2026-12-16 (HEAD 2c90104)
-
-All required workflows for `2c9010471da980d71fcf74ff78ff7458718c67d4` completed successfully on PR #20: Quick Linux 49838590166, Build Documentation 49838589949, Quick Mixed 49838589732, Build Multi-Platform 49838589759 (Windows 32/64, Linux x86/x64/ARM64/musl, macOS Intel/Apple Silicon/Universal package, Android arm64-v8a/armeabi-v7a/x86/x86_64, WebAssembly cgame/game/ui, Create Release Package passed), Quick Linux push 49838567486. CI evidence only; no independent artifact inspection, no gameplay/visual validation, no upstream licensing confirmation. B4 integration remains withdrawn and existing Player Profile preserved.
-
-## Recovery and release promotion — 2026-12-16
-
-Recovered the OpenCode worktree from a binary patch against `209a6d9`, preserving
-original replacement media and the verified CC0 Panzerfaust provenance. Local
-Linux x86_64 build, 99 generated-media checks, 14 existing Python tests, native
-combat rules, generated config checks and the actual local Linux PK3/ZIP
-verification passed. See `3.0.0-testing.md` for scope. No historical Git rewrite
-was performed. Current-head CI and release artifact validation remain mandatory.
-The maintainer authorizes autonomous merge and publication once mandatory gates
-pass. The release workflow supports a one-time explicitly named validated merge
-(`Release PARAZIT-Mod 3.0.0 Stable (validated)`) on main, then rebuilds, validates
-checksums and media, and publishes the exact built commit. Ordinary main pushes
-never trigger publication.
-
-### Arsenal retirement checkpoint (2026-12-16)
-
-Maintainer rejects replacement visuals and orders retirement of all six listed weapons, with standard Panzerfaust camera preserved. Active roster, CVARs, selection, firing, media, importer, packaging and documentation updated. 5 retained generated assets verified, 9 package/regression tests and 2 profile tests passed before the request to skip further manual testing; config checks passed. Additional visual/live-client testing explicitly waived, not passed. Linux x86_64 qagame, cgame and UI compiled successfully. Current pak/ asset-only PK3 verified with the retired-path and restricted-hash checks. Final multiplatform CI and exact release-package checks remain pending.
-
-### Documentation follow-up (2026-12-16)
-
-Sphinx flagged a relative link from LOCAL_ASSET_IMPORT.md to a repository-root notice outside its source directory (myst.xref_missing). Use the established absolute GitHub URL instead; a static scan found no remaining Markdown links escaping the docs root. The pinned Sphinx toolchain is unavailable in this executor; exact-head GitHub documentation CI is the validation gate. Warnings remain errors.
+- Maintainer-supplied production settings were applied to the isolated test server: all `g_levels_*` set to `"0 0 0 0 0"`, `g_defaultSkills "0 0 0 0 0"`, `g_weapons 1171455`, `g_weaponsenable 63`, `g_skills 15` (persisted in the test config as well as applied live with a map reload). Code audit: `G_InitCustomLevels` (server load only) parses five point thresholds per skill from `g_levels_*`; zero thresholds grant the maximum skill level at zero points, satisfying the Bomb spawn condition (Engineer, Explosives ≥ 5, `SBW_ENG_BOMB` bit in `g_weapons`) and Molotov condition (Light Weapons ≥ 2 + `WPEN_MOLOTOV`) in `G_AddClassSpecificTools`. Note: five-value `g_defaultSkills` does not pass the exact-count scan in `G_ApplyCustomRanks` (`SK_NUM_SKILLS` = 7), so the `g_levels_*` thresholds are the effective mechanism, not the starting-levels string.
+- Engineer loadout verified live in first person at spawn (class latched with the `team b 2 0 0` bind): Bomb held (dark worn spherical `bomb_held` on the pineapple hand; Bomb is weaponbank 4 for Engineer per maintainer), Molotov held, dynamite held, pliers and landmines. Bomb flight captured: the spherical `bomb_world` projectile visible after a short throw, followed by its detonation (self-kill). Molotov flight was not isolated.
+- Planted dynamite close-up captured under variant 2 (red-brown bundle, "Dynamite is set, but NOT armed!"). Switching variants mid-plant via synthetic F11/F12 binds did not visibly change the model across captures, so the variant 0/1/2 distinction remains not visually confirmed. Code audit supersedes the earlier "held-bundle variant" wording: `cg_parazitDynamiteVariant` selects only the world/planted charge model (`ET_MISSILE` + `WP_DYNAMITE` in `cg_ents.cpp`), not the held viewmodel.
+- Hitmarker two-client attempt: a second client joined Axis via `forceteam` (Allies join was initially blocked by the 5v4 team balance) and stood stationary at the Axis spawn while the Allied client attempted to trek across the map with synthetic relative-mouse steering; the rendezvous did not converge before round resets, so no hitmarker still was obtained. Server path re-audited: enemy hits increment `HOLDABLE_HIT`, friendly hits `HOLDABLE_HITF` (`Client::recordHit`), and the client marker reads only `HOLDABLE_HIT`. Hitmarker remains not visually verified; the maintainer subsequently instructed to skip it and continue.
+- Shell-shock: maintainer confirmed live during the artillery camp attempts (effect/message observed working on the client) and instructed to mark it verified and move on. No isolated still was retained in this pass (the isolated client process exited during one camp loop; treated as test-harness instability, not isolated as a shipped-code defect).
+- Cleanup: all isolated `etl`/`etlded` processes stopped; the public server was not touched; the 3.1.0 release hold remains in force.

@@ -1,5 +1,7 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/9214cbbebbcc0e1b230ac064578543fc2cea600c/docs/GAME_MODES.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+
 # PARAZIT Game Modes
 
 PARAZIT-Mod keeps Objective gameplay as the default. Last Man Standing and optional random events use native game code.
