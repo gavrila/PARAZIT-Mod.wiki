@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/8fae7735f991cc19799215bf68c423cfd4f239b0/docs/pl/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/80704fd5b52c2936b06583a31278398798b8ab69/docs/pl/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Polski — Pierwsze kroki
 
@@ -15,7 +15,7 @@ set g_weapons "13754367"
 ```
 
 ```cfg
-forcecvar cg_hitmarker 1
+forcecvar cg_hitmarker 0
 ```
 
 [Configuration reference (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Configuration) · [Server CVARs (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Server-CVARs) · [PRZAC (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-PRZAC)
@@ -50,11 +50,11 @@ Usuń regułę forcecvar, aby przywrócić graczowi wybór. Kreska oznacza brak 
 | `cg_constructionProgress` | 1 | 0 |
 | `cg_parazitObjectiveProgress` | 1 | 0 |
 | `cg_bleedingIndicator` | 1 | 0 |
-| `cg_hitmarker` | 1 | 0 |
+| `cg_hitmarker` | 0 | 0 |
 | `cg_hitmarkerDuration` | 300 | 300 |
 | `cg_hitmarkerPalette` | 1 | 0 |
-| `cg_hitmarkerElimination` | 1 | 0 |
-| `cg_hitmarkerEliminationSound` | 1 | 0 |
+| `cg_hitmarkerElimination` | 0 | 0 |
+| `cg_hitmarkerEliminationSound` | 0 | 0 |
 | `cg_damageIndicator` | 1 | 0 |
 | `cg_damageIndicatorPalette` | 0 | 0 |
 | `cg_damageIndicatorOpacity` | 80 | 80 |

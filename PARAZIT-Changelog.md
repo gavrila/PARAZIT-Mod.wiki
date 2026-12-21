@@ -1,8 +1,14 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/8fae7735f991cc19799215bf68c423cfd4f239b0/CHANGELOG.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/80704fd5b52c2936b06583a31278398798b8ab69/CHANGELOG.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # PARAZIT-Mod changelog
+
+## Unreleased
+
+### Modified
+
+- Ship the PARAZIT-Clan server settings and PRZAC rules in new builds. Include the optional 36-key player profile as a loose configuration file.
 
 ## 3.2.4 (Stable)
 
