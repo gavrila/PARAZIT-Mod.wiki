@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/6200f1ed81860ec3aaa404e29350de30db54802a/docs/MANUAL_GAMEPLAY_TESTS.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/8fae7735f991cc19799215bf68c423cfd4f239b0/docs/MANUAL_GAMEPLAY_TESTS.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Manual graphical and gameplay test checklist
 
@@ -196,6 +196,16 @@ team-balance scenarios.
   restart map, enter intermission and verify portals/list/insets disappear
   without leaking data or changing the normal spectator view. Check rendering
   with 4:3/widescreen, HUD-off, scoreboard and crowded maps.
+
+- [ ] Beta 4: enable both `g_parazitMultiView 1` and `g_parazitMultiViewAuto 1`.
+  Join free spectator without any client command. With four eligible target
+  players (human or bot), verify four live insets within one second and
+  preference for both teams. Disconnect a target, enter Limbo, switch teams,
+  and restart the map; check automatic replacement or fewer views if there
+  are not enough eligible slots. Verify manual removal refills with auto on,
+  auto off restores manual operation, and master off removes all views.
+  Check team locks, follow, spectator disconnect, 32 global portal limit,
+  entity reserve and both widescreen and 4:3 rendering.
 
 ## Baseline and Last Man Standing
 
@@ -394,3 +404,65 @@ These checks are planned, not recorded as passed.
 
 - [ ] Open PARAZIT Options > Welcome on an active server, verify hostname, class guidance, all navigation shortcuts, website/community confirmation, Esc and Continue. Check 4:3 and widescreen, custom menu list fallback, long/color-coded hostname, language rendering and no overlapping text.
 - [ ] Default auto-off: no new popup. Select Show next time, open the in-game menu and confirm one presentation, no repeat across menu openings, reconnect or map changes. Do not show again should persist while manual access remains available. Verify no forced popup in active play, loading, intermission or front-end.
+
+## MultiView — real spectator transition (pending runtime)
+
+- [ ] Join Axis, then explicitly run `/mvactivate`; after server team change verify TAB lists your own name under Spectators and only then cameras appear. Repeat from Allies and from limbo.
+- [ ] Verify ordinary `/team spectator` with automatic MultiView; cameras appear after free spectator state. With auto enabled, alive and dead playing-team members must never be moved automatically.
+- [ ] Verify disabled MultiView, intermission, max-lives denied team change, and locked-team access do not grant any camera views. Rejoin a playing team and confirm cameras disappear and TAB shows the new team. Test toggle with auto disabled and automatic refill with auto enabled.
+
+## v3.1.2 Display navigation (pending runtime)
+
+- [ ] Open Display at 640x480 and widescreen. Verify Crosshair Names has its own row, no overlap, and toggles the existing cg_drawCrosshairNames setting.
+- [ ] Open Combat HUD, check every moved option is visible and editable, and verify BACK and ESC return to Display. Return from Display to PARAZIT Options.
+- [ ] Open Player Profile from the frontend and in game. If the destination is missing from an older media pack, the current menu remains visible and the console reports the missing target; otherwise verify normal entry and return.
+
+## ForceCvar independent of PRZAC (pending runtime)
+
+- [ ] Set przac_enable 0 and a nonempty przac_forceCvarFile, restart the map, connect a human client and verify an exact rule and a bounded range. Check !przac_status reports file/count/load result. Confirm anti-cheat scans are disabled.
+- [ ] Toggle przac_enable 1 then 0 with a connected client and confirm the same rules remain enforced. Verify new connections and vid_restart receive the policy under the deferred command budget.
+- [ ] Reload a changed file with !przac_reload. Test missing file (previous rules retained and status reports failure) and explicit empty filename (clear rules without resetting already-applied values).
+
+## Spectator Camera 2.0 (pending runtime)
+
+- [ ] With two eligible Axis and two Allies, verify four distinct feeds, original colored names including long names, correct team flag and class icon. Test manual /mvall and auto mode when one team joins late, and when players disconnect or change team.
+- [ ] Verify first-person held stock weapon and parts change when target switches weapons. Test engineer tools, rifles, SMGs, sniper zoom, prone and mounted weapons. Remote pose is approximate; no claim of exact reload, scope or firing animation.
+- [ ] Confirm other snapshot players/models appear in camera feeds without duplicating audio or advancing local weapon animation; main HUD and controls remain unchanged. Locked teams, limbo, follow and scoreboard must never show unauthorized feeds.
+
+## PRZAC scoreboard shield (pending runtime)
+
+- [ ] With PRZAC enabled and the authorized admin integrity setting active, verify an amber shield, not AC letters or a green verification check, for a human reporting a heartbeat. Verify normal and compact scoreboards, long colored names, ranks, roles and medals do not shift the statistics columns.
+- [ ] Without permission, with PRZAC disabled, with the client setting disabled, on bots or when status expires, no shield is displayed. Verify map restart, disconnect, slot reuse and privilege changes; a heartbeat is not proof of a clean scan.
+
+- [ ] Suppression regression: while a cue is active, briefly open and close Limbo or change camera mode within its 800 ms lifetime. Confirm the old cue does not reappear after returning to local first-person play.
+
+## Last Stand (v3.1.6)
+
+- [ ] With `g_parazitLastStand 0`, compare stock lethal hits and all stats. Enable it and test two opposing players (also a bot): eligible lethal portable firearm body hit leaves 1 HP once per spawn, local center message, normal weapon controls and half movement speed for up to configured duration. No new death, kill XP or revive event.
+- [ ] Second hit can kill immediately; headshots, gibbing, mounted guns, melee, friendly fire, explosions, suicide, warmup and sniper/headshot-only modes cannot activate it. Test nonlethal hit, already 1 HP and damage exactly equal to health.
+- [ ] Medic pack/regen above 1 HP, duration expiry and disabling release the slowdown without refunding the use. Test death, respawn, revive, team change, map restart, pause, disconnect and slot reuse. Verify stats use actual accepted damage; combine with bleeding and leg injury. No new protocol or menu requirement.
+
+## Weapon inspection (v3.1.7)
+
+- [ ] Use /inspect and bind a key to inspect with standard pistols, SMGs, rifles and extended carrier models. Check first-person pose is smooth and returns to idle in 1.5 seconds, camera aim remains stationary, no model clipping at 4:3/widescreen and various cg_fov/gun offsets. Test repeated key toggles off.
+- [ ] Fire, reload, switch, sprint, zoom, hide gun, die, respawn or open camera/limbo during the pose; normal animation resumes immediately without ghost pose. Not available for demo, follow, spectator, third person, deployable mounted weapons or tools. Compare weapon ammo, shots, hit traces and timing against no inspection.
+
+## Helmet Physics (v3.1.8)
+
+- [ ] With cg_parazitHelmetPhysics 0, verify stock headshot helmet loss and protection, including a missing/delayed character model or tag (no error, no hat at map origin). With 1, check existing helmet models tumble in three axes, bounce and settle on slopes, stairs and moving platforms with no angular jump, disappear after about 12 seconds, and fall again if support is removed.
+- [ ] Verify first-person, spectator, respawn, corpse gib, helmet restore, map restart, low/high FPS, nodrop pits, fire effects and multiple headshots. Other debris behavior, damage, hit detection, armor and collision must be unchanged.
+
+## Engineer sandbags (v3.1.9)
+
+- [ ] Default disabled. Enable on isolated server, use /sandbags as living Engineer on open flat terrain. Confirm original cloth model is visible to both clients and matches collision in movement, bullets and jumping. Verify no invisible blockers on clients, no additional XP, 180 HP destruction, 30s expiry, one per connection, two/team and four/global.
+- [ ] Reject placement from non-Engineer, spectators, dead/limbo, mounted, air, prone, pause/LMS, through walls, slopes, gaps, water, pits, narrow passages, occupied positions, near spawn points, objective triggers, doors, movers or items. Check custom maps and bots specifically; do not enable publicly until these tests pass.
+- [ ] Test attack by both teams, rapid requests, entity/model budget exhaustion, disabling, owner team change, disconnect/slot reuse, round and map change. Verify no leftover collisions or modified map entities.
+
+## HD tracers (v3.1.10)
+
+- [ ] Compare default stock style and cg_parazitTracerHD 1 with matching cg_tracerChance, width, length and speed. Verify same occurrence, path endpoints and visibility, no change to weapons/accuracy, no audio or additional information; electric sparks unchanged. Check close, long, mounted, water and flesh impacts, low/high FPS, widescreen and spectators; no tracer beyond impact after muzzle-tag shift or CVAR change.
+
+## Tactical Ping (v3.2.0)
+
+- [ ] Four clients across teams, including spectator/follow: default server 0 yields no marker. Enable 1 and use /vsay_team TacticalPing and /tacticalping aimed at static surface. Sender and live same-team clients get one fixed 5s marker/chat notice; opposing team, spectator/follow/limbo, bots and ignored senders receive no ping data. Inspect client console/reliable messages if available, not only visuals.
+- [ ] Reject public/buddy TacticalPing macro, long range/sky/no impact, player hit, dead sender, muted sender, pause and rapidly repeated attempts. Verify no position supplied by client is honored. Check four-second personal/1.5-second team limit, overwrite, expiration and team change/death/respawn/map restart. Toggle client preference and HUD; no stale marker after switching teams or following. Normal voice commands remain unchanged.

@@ -1,8 +1,8 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/6200f1ed81860ec3aaa404e29350de30db54802a/docs/CONFIGURATION_GUIDE.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/8fae7735f991cc19799215bf68c423cfd4f239b0/docs/CONFIGURATION_GUIDE.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
-# Configuration guide — 3.1.0
+# Configuration guide — 3.1.1 Beta 4
 
 ## Choose the correct file
 
@@ -12,9 +12,31 @@
 
 Back up existing configurations before upgrading. Keep passwords and API keys private. Reload PRZAC rules with `!przac_reload` as an authorized administrator. Server-side feature switches must also be enabled for dependent client features. Runtime enforcement of the new rules, especially UI variables, remains unverified.
 
+### ForceCvar without PRZAC scanning (v3.1.2 development)
+
+`przac_enable 0` disables PRZAC scanning, not the configured client policy. Set
+`przac_forceCvarFile "przac/przac_forcecvar.cfg"` to apply the policy with
+either PRZAC setting. To remove the enforced policy deliberately, set
+`przac_forceCvarFile ""` and run `!przac_reload`. A missing/unreadable file
+retains the previous rules; it is not equivalent to disabling them.
+Run `!przac_status` without a player argument to see the loaded file,
+rule count and last load result. These are server policy diagnostics,
+not proof that a particular client has applied every rule.
+
 ## Server weapon flags
 
 `set g_weapons "13754367"` combines 1171455, 4194304 (global heat override), and 8388608 (level-four secondary choices). Preserve unrelated flags when customizing.
+
+## Automatic spectator MultiView
+
+Add the following to the server's existing `parazit.cfg` (replace the values, do not duplicate them):
+
+```text
+set g_parazitMultiView "1"
+set g_parazitMultiViewAuto "1"
+```
+
+Authorized human free spectators automatically receive up to four live camera insets. Both teams must be viewable; the automatic selection prefers a balance between them and fills empty slots once per second. It respects the existing 32 global portal limit, player slots 0–31, and the entity reserve. Follow mode, gameplay, Limbo and intermission are excluded. With Auto 1, removing a camera automatically refills it; Auto 0 restores manual control, and the master switch 0 disables all MultiView. No client forcecvar or B4 is required.
 
 ## Enforced client profile
 
@@ -88,3 +110,23 @@ The shipped profile uses the maintainer-selected values below. Administrators ma
 - [Development roadmap and validation status](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Development-Status)
 
 The [client registration and full PRZAC policy inventory](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Client-CVARs) lists all 80 shipped rules, and the [historical CVAR reference](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-CVAR-History) compares public settings at every release milestone from 2.3.5.
+
+## Optional development features (3.1.6–3.1.8)
+
+- `set g_parazitLastStand "1"` — one eligible lethal firearm body hit leaves 1 HP per spawn, with a temporary 50% movement penalty and no immunity. Default 0. `g_parazitLastStandDuration "4000"` is bounded to 1000–10000 ms.
+- Client: `/bind i inspect` (example key) or `/inspect` starts or cancels the 1.5-second cosmetic firearm pose. Firing/reload cancels it.
+- Client: `/seta cg_parazitHelmetPhysics 1` — enhanced cosmetic lost-helmet physics, default 0. No forced policy entry.
+
+These features are development candidates; visual gameplay validation has not yet been completed.
+
+### Engineer sandbags (3.1.9)
+
+`set g_parazitSandbags "1"` on a private test server enables `/sandbags` for living engineers on clear world ground. Defaults to 0; one per connection, two per team, four globally; 30 seconds, 180 HP. No class-charge cost or bot navigation changes. Verify map safety and client collision/visibility before using on a live server.
+
+### HD tracers (3.1.10)
+
+Client: `/seta cg_parazitTracerHD 1` for the optional original gradient on existing bullet tracer effects. Default 0, no enforced policy and no new tracer events or audio.
+
+### Tactical Ping (3.2.0)
+
+Enable `set g_parazitTacticalPing "1"` on the test server. Players can use `/vsay_team TacticalPing` or `/tacticalping`, or bind a preferred key to `vsay_team TacticalPing`. This is a fixed map-surface ping, not a player tracking marker. The sender and live teammates receive one five-second marker and a team chat notice; ignored senders, spectators and enemies receive nothing. Client `cg_parazitTacticalPing 1` controls presentation. No new voice audio.

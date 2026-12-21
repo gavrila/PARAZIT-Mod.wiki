@@ -1,8 +1,124 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/6200f1ed81860ec3aaa404e29350de30db54802a/CHANGELOG.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/8fae7735f991cc19799215bf68c423cfd4f239b0/CHANGELOG.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # PARAZIT-Mod changelog
+
+## 3.2.4 (Stable)
+
+### Modified
+
+- Ship a new procedural Bomb model with a weathered HD PARAZIT crest for both teams, including held, thrown and pickup views. Weapon rules and team animations are unchanged.
+- Reshape the seven Engineer sandbags with offset seams, compressed corners and muddy woven cloth. Keep the existing collision and placement rules.
+
+## 3.2.3 (Beta 2)
+
+### Fixed
+
+- Preserve the recorded death animation when creating a corpse. Fall back to the stock pose if the animation is unavailable.
+- Separate spectators under a neutral heading during play and account for the heading when paging through large rosters.
+- Keep player name colors in lifetime leaderboard rows and PRZAC status reports. Reset the color before totals and status fields.
+
+### Modified
+
+- Stagger the Engineer sandbag courses and add woven seams and rounded ends within the original model bounds.
+
+## 3.2.3 (Experimental)
+
+### Fixed
+
+- Reset score requests and award data between rounds, validate selected client indices and clear awards for connected players in sparse slots.
+- Run integration and native Linux checks on the 3.2.3 development branch.
+
+## 3.2.2 (Development candidate)
+
+### Modified
+
+- Synchronize experimental build and package version metadata, current source-derived CVAR history, integration checks and recovery documentation. Run the existing full platform matrix and documentation workflow without creating tags or publishing a Stable release.
+
+## 3.2.1 (Development)
+
+### Added
+
+- Optional external Linux systemd supervisor example with bounded failure restarts, clean-stop semantics, and existing identity-based database persistence. Includes an offline unit/SQLite fixture and operator checklist; no client-slot or live match restoration.
+
+## 3.2.0 (Development)
+
+### Added
+
+- Optional team-only Tactical Ping through the existing voice chat route, using server-traced static map surfaces, voice mute/ignore/spam rules and a temporary client HUD marker. Default server setting off.
+
+## 3.1.10 (Development)
+
+### Added
+
+- Optional original HD tracer gradient without changing tracer selection or geometry, no new audio. Default off.
+
+### Fixed
+
+- Validate tracer geometry and movement lifetime, and recalculate trajectory after muzzle-tag adjustment to avoid overshooting the existing impact.
+
+## 3.1.9 (Development)
+
+### Added
+
+- Optional temporary destructible Engineer sandbags, original generated cloth barricade art, protected placement, per-player/team/global caps and automatic cleanup. Default off.
+
+## 3.1.8 (Development)
+
+### Added
+
+- Optional damped helmet tumble and impact settling with existing models; `cg_parazitHelmetPhysics 0` by default.
+
+### Fixed
+
+- Guard missing helmet client/character/tag data and use a pose-based placement fallback.
+
+## 3.1.7 (Development)
+
+### Added
+
+- Local `inspect` command for a procedural first-person firearm pose that cancels on combat, weapon or view changes. No change to firing, ammunition or protocol.
+
+## 3.1.6 (Development)
+
+### Added
+
+- Optional Last Stand, default off: a qualifying lethal firearm body hit leaves 1 HP once per spawn, with temporary half movement speed and no invulnerability.
+
+## 3.1.5 (Development)
+
+### Fixed
+
+- Clear cosmetic suppression when normal HUD rendering is bypassed.
+
+## 3.1.4 (Development)
+
+### Modified
+
+- Replace AC scoreboard letters with an amber shield representing only authorized, current PRZAC heartbeat status, not verified integrity.
+
+## 3.1.3 (Development)
+
+### Modified
+
+- Balance manual/automatic MultiView feeds between teams and show colored player names, class and team icons and approximate remote first-person held weapons.
+
+## 3.1.2 (Development)
+
+### Fixed
+
+- Guard hit-model ghost cleanup/pruning, restore correct manual MultiView team transition, split display controls across accessible menus, guard Player Profile navigation and decouple forced CVAR delivery from PRZAC scan enablement. Runtime validation remains required.
+
+## 3.1.1 (Beta 4)
+
+### Added
+
+- Add server-controlled persistent spectator MultiView: set `g_parazitMultiView "1"` and `g_parazitMultiViewAuto "1"` in `parazit.cfg` to automatically maintain up to four simultaneous private camera insets for authorized human free spectators. Prefer both teams, refill disconnected or ineligible player slots approximately once per second, and select fresh targets after map changes. Existing 32-slot wire mask, 32 global portal limit, entity reserve and both-team spectator permissions remain unchanged. Set auto to 0 for manual control; manual removal refills while auto is enabled. No client scripts, forcecvars or B4 package required.
+
+### Modified
+
+- Set version metadata to 3.1.1 experimental for the Beta 4 prerelease. This is not a Stable release; Windows interactive gameplay and visual checks are pending unless independently documented.
 
 ## 3.1.0 (Stable)
 

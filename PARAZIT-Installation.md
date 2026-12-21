@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/6200f1ed81860ec3aaa404e29350de30db54802a/docs/SERVER_SETUP.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/8fae7735f991cc19799215bf68c423cfd4f239b0/docs/SERVER_SETUP.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Server setup
 
@@ -50,7 +50,7 @@ The credential fields in the supplied private template are empty:
 Fill only the credentials needed by your server. Preserve this local file
 when installing updates and keep it out of Git and client PK3s.
 
-The [registered server cvars](https://github.com/gavrila/PARAZIT-Mod/blob/6200f1ed81860ec3aaa404e29350de30db54802a/docs/_generated/registered-cvars.md) show the defaults
+The [registered server cvars](https://github.com/gavrila/PARAZIT-Mod/blob/8fae7735f991cc19799215bf68c423cfd4f239b0/docs/_generated/registered-cvars.md) show the defaults
 compiled into the current source. The release templates also apply documented
 starter settings, such as enabling the admin system. Personal client settings
 (`cg_`, renderer settings and key bindings) belong to the client configuration.
@@ -63,8 +63,8 @@ the authenticated user; `!help COMMAND` shows syntax and its privilege name.
 The server console/RCON is trusted. Player permissions use confirmed internal
 PARAZIT-Mod GUIDs.
 
-Use the dedicated guides for [Antirush](https://github.com/gavrila/PARAZIT-Mod/blob/6200f1ed81860ec3aaa404e29350de30db54802a/docs/ANTIRUSH.md), the
-[VPN blocker and persistent lists](https://github.com/gavrila/PARAZIT-Mod/blob/6200f1ed81860ec3aaa404e29350de30db54802a/docs/VPN_BLOCKER.md) and [PRZAC](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-PRZAC).
+Use the dedicated guides for [Antirush](https://github.com/gavrila/PARAZIT-Mod/blob/8fae7735f991cc19799215bf68c423cfd4f239b0/docs/ANTIRUSH.md), the
+[VPN blocker and persistent lists](https://github.com/gavrila/PARAZIT-Mod/blob/8fae7735f991cc19799215bf68c423cfd4f239b0/docs/VPN_BLOCKER.md) and [PRZAC](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-PRZAC).
 These commands are part of the normal admin system, with individual `C/...`
 privileges and admin logging.
 
@@ -237,7 +237,7 @@ The following optional settings are disabled by default.
 
 ## Player commands
 
-Stock Panzerfaust gameplay and its missile camera remain available. The optional custom arsenal was retired; see [weapon roster](https://github.com/gavrila/PARAZIT-Mod/blob/6200f1ed81860ec3aaa404e29350de30db54802a/docs/WWII_ARSENAL.md).
+Stock Panzerfaust gameplay and its missile camera remain available. The optional custom arsenal was retired; see [weapon roster](https://github.com/gavrila/PARAZIT-Mod/blob/8fae7735f991cc19799215bf68c423cfd4f239b0/docs/WWII_ARSENAL.md).
 
 The following commands take no arguments.
 

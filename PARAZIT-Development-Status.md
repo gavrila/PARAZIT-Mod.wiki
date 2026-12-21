@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/6200f1ed81860ec3aaa404e29350de30db54802a/docs/development/post-3.0-roadmap.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/8fae7735f991cc19799215bf68c423cfd4f239b0/docs/development/post-3.0-roadmap.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Post-3.0 development roadmap
 
@@ -399,3 +399,26 @@ Maintainer requirement: ship organized, beginner-friendly documentation and GitH
 - PR #21 merged to `main` (merge commit `1207f6d`) with the validated release subject. The first release attempt (run `50500811413`) failed in the publish job at `sha256sum --check`: `SHA256SUMS.txt` contained a duplicated `PARAZIT-Mod-3.1.0-Documentation.zip` entry — the multiplatform package hash plus the appended Sphinx-archive hash, with the first entry stale. Fixed by replacing the entry instead of appending (PR #22, merge commit `3fe7f23` with the validated release subject); the re-run (`50502260616`) completed fully green, including the post-publish download verification inside the workflow.
 - Release `v3.1.0` published 2026-12-19T15:20:52Z (not draft, not prerelease): 20 artifacts plus `SHA256SUMS.txt` (per-platform zips/tar.gz, Full, Android and WebAssembly bundles, Server-Configs, Sphinx Documentation, `parazit-3.1.0.pk3`). Independent read-back verified: downloaded `SHA256SUMS.txt` (20 entries), `parazit-3.1.0.pk3` (354 unique entries, license entries present) and `PARAZIT-Mod-3.1.0-Documentation.zip` (1049 entries, six language indexes) and matched all hashes.
 - The release hold is lifted by maintainer approval. Known remaining gaps are unchanged and accepted: hitmarker visual still (skipped by maintainer decision), Molotov flight still, and the dynamite variant 0/1/2 distinction in stills.
+
+
+## 3.1.1 Beta 4 — persistent spectator MultiView
+
+- Maintainer request: server-controlled automatic maintenance of up to four private cameras for each authorized human free spectator. Added `g_parazitMultiViewAuto 0` (1 enables persistent automatic selection and one-second vacancy refill, requiring `g_parazitMultiView 1`).
+- Preserve both-team permissions, existing masks and portal limits. Balance initial targets between teams where possible, retain valid targets, share available capacity across eligible spectators, skip bot viewers, and never force team/follow transitions. The 32-portal budget and slots 0–31 remain unchanged.
+- Auto off restores manual commands. Auto on refills removed slots. The existing per-frame portal cleanup remains authoritative. No client forcecvar, B4, protocol or asset change.
+- Beta-only prerelease; Stable 3.1.0 remains unchanged. Windows interactive visual verification remains pending; do not mark as passed.
+- Local validation: Linux x86_64 game, cgame and UI compile and load with vmMain/dllEntry exports; C++ rule regression, 20 Python tests, generated CVAR/history references and combat-media verification pass. Full multiplatform CI, Sphinx build and release download verification are separate gates.
+
+## 3.1.2–3.2.2 development continuation
+
+Active branch: `parazit-3.0.0-development`. The current recovery and feature checkpoints are recorded in [DEVELOPMENT_STATUS.md](https://github.com/gavrila/PARAZIT-Mod/blob/parazit-3.0.0-development/DEVELOPMENT_STATUS.md). Prior PR #21 is historical. New development commits do not themselves authorize a stable release; require real runtime evidence and current maintainer approval. Current source includes 3.1.2–3.1.8 development candidates; Linux full module build plus native rules passed at 9b02b7d (run 50609902539). Helmet physics full and quick Linux runs 50610103096 and 50610103114 both passed at 3a282ef. No runtime tests claimed. Next: engineer sandbags, tracers, team-only tactical pings, external crash recovery, full integration and release gates.
+
+- 3.1.9: optional engineer sandbags candidate added, original generated media and runtime checklist; no verified live tests. Next: bullet tracers, team-only tactical ping, external crash supervisor and integration.
+
+- 3.1.10: optional original HD tracer texture candidate added, preserving authorization/selection and existing geometry; bounded moving tracer lifetime and muzzle endpoint fixes. No new audio or Bullet Whizz. Next: team-only tactical ping, external crash supervisor, integration.
+
+- 3.2.0: team-only Tactical Ping candidate through the voice chat route, server-traced fixed surface, rate-limited and client team-validated. Runtime privacy tests pending. Next: external crash supervisor and integration/release checks.
+
+- 3.2.1: optional systemd external supervisor example, bounded failures, unchanged identity-based persistence, offline syntax/rollback fixture, runtime checklist. Next: integration and release gates.
+
+- 3.2.2: development candidate version metadata, generated current CVAR history, integration-only multiplatform build and documentation jobs, exact-commit checksum/package verification. Runtime and stable approval gates remain open.

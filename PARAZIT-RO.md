@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/6200f1ed81860ec3aaa404e29350de30db54802a/docs/ro/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/8fae7735f991cc19799215bf68c423cfd4f239b0/docs/ro/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Română — Primii pași
 
@@ -152,6 +152,7 @@ Acestea sunt exemple comentate din șablon, nu neapărat valori implicite. Modif
 | `g_parazitLegInjury` | `0` |
 | `g_parazitLegSpeedPenalty` | `15` |
 | `g_parazitMultiView` | `0` |
+| `g_parazitMultiViewAuto` | `0` |
 | `g_parazitMVP` | `0` |
 | `g_parazitNemesis` | `0` |
 | `g_parazitNemesisKills` | `3` |
@@ -275,3 +276,13 @@ Efectele de luptă opționale includ sângerarea, rănile la brațe și picioare
 ## Referință completă și asistență
 
 [Instalare (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Installation) · [CVAR-uri client (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Client-CVARs) · [Istoric CVAR (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-CVAR-History) · [CVAR-uri server (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Server-CVARs) · [Administrare (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-PRZAC) · [Compilare (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Build-Instructions) · [Note de versiune](https://github.com/gavrila/PARAZIT-Mod/releases)
+
+
+## 3.1.1 Beta 4 — MultiView
+
+```text
+set g_parazitMultiView "1"
+set g_parazitMultiViewAuto "1"
+```
+
+Setează ambele comenzi la 1 în configurația serverului pentru a menține automat până la patru camere private pentru fiecare spectator liber autorizat. Auto 0 permite control manual. Limita globală este de 32 de camere; nu este necesar niciun forcecvar de client sau B4.

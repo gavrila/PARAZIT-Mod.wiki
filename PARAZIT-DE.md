@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/6200f1ed81860ec3aaa404e29350de30db54802a/docs/de/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/8fae7735f991cc19799215bf68c423cfd4f239b0/docs/de/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Deutsch — Erste Schritte
 
@@ -152,6 +152,7 @@ Dies sind auskommentierte Beispiele der mitgelieferten Vorlage, nicht zwingend S
 | `g_parazitLegInjury` | `0` |
 | `g_parazitLegSpeedPenalty` | `15` |
 | `g_parazitMultiView` | `0` |
+| `g_parazitMultiViewAuto` | `0` |
 | `g_parazitMVP` | `0` |
 | `g_parazitNemesis` | `0` |
 | `g_parazitNemesisKills` | `3` |
@@ -275,3 +276,13 @@ Optionale Kampfeffekte umfassen Blutungen, Arm- und Beinverletzungen, Verlangsam
 ## Vollständige Referenz und Unterstützung
 
 [Installation (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Installation) · [Client-CVARs (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Client-CVARs) · [CVAR-Verlauf (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-CVAR-History) · [Server-CVARs (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Server-CVARs) · [Administration (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-PRZAC) · [Build-Anleitung (EN)](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Build-Instructions) · [Versionshinweise](https://github.com/gavrila/PARAZIT-Mod/releases)
+
+
+## 3.1.1 Beta 4 — MultiView
+
+```text
+set g_parazitMultiView "1"
+set g_parazitMultiViewAuto "1"
+```
+
+Setze beide Einstellungen in der Serverkonfiguration auf 1, um bis zu vier private Kameras je berechtigtem freien Zuschauer automatisch aufzufüllen. Auto 0 stellt die manuelle Steuerung wieder her. Globales Limit: 32 Ansichten; kein Client-Forcecvar oder B4 erforderlich.
