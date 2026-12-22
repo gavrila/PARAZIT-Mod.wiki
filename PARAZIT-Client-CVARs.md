@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/3aa713067ef0abc2c30259ead021f26fad6c887b/docs/CLIENT_CVARS.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/ece5fc7ba5fee6c042c64c1ab84a8cbf54b48d21/docs/CLIENT_CVARS.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Client CVAR reference
 
@@ -492,6 +492,8 @@ Use `/seta NAME VALUE` for personal archived preferences; use `forcecvar NAME VA
 | `ui_parazitReportCategory` | `1` | `0` | `src/ui/ui_main.cpp` | `—` | See source and game options. |
 | `ui_parazitReportDescription` | `empty` | `0` | `src/ui/ui_main.cpp` | `—` | See source and game options. |
 | `ui_parazitReportFeedback` | `empty` | `0` | `src/ui/ui_main.cpp` | `—` | See source and game options. |
+| `ui_parazitTargetSlot` | `3` | `CVAR_ARCHIVE` | `src/ui/ui_main.cpp` | `—` | See source and game options. |
+| `ui_parazitTimerSeconds` | `15` | `CVAR_ARCHIVE` | `src/ui/ui_main.cpp` | `—` | See source and game options. |
 | `ui_parazitWelcomeAuto` | `0` | `CVAR_ARCHIVE` | `src/ui/ui_main.cpp` | `1` | Optional automatic welcome guide. |
 | `ui_parazitWelcomeSeen` | `0` | `CVAR_ARCHIVE` | `src/ui/ui_main.cpp` | `—` | Welcome guide seen state; reset to 0 to clear. |
 | `ui_parazitWelcomeServer` | `empty` | `0` | `src/ui/ui_main.cpp` | `—` | See source and game options. |

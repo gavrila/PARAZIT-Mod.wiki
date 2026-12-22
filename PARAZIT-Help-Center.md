@@ -2,7 +2,7 @@
 
 # PARAZIT-Mod — Help center
 
-[Source revision](https://github.com/gavrila/PARAZIT-Mod/commit/3aa713067ef0abc2c30259ead021f26fad6c887b)
+[Source revision](https://github.com/gavrila/PARAZIT-Mod/commit/ece5fc7ba5fee6c042c64c1ab84a8cbf54b48d21)
 
 ## Language / Sprache / Limbă / Nyelv / Język / Langue
 

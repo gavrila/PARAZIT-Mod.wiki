@@ -1,12 +1,26 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/3aa713067ef0abc2c30259ead021f26fad6c887b/CHANGELOG.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/ece5fc7ba5fee6c042c64c1ab84a8cbf54b48d21/CHANGELOG.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # PARAZIT-Mod changelog
 
-## Unreleased
+## 3.2.5 (Stable)
+
+### Added
+
+- Configure 36 shortcuts in PARAZIT Options > Key Bindings. Choose the spectator slot and reinforcement period, confirm conflicts, read assignments on a darker panel and restore the profile with a second click.
+- Show a burning fuse on the held and thrown Engineer Bomb. Add lifetime rank insignia to player profiles, Medals and Leaders.
+
+### Fixed
+
+- Draw a gold Recruit stripe in profiles, Medals and Leaders. Stock ET only ships rank textures 2 through 11.
+- Refresh the SQLite display name at sign-in and on accepted player renames. Keep the same account, rank progress and statistics.
+- Keep team colors under spectator rows, show scoreboard pagination and add in-game feedback for records, hit regions, SMG rankings, report history and mod information.
+- Retain the death animation tracks during the grounded wait before limbo to avoid switching to a generic pose.
 
 ### Modified
+
+- Rotate spectator views on jump and every ten seconds in automatic mode. Prioritize eligible humans before filling remaining windows with bots.
 
 - Ship the PARAZIT-Clan server settings and PRZAC rules in new builds. Include the optional 36-key player profile as a loose configuration file.
 
