@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/ece5fc7ba5fee6c042c64c1ab84a8cbf54b48d21/docs/development/post-3.0-roadmap.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/fb2070792c927748dba53cc4b73b79dd58a9393c/docs/development/post-3.0-roadmap.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Post-3.0 development roadmap
 

@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/ece5fc7ba5fee6c042c64c1ab84a8cbf54b48d21/docs/de/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/fb2070792c927748dba53cc4b73b79dd58a9393c/docs/de/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Deutsch — Erste Schritte
 
@@ -286,3 +286,10 @@ set g_parazitMultiViewAuto "1"
 ```
 
 Setze beide Einstellungen in der Serverkonfiguration auf 1, um bis zu vier private Kameras je berechtigtem freien Zuschauer automatisch aufzufüllen. Auto 0 stellt die manuelle Steuerung wieder her. Globales Limit: 32 Ansichten; kein Client-Forcecvar oder B4 erforderlich.
+
+## Hinweise zu 3.2.6
+
+- Chat-Kurzformen sind standardmaessig aktiviert (`set g_shortcuts "0"` deaktiviert sie). Alle elf Kurzformen erhalten die urspruenglichen ET-Namensfarben, stellen die umgebende Chatfarbe wieder her und setzen veraltete Spielerreferenzen nach Trennung oder Slot-Wiederverwendung zurueck.
+- Die Molotow-Flasche nutzt nun einen eigenen Stoffdocht mit Wickelung, eine animierte Flamme in 1,75-facher Groesse der Bomber-Zuenderflamme und dezenten Rauch in Ego-, Verfolger- und Flugansicht.
+- Normale Todesanimationen laufen vollstaendig ab, bevor die passende Endpose einfriert; Leichen setzen unvollstaendige Animationen ohne ploetzliches Neigen oder Drehen fort.
+- Aktualisierte PRZAC-Clients melden SHA-256-Pruefsummen und Hinweise zum Windows-Authenticode-Status. Vom Client gemeldetes Vertrauen hebelt keine Server-Sperr- oder Freigaberegeln aus.

@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/ece5fc7ba5fee6c042c64c1ab84a8cbf54b48d21/docs/hu/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/fb2070792c927748dba53cc4b73b79dd58a9393c/docs/hu/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Magyar — Első lépések
 
@@ -286,3 +286,10 @@ set g_parazitMultiViewAuto "1"
 ```
 
 Állítsd mindkét szerverbeállítást 1-re: az engedélyezett szabad nézők legfeljebb négy privát kamerát kapnak, az üres helyek automatikusan feltöltődnek. Auto 0: kézi vezérlés. Globális korlát: 32 nézet; kliens forcecvar és B4 nem szükséges.
+
+## 3.2.6 megjegyzesek
+
+- A chat roviditesek alapbol be vannak kapcsolva (`set g_shortcuts "0"` kikapcsolja oket). Mind a tizenegy rovidites megorzi az eredeti ET nevszineket, visszaallitja a korulvevo chat szinet, es elavult jatekos-hivatkozast torol leválasztas vagy slot-ujrafelhasznalas utan.
+- A Molotov uj, eredeti szovet kanocot es burkolatot, a mernok bomba gyujto langjanak 1,75-szoros meretu animált langot es diszkret fustot hasznal elsoszemu, harmadik szemelyu es repulo nezetben.
+- A normal halal-animaciok teljesen lejatszodnak, majd a pontos vegso pozban megfagynak; a holttestek a be nem fejezett animaciot folytatjak hirtelen doles vagy elfordulas nelkul.
+- A frissitett PRZAC kliensek SHA-256 lenyomatot es tanacsado Windows Authenticode allapotot jelentenek. A kliens altal jelzett bizalom soha nem irja felul a szerver tiltasi vagy engedelyezesi szabalyait.
