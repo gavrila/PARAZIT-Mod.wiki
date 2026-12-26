@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/fb2070792c927748dba53cc4b73b79dd58a9393c/docs/en/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/en/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # English — Getting started
 
@@ -9,6 +9,8 @@
 Download matching client and server files from Releases. Players use PARAZIT Options. Administrators edit parazit.cfg for server settings and przac_forcecvar.cfg for enforced client values.
 
 [Releases](https://github.com/gavrila/PARAZIT-Mod/releases)
+
+[PARAZIT-Mod 4.0.0 visual overview and benchmarks](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-4.0.0-Visual-Overview) · [4.0.0 release notes](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Release-Notes-4.0.0) · [4.0.0 status](https://github.com/gavrila/PARAZIT-Mod/blob/main/KNOWN_ISSUES.md)
 
 ```cfg
 set g_weapons "13754367"
@@ -293,3 +295,7 @@ Set both settings to 1 in the server configuration to keep up to four private ca
 - The Molotov now uses an original cloth wick/wrap, an animated flame 1.75 times the Engineer Bomb fuse flame and subtle smoke in first person, third person and flight.
 - Normal death animations play fully before freezing the matching final pose; corpses continue unfinished animations without a sudden lean or yaw snap.
 - Updated PRZAC clients report SHA-256 digests and advisory Windows Authenticode status. Client-reported trust never overrides server deny or allow rules.
+
+## 3.4.0 Development candidate (unpublished)
+
+The 3.4.0 candidate restores the original PARAZIT-Mod 3.2.6 Stable menus, fonts, colors, backgrounds, textures, layout and PARAZIT-Clan branding exactly from the 3.2.6 source/PK3 assets; the new 3.4.0 UI redesign screens and theme were removed. All 3.4.0 backend improvements remain: server stability, NCS/RPCS/XCS transport and `tinfo2` chunking with legacy fallback, reliable command overflow protection, hitbox/antilag fixes, Omni-Bot stability, SQLite optimizations, Profile 2.0 persistence backend (weapons, match history, records, assists, achievements, prestige, privacy), PRZAC security improvements/CSV reports, notification switches and performance optimizations. This is not a published Stable release; see the repository development reports for validation status and runtime checks remaining.

@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/fb2070792c927748dba53cc4b73b79dd58a9393c/docs/hu/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/hu/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Magyar — Első lépések
 
@@ -293,3 +293,7 @@ set g_parazitMultiViewAuto "1"
 - A Molotov uj, eredeti szovet kanocot es burkolatot, a mernok bomba gyujto langjanak 1,75-szoros meretu animált langot es diszkret fustot hasznal elsoszemu, harmadik szemelyu es repulo nezetben.
 - A normal halal-animaciok teljesen lejatszodnak, majd a pontos vegso pozban megfagynak; a holttestek a be nem fejezett animaciot folytatjak hirtelen doles vagy elfordulas nelkul.
 - A frissitett PRZAC kliensek SHA-256 lenyomatot es tanacsado Windows Authenticode allapotot jelentenek. A kliens altal jelzett bizalom soha nem irja felul a szerver tiltasi vagy engedelyezesi szabalyait.
+
+## 3.4.0 Fejlesztesi jelolt (nem publikalt)
+
+A 3.4.0 jelolt pontosan visszaallitja a PARAZIT-Mod 3.2.6 Stable eredeti menuit, betuit, szineit, hattereit, texturait, elrendezeset es PARAZIT-Clan arculatat (a 3.2.6 forrasbol es PK3-bol); az uj 3.4.0 UI tervek es tema eltavolitasra kerultek. Minden 3.4.0 backend fejlesztes megmarad: szerverstabilitas, NCS/RPCS/XCS szallitas es `tinfo2` darabolas legacy fallbackkel, reliable parancs tulcsordulas elleni vedelem, hitbox/antilag javitasok, Omni-Bot stabilitas, SQLite optimalizaciok, Profil 2.0 adatbazis-backend (fegyverek, meccstortenet, rekordok, asszisztok, eredmenyek, presztizs, adatvedelem), PRZAC biztonsagi fejlesztesek/CSV riportok, ertesitesi kapcsolok es teljesitmeny-optimalizaciok. Ez nem publikalt Stable kiadas; a validacios allapotert es a hatralevo futasideju tesztekert lasd a fejlesztoi jelenteseket.

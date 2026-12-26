@@ -2,7 +2,7 @@
 
 # PARAZIT-Mod — Help center
 
-[Source revision](https://github.com/gavrila/PARAZIT-Mod/commit/fb2070792c927748dba53cc4b73b79dd58a9393c)
+[Source revision](https://github.com/gavrila/PARAZIT-Mod/commit/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3)
 
 ## Language / Sprache / Limbă / Nyelv / Język / Langue
 
@@ -16,6 +16,8 @@
 ## Technical reference (EN)
 
 - [Changelog](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Changelog)
+- [Release Notes 4.0.0](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Release-Notes-4.0.0)
+- [4.0.0 Visual Overview](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-4.0.0-Visual-Overview)
 - [Installation](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Installation)
 - [Server CVARs](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Server-CVARs)
 - [Client CVARs](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Client-CVARs)

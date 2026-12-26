@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/fb2070792c927748dba53cc4b73b79dd58a9393c/docs/fr/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/fr/index.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Français — Premiers pas
 
@@ -293,3 +293,7 @@ Réglez les deux paramètres sur 1 dans la configuration serveur pour maintenir 
 - Le Molotov utilise desormais une meche et un enveloppement en tissu originaux, une flamme animee 1,75 fois plus grande que celle du fusible de la bombe du genie et une fumee discrete en vue subjective, exterieure et en vol.
 - Les animations de mort normales se jouent entierement avant de figer la pose finale correspondante; les cadavres poursuivent une animation inachevee sans brusque inclinaison ni rotation.
 - Les clients PRZAC mis a jour signalent des empreintes SHA-256 et un etat Windows Authenticode indicatif. La confiance declaree par le client ne contourne jamais les regles de refus ou d'autorisation du serveur.
+
+## 3.4.0 Candidat de developpement (non publie)
+
+Le candidat 3.4.0 restaure exactement les menus, polices, couleurs, arriere-plans, textures, disposition et image de marque PARAZIT-Clan de PARAZIT-Mod 3.2.6 Stable (source et PK3 3.2.6) ; les nouveaux ecrans et theme UI 3.4.0 ont ete supprimes. Toutes les ameliorations backend 3.4.0 sont conservees : stabilite serveur, transport NCS/RPCS/XCS et decoupage `tinfo2` avec repli legacy, protection contre le depassement des commandes fiables, corrections hitbox/antilag, stabilite Omni-Bot, optimisations SQLite, backend Persistance Profil 2.0 (armes, historique des parties, records, assists, succes, prestige, confidentialite), ameliorations de securite PRZAC et rapports CSV, interrupteurs de notifications et optimisations de performance. Il ne s'agit pas d'une version Stable publiee ; consultez les rapports de developpement pour l'etat de validation et les tests d'execution restants.

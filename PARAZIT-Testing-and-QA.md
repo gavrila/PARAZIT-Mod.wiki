@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/fb2070792c927748dba53cc4b73b79dd58a9393c/docs/MANUAL_GAMEPLAY_TESTS.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/MANUAL_GAMEPLAY_TESTS.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Manual graphical and gameplay test checklist
 
@@ -466,3 +466,11 @@ These checks are planned, not recorded as passed.
 
 - [ ] Four clients across teams, including spectator/follow: default server 0 yields no marker. Enable 1 and use /vsay_team TacticalPing and /tacticalping aimed at static surface. Sender and live same-team clients get one fixed 5s marker/chat notice; opposing team, spectator/follow/limbo, bots and ignored senders receive no ping data. Inspect client console/reliable messages if available, not only visuals.
 - [ ] Reject public/buddy TacticalPing macro, long range/sky/no impact, player hit, dead sender, muted sender, pause and rapidly repeated attempts. Verify no position supplied by client is honored. Check four-second personal/1.5-second team limit, overwrite, expiration and team change/death/respawn/map restart. Toggle client preference and HUD; no stale marker after switching teams or following. Normal voice commands remain unchanged.
+
+## 3.4.0 development candidate checklist (not yet runtime-verified in this session)
+
+- [ ] Launch paired 3.4.0 clients and verify the restored 3.2.6 Stable menus and visual interface at 4:3, 16:9 and ultrawide: main menu, in-game menu, Limbo, vote menu, controls/bind menu, general options, display/graphics settings, HUD options, Player Profile (profile/ranks/challenges/achievements/customize), PRZAC/report/evidence menus, server info, loading/connection and confirmation dialogs. Confirm original fonts, colors, backgrounds, textures, layout and PARAZIT-Clan branding; confirm no 3.4.0 redesign screens/theme are present and ESC/BACK/navigation work.
+- [ ] Profile 2.0 backend on isolated server with `g_parazitPersistentStats 1`: play eligible matches, verify weapon rows, match history order, assists, records, achievements, prestige command boundary and privacy mask hiding leaderboard rows; restart server and verify persistence; verify old 3.2.6 database migrates and rollback from backup works. The original 3.2.6 Player Profile menu is the UI reference.
+- [ ] PRZAC: with `przac_enable 0` verify ForceCvar still enforced; verify `przac_logRetentionDays` prunes only timestamped lines; verify server-authoritative `securitypanel` returns only own data to regular players and aggregate data only with `evidenceReview`; verify `adminpanel` rejects non-admin and never exposes credentials/raw logs; verify `reportexport` command CSV output.
+- [ ] Notifications: with each `g_parazitNotify*` cvar at 0 verify announcement is suppressed while XP/streak/record/first-blood state remains; with 1 verify stock behavior.
+- [ ] Existing regression smoke: Panzerfaust/PANZER CAM, Molotov, corpse pose, sandbags, team-only tactical ping with two clients, reconnect, SQLite restart and no external media package loading.

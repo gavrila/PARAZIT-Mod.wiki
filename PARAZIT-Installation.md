@@ -1,6 +1,6 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/fb2070792c927748dba53cc4b73b79dd58a9393c/docs/SERVER_SETUP.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/SERVER_SETUP.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # Server setup
 
@@ -50,7 +50,7 @@ The credential fields in the supplied private template are empty:
 Fill only the credentials needed by your server. Preserve this local file
 when installing updates and keep it out of Git and client PK3s.
 
-The [registered server cvars](https://github.com/gavrila/PARAZIT-Mod/blob/fb2070792c927748dba53cc4b73b79dd58a9393c/docs/_generated/registered-cvars.md) show the defaults
+The [registered server cvars](https://github.com/gavrila/PARAZIT-Mod/blob/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/_generated/registered-cvars.md) show the defaults
 compiled into the current source. The release templates also apply documented
 starter settings, such as enabling the admin system. Personal client settings
 (`cg_`, renderer settings and key bindings) belong to the client configuration.
@@ -63,8 +63,8 @@ the authenticated user; `!help COMMAND` shows syntax and its privilege name.
 The server console/RCON is trusted. Player permissions use confirmed internal
 PARAZIT-Mod GUIDs.
 
-Use the dedicated guides for [Antirush](https://github.com/gavrila/PARAZIT-Mod/blob/fb2070792c927748dba53cc4b73b79dd58a9393c/docs/ANTIRUSH.md), the
-[VPN blocker and persistent lists](https://github.com/gavrila/PARAZIT-Mod/blob/fb2070792c927748dba53cc4b73b79dd58a9393c/docs/VPN_BLOCKER.md) and [PRZAC](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-PRZAC).
+Use the dedicated guides for [Antirush](https://github.com/gavrila/PARAZIT-Mod/blob/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/ANTIRUSH.md), the
+[VPN blocker and persistent lists](https://github.com/gavrila/PARAZIT-Mod/blob/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/VPN_BLOCKER.md) and [PRZAC](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-PRZAC).
 These commands are part of the normal admin system, with individual `C/...`
 privileges and admin logging.
 
@@ -237,7 +237,7 @@ The following optional settings are disabled by default.
 
 ## Player commands
 
-Stock Panzerfaust gameplay and its missile camera remain available. The optional custom arsenal was retired; see [weapon roster](https://github.com/gavrila/PARAZIT-Mod/blob/fb2070792c927748dba53cc4b73b79dd58a9393c/docs/WWII_ARSENAL.md).
+Stock Panzerfaust gameplay and its missile camera remain available. The optional custom arsenal was retired; see [weapon roster](https://github.com/gavrila/PARAZIT-Mod/blob/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/WWII_ARSENAL.md).
 
 The following commands take no arguments.
 
@@ -247,3 +247,9 @@ The following commands take no arguments.
 | `/shareclip` | Requires `g_allowShareClip 1`, a magazine-fed weapon with reserve ammo, and a compatible teammate in aim within 192 game units. |
 | `/parazitprofile` | Opens Player Profile on clients that load the native PARAZIT-Mod UI. |
 | `/records` | Requests current map records from the server. |
+
+## 3.4.0 administration and security backend
+
+The 3.4.0 backend implements read-only `securitypanel` and `adminpanel` commands with client response handlers, while the UI uses the original 3.2.6 Stable menus. `adminpanel` rejects unauthenticated or non-admin callers; its summary contains connected human/team counts, map, next map, database open state, account count, backup interval/retention and admin level. It never sends RCON passwords, private configuration or raw log contents. Existing server commands (`mute`, `unmute`, `kick`, `putteam`, `slap`) retain their role checks and audit logging. Use `adminaudit`, `listplayers`, `przac_status` and `status` from an authorized account for console detail.
+
+PRZAC log retention is configured with `set przac_logRetentionDays "30"` (0 disables pruning). The default server profile already ships the new 3.4.0 settings generated from source; merge them into an existing configuration instead of overwriting private settings.
