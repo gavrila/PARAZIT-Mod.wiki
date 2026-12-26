@@ -1,10 +1,10 @@
 <!-- Managed by PARAZIT Wiki Auto Sync -->
 
-[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/RELEASE_NOTES_4_0_0.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
+[Canonical source](https://github.com/gavrila/PARAZIT-Mod/blob/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/RELEASE_NOTES_4_0_0.md) · [Help center](https://github.com/gavrila/PARAZIT-Mod/wiki/PARAZIT-Help-Center)
 
 # PARAZIT-Mod 4.0.0 - Release Notes (Stable)
 
-<p align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/parazit-logo.png" width="190" alt="PARAZIT-Clan original emblem"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/parazit-logo.png" width="190" alt="PARAZIT-Clan original emblem"></p>
 
 > **Publication status:** PARAZIT-Mod **4.0.0 Stable** is the stable release; original **3.2.6 Stable** remains preserved and untouched. The historical `v4.0.0-rc2` prerelease is preserved in GitHub Releases. Project-owner-authorized waivers are recorded in [KNOWN_ISSUES.md](https://github.com/gavrila/PARAZIT-Mod/blob/main/KNOWN_ISSUES.md) as **WAIVED BY PROJECT OWNER / NOT TESTED** (never marked as PASS).
 
@@ -22,16 +22,16 @@
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/benchmarks/fps_frame_time.svg" width="100%" alt="Client FPS and server frame timing"></td>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/benchmarks/network_traffic.svg" width="100%" alt="Loopback network traffic profile"></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/benchmarks/fps_frame_time.svg" width="100%" alt="Client FPS and server frame timing"></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/benchmarks/network_traffic.svg" width="100%" alt="Loopback network traffic profile"></td>
   </tr>
   <tr>
     <td align="center"><sub><strong>PASS:</strong> ET:Legacy 2.86.2, radar Objective, real client 1024×768 + 7 Omni-Bots on loopback: 121–125 FPS; 439 frame-callback samples over 20 s, avg 50.00 ms, p95 56 ms, p99 60 ms, max 75 ms at sv_fps 20.</sub></td>
     <td align="center"><sub><strong>PASS (loopback UDP proxy):</strong> c2s 2,899.4 B/s / 125 pkt/s; s2c 1,140.8 B/s / 20 pkt/s; avg s2c packet 57.0 B, max 303 B. Separate 25 s proxy run with 3% loss + 5% reorder: client/server alive, 0 bad lines.</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/benchmarks/stress_400_scaling.svg" width="100%" alt="Progressive Omni-Bot stress"></td>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/benchmarks/memory_stability.svg" width="100%" alt="Memory stability across map restarts"></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/benchmarks/stress_400_scaling.svg" width="100%" alt="Progressive Omni-Bot stress"></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/benchmarks/memory_stability.svg" width="100%" alt="Memory stability across map restarts"></td>
   </tr>
   <tr>
     <td align="center"><sub><strong>PASS:</strong> 8/16/32/48/60/63 bots + 1 real client (final stage 180 s): 64/64 slots, 0 overflows, 0 bad lines, max CPU 37.4%, RSS 124.9–157.8 MB; one expected 883 ms map_restart hitch.</sub></td>
@@ -39,22 +39,22 @@
   </tr>
 </table>
 
-**3.2.6 comparison:** the [CPU](https://github.com/gavrila/PARAZIT-Mod/blob/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/benchmarks/cpu_326_vs_340.svg) and [private-memory](https://github.com/gavrila/PARAZIT-Mod/blob/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/benchmarks/memory_326_vs_340.svg) charts compare 3.2.6 Stable with the 3.4.0 baseline under identical 60 s server-only steady-state runs (16/32/48/63 bots). 3.4.0 baseline CPU was 15.8%/9.8%/7.6% lower at 32/48/63 bots and higher at 16 bots; memory stayed within 0.6 MB at every population. No 4.0.0-vs-3.2.6 end-to-end claim is made where matching measurements do not exist. All conditions and numbers: [benchmark source_data.json](https://github.com/gavrila/PARAZIT-Mod/blob/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/benchmarks/source_data.json).
+**3.2.6 comparison:** the [CPU](https://github.com/gavrila/PARAZIT-Mod/blob/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/benchmarks/cpu_326_vs_340.svg) and [private-memory](https://github.com/gavrila/PARAZIT-Mod/blob/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/benchmarks/memory_326_vs_340.svg) charts compare 3.2.6 Stable with the 3.4.0 baseline under identical 60 s server-only steady-state runs (16/32/48/63 bots). 3.4.0 baseline CPU was 15.8%/9.8%/7.6% lower at 32/48/63 bots and higher at 16 bots; memory stayed within 0.6 MB at every population. No 4.0.0-vs-3.2.6 end-to-end claim is made where matching measurements do not exist. All conditions and numbers: [benchmark source_data.json](https://github.com/gavrila/PARAZIT-Mod/blob/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/benchmarks/source_data.json).
 
 ## Authentic in-game screenshots & service evidence
 
 <table>
   <tr>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/screenshots/04-hd-hitmarker-headshot.jpg" width="100%" alt="HD hitmarker headshot"><br><sub><strong>PASS</strong> — HD hitmarker headshot marker + label (isolated empty ForceCvar policy; shipped template pins cg_hitmarker 0).</sub></td>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/screenshots/02-dynamic-weather-snow.jpg" width="100%" alt="Dynamic snow weather"><br><sub><strong>PASS</strong> — dynamic server-broadcast snow weather under load.</sub></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/screenshots/04-hd-hitmarker-headshot.jpg" width="100%" alt="HD hitmarker headshot"><br><sub><strong>PASS</strong> — HD hitmarker headshot marker + label (isolated empty ForceCvar policy; shipped template pins cg_hitmarker 0).</sub></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/screenshots/02-dynamic-weather-snow.jpg" width="100%" alt="Dynamic snow weather"><br><sub><strong>PASS</strong> — dynamic server-broadcast snow weather under load.</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/screenshots/07-moving-lean-hitboxes.jpg" width="100%" alt="Moving lean hitbox registration"><br><sub><strong>PASS</strong> — moving/lean hit registration, modes 4/5/6 with antilag snapshots.</sub></td>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/screenshots/12-player-profile.jpg" width="100%" alt="Player Profile"><br><sub><strong>Player Profile</strong> — lifetime statistics, rank progress and SQLite v3 data.</sub></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/screenshots/07-moving-lean-hitboxes.jpg" width="100%" alt="Moving lean hitbox registration"><br><sub><strong>PASS</strong> — moving/lean hit registration, modes 4/5/6 with antilag snapshots.</sub></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/screenshots/12-player-profile.jpg" width="100%" alt="Player Profile"><br><sub><strong>Player Profile</strong> — lifetime statistics, rank progress and SQLite v3 data.</sub></td>
   </tr>
   <tr>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/screenshots/20-live-web-admin-dashboard.png" width="100%" alt="Live Web Admin dashboard"><br><sub><strong>PASS (local staging)</strong> — Live Web Admin dashboard; 60 s and 600 s HTTPS soaks (23,929/23,929 HTTP 200, 0 errors in extended run), verified backup, restart persistence.</sub></td>
-    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/4613135b3ed4035c15ce3fcd9d6b8513eb3514a3/docs/images/4.0.0/screenshots/22-discord-companion-delivery.png" width="100%" alt="Discord companion delivery evidence"><br><sub><strong>PASS (loopback)</strong> — Python companion CLI delivered 7 event kinds via 8 HTTP requests (1× 429 Retry-After retry); mentions disabled; secret redacted. Invalid-URL external HTTPS probe got HTTP 404 with URL redacted; successful external Python webhook NOT TESTED.</sub></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/screenshots/20-live-web-admin-dashboard.png" width="100%" alt="Live Web Admin dashboard"><br><sub><strong>PASS (local staging)</strong> — Live Web Admin dashboard; 60 s and 600 s HTTPS soaks (23,929/23,929 HTTP 200, 0 errors in extended run), verified backup, restart persistence.</sub></td>
+    <td width="50%" align="center"><img src="https://raw.githubusercontent.com/gavrila/PARAZIT-Mod/e1fa60cdf030f936e9b6b1928fbccf66ff323196/docs/images/4.0.0/screenshots/22-discord-companion-delivery.png" width="100%" alt="Discord companion delivery evidence"><br><sub><strong>PASS (loopback)</strong> — Python companion CLI delivered 7 event kinds via 8 HTTP requests (1× 429 Retry-After retry); mentions disabled; secret redacted. Invalid-URL external HTTPS probe got HTTP 404 with URL redacted; successful external Python webhook NOT TESTED.</sub></td>
   </tr>
 </table>
 
